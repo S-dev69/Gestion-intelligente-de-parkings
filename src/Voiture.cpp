@@ -7,6 +7,13 @@ class Voiture {
 
 public:
 
+Voiture::Voiture()
+{
+    vitesse = 0;
+    marque = "";
+    modele = "";
+    
+}
 
 
 
