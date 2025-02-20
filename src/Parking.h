@@ -1,4 +1,4 @@
-#ifendif _PARKING
+#ifndef _PARKING
 #define _PARKING
 #include "Position.h"
 #include "Place.h"
@@ -26,7 +26,7 @@ class Parking{
     int get_NbPlaceLibre();
     void set_NbPlaceLibre( int nbPlace);
 
-}
+};
 
 
 

@@ -1,4 +1,4 @@
-#ifendif _Position
+#ifndef _Position
 #define _Position
 class Position{
     private:
@@ -10,5 +10,5 @@ class Position{
     void set_pX(int x);
     int get_pY();
     void set_pY(int y);
-}
+};
 #endif
