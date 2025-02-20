@@ -3,7 +3,7 @@
 #include <string.h>
 #include "Date.h"
 #include "Position.h"
-
+#include "Parking.h"
 struct Conducteur {
 
     public:
@@ -12,10 +12,11 @@ struct Conducteur {
         string prenom;
         Date date_naissance;
         float prix_max_reservation;
+        float solde;
 
     private :
         
-        float solde;
+        
 
 };
 
