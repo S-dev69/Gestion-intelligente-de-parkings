@@ -16,29 +16,29 @@ void Voiture::deplacer()
 	int deplacement_x = vitesse / 50 ;
 	int deplacement_y = vitesse / 20 ;
 	int nb_tours = 0 ;
-	// if (p.pX < pi.pX - 1 (avec pi un parking quelconque)) {
+	// if (p.get_pX() < pi.get_pX() - 1 (avec pi un parking quelconque)) {
 		// set_vitesse(0) ;
 		// sleep(2) ;
 		// set_vitesse(20) ;
 	// }
-	// if (p.pY < pli.pY - 1 && pli.dispo == true (avec pli une place quelconque)) {
+	// if (p.get_pY() < pli.get_pY() - 1 && pli.dispo == true (avec pli une place quelconque)) {
 		// set_position_voiture(pli.pos_place) ;
 	// }
 	// else {
 		if (nb_tours % 2 == 0) {
 			// if (voiture tourne à droite) {
-				p.pX += deplacement_x ;
+				p.set_pX(p.get_pX() + deplacement_x) ;
 			//
 			// else {
-				p.pX -= deplacement_x ;
+				p.set_pX(p.get_pX() - deplacement_x) ;
 			// }
 		}
 		else {
 			// if (voiture tourne en haut) {
-		 		p.pY += deplacement_y ;
+		 		p.set_pY(p.get_pY() + deplacement_y) ;
 		 	// }
 		 	// else {
-		 		p.pY -= deplacement_y ;
+		 		p.set_pY(p.get_pY() - deplacement_y) ;
 		 	// }
 		}
 		set_position_voiture(p) ;
