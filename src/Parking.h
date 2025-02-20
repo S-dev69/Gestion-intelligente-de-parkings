@@ -18,7 +18,7 @@ class Parking {
 	    int get_dimX();
 	    void set_dimX(int x);
 	    int get_dimY();
-	    void set_dimY();
+	    void set_dimY(int y);
 	    float get_Prix();
 	    void set_Prix(float PrixProposer);
 	    int get_idPark();
