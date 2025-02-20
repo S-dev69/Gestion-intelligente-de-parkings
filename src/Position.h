@@ -1,10 +1,6 @@
-<<<<<<< HEAD
-#ifendif _Position_H
-#define _Position_H
-=======
 #ifndef _Position
 #define _Position
->>>>>>> refs/remotes/origin/main
+
 class Position{
     private:
     int pX,pY; //Position x et y 

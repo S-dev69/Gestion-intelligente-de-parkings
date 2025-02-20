@@ -13,7 +13,7 @@ Parking::~Parking() {
     
 }
 
-int Parking::get_dimX(){
+int Parking::get_dimX() {
     return dimX;
 }
 
@@ -21,7 +21,7 @@ void Parking::set_dimX(int x) {
     dimX = x;
 }
 
-int Parking::get_dimY(){
+int Parking::get_dimY()  {
     return dimY;
 }
 
@@ -29,7 +29,7 @@ void Parking::set_dimY(int y) {
     dimY = y;
 }
 
-float Parking::get_Prix(){
+float Parking::get_Prix()  {
     return PrixPark;
 }
 
@@ -37,14 +37,14 @@ void Parking::set_Prix(float PrixProposer) {
     PrixPark = PrixProposer;
 }
 
-int Parking::get_idPark(){
+int Parking::get_idPark()  {
     return idPark;
 }
 void Parking:: set_idPark(int identif){
     idPark=identif;
 }
 
-bool Parking::get_EstPlein(){
+bool Parking::get_EstPlein()  {
     return Est_Plein;
 }
 
@@ -52,7 +52,7 @@ void Parking::set_EstPlein(bool libre) {
     Est_Plein = libre;
 }
 
-int Parking::get_NbPlaceLibre(){
+int Parking::get_NbPlaceLibre()  {
     return NbPlaceLibre;
 }
 
