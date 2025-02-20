@@ -10,7 +10,7 @@ Position::~Position() {
 }
 
 
-int Position::get_pX() const {
+int Position::get_pX() {
     return pX;
 }
 
@@ -18,7 +18,7 @@ void Position::set_pX(int x) {
     pX = x;
 }
 
-int Position::get_pY() const {
+int Position::get_pY() {
     return pY;
 }
 

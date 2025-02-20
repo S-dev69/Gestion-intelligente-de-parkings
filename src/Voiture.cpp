@@ -1,19 +1,49 @@
+// Parties en commentaires à modifier plus tard
+
 #include <iostream>
+#include <time.h>
+#include <stdlib.h>
 using namespace std;
 #include "Date.h"
 #include "Voiture.h"
 #include "Parking.h"
 #include "Position.h"
-#include <time.h>
-#include <stdlib.h>
 
 
 void Voiture::deplacer()
 {
-
+	Position p = get_position_voiture() ;
+	int deplacement_x = vitesse / 50 ;
+	int deplacement_y = vitesse / 20 ;
+	int nb_tours = 0 ;
+	// if (p.pX < pi.pX - 1 (avec pi un parking quelconque)) {
+		// set_vitesse(0) ;
+		// sleep(2) ;
+		// set_vitesse(20) ;
+	// }
+	// if (p.pY < pli.pY - 1 && pli.dispo == true (avec pli une place quelconque)) {
+		// set_position_voiture(pli.pos_place) ;
+	// }
+	// else {
+		if (nb_tours % 2 == 0) {
+			// if (voiture tourne à droite) {
+				p.pX += deplacement_x ;
+			//
+			// else {
+				p.pX -= deplacement_x ;
+			// }
+		}
+		else {
+			// if (voiture tourne en haut) {
+		 		p.pY += deplacement_y ;
+		 	// }
+		 	// else {
+		 		p.pY -= deplacement_y ;
+		 	// }
+		}
+		set_position_voiture(p) ;
+	// }
 }
-
-
 
 
 Voiture::Voiture()
@@ -23,7 +53,6 @@ Voiture::Voiture()
     //conducteur_voiture.date_naissance();
     conducteur_voiture.prix_max_reservation = 0;
     conducteur_voiture.solde = 0.0;
-
 
     vitesse = 0;
     marque = "";
@@ -83,17 +112,7 @@ void Voiture::set_modele(string mdl)
  }
 
 
-   void Voiture::set_position_voiture(Position pv)
-   {
-      position_voiture = pv;
-   }
-
-    unsigned int Voiture::get_vitesse()
-    {
-        return vitesse;
-    }
-
-    void Voiture::set_vitesse(unsigned int vt)
-    {
-        vitesse = vt;
-    }
+void Voiture::set_position_voiture(Position pv)
+{
+	position_voiture = pv;
+}

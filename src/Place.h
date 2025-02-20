@@ -2,10 +2,8 @@
 #define _PLACE
 
 struct Place {
-	// Position des abscisses de base
-	int x ;
-	// Position des ordonnées de base
-	int y ;
+	// Position de la place
+	Position pos_place ;
 	// Longueur (abscisses)
 	int longueur ;
 	// Largeur (ordonnées)
