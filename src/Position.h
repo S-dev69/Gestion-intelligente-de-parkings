@@ -3,8 +3,8 @@
 
 class Position{
     private:
-    int pX,pY; //Position x et y 
     public:
+    int pX,pY; //Position x et y 
     Position();
     ~Position();
     int get_pX();
