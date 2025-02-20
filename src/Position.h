@@ -1,8 +1,8 @@
-#ifendif _Position
-#define _Position
+#ifendif _Position_H
+#define _Position_H
 class Position{
     private:
-    int pX,PY;
+    int pX,pY; //Position x et y 
     public:
     Position();
     ~Position();
