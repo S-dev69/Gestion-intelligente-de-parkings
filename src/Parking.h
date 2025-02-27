@@ -13,6 +13,7 @@ class Parking{
     Place * tab;
     bool Est_Plein; 
     int NbPlaceLibre;
+    Route route_park ;
 
     public:
 
@@ -30,7 +31,8 @@ class Parking{
     void set_EstPlein(bool libre);
     int get_NbPlaceLibre();
     void set_NbPlaceLibre( int nbPlace);
-
+	Route get_route_park() ;
+	void set_route_park(Route r) ;
 };
 
 

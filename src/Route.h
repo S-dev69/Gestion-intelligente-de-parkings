@@ -10,7 +10,7 @@ struct Route {
 	int longueur ;
 	// Largeur (ordonnées)
 	int largeur ;
-	// Sens de la route ("w" = gauche, "e" = droite, "n" = haut, "s" = bas)
+	// Sens de la route ("o" = gauche, "e" = droite, "n" = haut, "s" = bas)
 	char sens ;
 	// Construit la route
 	Route() ;

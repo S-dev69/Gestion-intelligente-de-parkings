@@ -59,3 +59,15 @@ int Parking::get_NbPlaceLibre()  {
 void Parking::set_NbPlaceLibre(int nbPlace) {
     NbPlaceLibre = nbPlace;
 }
+
+Route Parking::get_route_park() {
+	return route_park ;
+}
+
+void Parking::set_route_park(Route r) {
+	route_park.x = r.x ;
+	route_park.y = r.y ;
+	route_park.longueur = r.longueur ;
+	route_park.largeur = r.largeur ;
+	route_park.sens = r.sens ;
+}
