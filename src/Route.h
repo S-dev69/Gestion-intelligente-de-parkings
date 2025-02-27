@@ -2,10 +2,8 @@
 #define _ROUTE
 
 struct Route {
-	// Position des abscisses de base
-	int x ;
-	// Position des ordonnées de base
-	int y ;
+	// Position route
+	Position route ;
 	// Longueur (abscisses)
 	int longueur ;
 	// Largeur (ordonnées)
@@ -15,7 +13,7 @@ struct Route {
 	// Construit la route
 	Route() ;
 	// Construit la route avec les données en paramètre
-	Route(int xo, int yo, int lo, int la, char s) ;
+	Route(Position r, int lo, int la, char s) ;
 	// Détruit la route
 	~Route() ;
 } ;
