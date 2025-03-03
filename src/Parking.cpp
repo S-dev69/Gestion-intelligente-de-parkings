@@ -29,6 +29,15 @@ void Parking::set_dimY(int y) {
     dimY = y;
 }
 
+Position Parking::get_Position() {
+	return Position_Originale ;
+}
+
+void Parking::set_Position(Position p) {
+	Position_Originale.set_pX(p.get_pX()) ;
+	Position_Originale.set_pY(p.get_pY()) ;
+}
+
 float Parking::get_Prix()  {
     return PrixPark;
 }
@@ -65,8 +74,8 @@ Route Parking::get_route_park() {
 }
 
 void Parking::set_route_park(Route r) {
-	route_park.x = r.x ;
-	route_park.y = r.y ;
+	route_park.set_pX(r.get_pX) ;
+	route_park.set_pY(r.get_pY) ;
 	route_park.longueur = r.longueur ;
 	route_park.largeur = r.largeur ;
 	route_park.sens = r.sens ;
