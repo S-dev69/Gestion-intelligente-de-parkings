@@ -34,7 +34,7 @@ class Voiture {
     ~Voiture();
     /*Postcondition : destructeur de la voiture*/
 
-    void payer();
+    void payer(Parking &p);
     /*Postcondition : payer le prix du parking*/
 
     string get_marque();
