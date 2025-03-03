@@ -1,5 +1,6 @@
 #ifndef _PLACE
 #define _PLACE
+#include "Position.h"
 
 struct Place {
 	// Position de la place

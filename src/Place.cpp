@@ -5,7 +5,7 @@ Place::Place() {
 	pos_place.set_pY(0);
 	longueur = 1 ;
 	largeur = 1 ;
-	dispo = false ;
+	dispo = true ;
 }
 
 Place::Place( Position p ,int lo, int la, bool da) {
