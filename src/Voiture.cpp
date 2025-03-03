@@ -12,8 +12,8 @@ void Voiture::deplacer(Route & r, Parking & pi, Place & pli)
 {
 	Position p = get_position_voiture() ;
 	Position p0 ;
-	p0.set_pX(r.get_pX()) ;
-	p0.set_pY(r.get_pY()) ;
+	p0.set_pX(r.route.get_pX()) ;
+	p0.set_pY(r.route.get_pY()) ;
 	int deplacement_x = vitesse / 50 ;
 	int deplacement_y = vitesse / 20 ;
 	int nb_tours = 0 ;
@@ -34,17 +34,19 @@ void Voiture::deplacer(Route & r, Parking & pi, Place & pli)
 			if (r.sens == 's') {
 				p.set_pY(p.get_pY() - deplacement_y) ;
 			}
-		if (p.get_pX() > pi.get_pX() - 1 ) {
+		}
+		if (p.get_pX() > pi.get_Position().get_pX() - 1 ) {
 			set_vitesse(0) ;
 			sleep(2) ;
 			if (conducteur_voiture.prix_max_reservation < pi.get_Prix()) {
 				set_vitesse(50) ;
 			}
+
 			else {
-				p.set_pY(pi.get_pY() + 1) ;
+				p.set_pY(pi.get_Position().get_pY() + 1) ;
 				nb_tours ++ ;
 				set_vitesse(20) ;
-				if (p.get_pY() > pli.get_pY() - 1 && pli.dispo == true (avec pli une place quelconque)) {
+				if (p.get_pY() > pli.pos_place.get_pY() - 1 && pli.dispo == true ) {
 					set_position_voiture(pli.pos_place) ;
 					set_vitesse(0) ;
 				}
@@ -81,7 +83,6 @@ Voiture::~Voiture()
 
 
 }
-
 
 
 void Voiture::payer( Parking &p)

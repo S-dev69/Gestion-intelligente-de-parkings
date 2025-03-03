@@ -13,7 +13,7 @@ struct Place {
 	// Construit une place à l'origine
 	Place() ;
 	// Construit une place en utilisant les données en paramètres
-	Place(int xo, int yo, int lo, int la, bool da) ;
+	Place( Position p ,int lo, int la, bool da) ;
 	// Détruit la place
 	~Place() ;
 } ;

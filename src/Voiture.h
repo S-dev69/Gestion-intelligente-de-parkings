@@ -24,7 +24,7 @@ class Voiture {
 
     public:
 
-    void deplacer();
+    void deplacer(Route & r, Parking & pi, Place & pli);
     /*Precondition : aucune*/
     /*Postcondition : la voiture peut se deplacer*/
 
