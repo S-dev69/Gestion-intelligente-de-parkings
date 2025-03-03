@@ -41,7 +41,7 @@ void Voiture::deplacer(Route & r, Parking & pi, Place & pli)
 		if (p.get_pX() > pi.get_Position().get_pX() - 1 ) {
 			set_vitesse(0) ;
 			sleep(2) ;
-			if (conducteur_voiture.prix_max_reservation < pi.get_Prix()) {
+			if (conducteur_voiture.prix_max_reservation < pi.get_Prix() || conducteur_voiture.solde < pi.get_Prix()) {
 				set_vitesse(50) ;
 			}
 
@@ -91,7 +91,7 @@ Voiture::~Voiture()
 void Voiture::payer( Parking &p)
 {
     
-    if (conducteur_voiture.prix_max_reservation >= p.get_Prix())
+    if (conducteur_voiture.prix_max_reservation >= p.get_Prix() && conducteur_voiture.prix_max_reservation >= p.get_Prix())
     {
         conducteur_voiture.solde -= p.get_Prix() ;
 
