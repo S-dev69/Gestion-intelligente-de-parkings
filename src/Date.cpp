@@ -2,25 +2,19 @@
 using namespace std;
 #include "Date.h"
 
-class Date {
+Date::Date()
+{
+	jour = 1;
+    mois = 1;
+    annee = 1930;
+}
 
-public:
-    int jour, mois, annee;
+Date::~Date() {
+	cout << "Date détruite";
+}
 
-    Date::Date()
-    {
-        jour = 1;
-        mois = 1;
-        annee = 1930;
-    }
-
-    Date::~Date() {
-        cout << "Date détruite";
-    }
-
-    void Date::saisir() {
-
-    cout << "Saisir le jour:";
+void Date::saisir() {
+	cout << "Saisir le jour:";
     cin >> jour;
     cout << "Saisir le mois:";
     cin >> mois;
@@ -31,7 +25,3 @@ public:
 void Date::afficher() const {
     cout << jour << "/" << mois << "/" << annee;
 }
-
-private:
-    
-};
