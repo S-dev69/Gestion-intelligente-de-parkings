@@ -9,10 +9,11 @@ Parking::Parking()
     : dimX(0), dimY(0), PrixPark(0.0), idPark(0), tab(nullptr), Est_Plein(false), NbPlaceLibre(0) {}
 
 Parking::~Parking() {
-    if (tab!=nullptr){
+    if (tab){
         delete[] tab;
+        tab = nullptr;
     }
-    tab=nullptr;
+    
     
 }
 
