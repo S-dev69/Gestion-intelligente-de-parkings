@@ -1,6 +1,7 @@
 #ifndef _VOITURE
 #define _VOITURE
 #include <string.h>
+using namespace std ;
 #include "Date.h"
 #include "Position.h"
 #include "Parking.h"
