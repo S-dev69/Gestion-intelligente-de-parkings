@@ -1,53 +1,55 @@
-// Parties en commentaires à modifier plus tard
-
 #include <iostream>
 #include <time.h>
 #include <stdlib.h>
+#include <unistd.h>
 using namespace std;
 #include "Date.h"
 #include "Voiture.h"
 #include "Parking.h"
 #include "Position.h"
 
-void Voiture::deplacer()
+void Voiture::deplacer(Route & r, Parking & pi, Place & pli)
 {
 	Position p = get_position_voiture() ;
+	Position p0 ;
+	p0.set_pX(r.get_pX()) ;
+	p0.set_pY(r.get_pY()) ;
 	int deplacement_x = vitesse / 50 ;
 	int deplacement_y = vitesse / 20 ;
 	int nb_tours = 0 ;
 	do {
 		if (nb_tours % 2 == 0) {
-			// if (r.sens = "e") {
+			if (r.sens = "e") {
 				p.set_pX(p.get_pX() + deplacement_x) ;
-			//}
-			// if (r.sens = "o") {
+			}
+			if (r.sens = "o") {
 				p.set_pX(p.get_pX() - deplacement_x) ;
-			// }
+			}
 		}
 		else {
-			// if (r.sens = "n") {
+			if (r.sens = "n") {
 				p.set_pY(p.get_pY() + deplacement_y) ;
-			// }
-			// if (r.sens = "s") {
+			}
+			if (r.sens = "s") {
 				p.set_pY(p.get_pY() - deplacement_y) ;
-			// }
-		// if (p.get_pX() > pi.get_pX() - 1 (avec pi un parking quelconque)) {
-			// set_vitesse(0) ;
-			// sleep(2) ;
-			// if (conducteur_voiture.prix_max_reservation < pi.get_Prix()) {
-				// set_vitesse(50) ;
-			// }
-			// else {
-				// p.set_pY(pi.get_pY() + 1) ;
-				// nb_tours ++ ;
-				// set_vitesse(20) ;
-				// if (p.get_pY() > pli.get_pY() - 1 && pli.dispo == true (avec pli une place quelconque)) {
-					// set_position_voiture(pli.pos_place) ;
-					// set_vitesse(0) ;
-				// }
+			}
+		if (p.get_pX() > pi.get_pX() - 1 (avec pi un parking quelconque)) {
+			set_vitesse(0) ;
+			sleep(2) ;
+			if (conducteur_voiture.prix_max_reservation < pi.get_Prix()) {
+				set_vitesse(50) ;
+			}
+			else {
+				p.set_pY(pi.get_pY() + 1) ;
+				nb_tours ++ ;
+				set_vitesse(20) ;
+				if (p.get_pY() > pli.get_pY() - 1 && pli.dispo == true (avec pli une place quelconque)) {
+					set_position_voiture(pli.pos_place) ;
+					set_vitesse(0) ;
+				}
 				set_position_voiture(p) ;
-			// }
-		// }
+			}
+		}
 	} while(get_vitesse() != 0) ;
 }
 
@@ -56,7 +58,6 @@ Voiture::Voiture()
 {
     conducteur_voiture.nom ="" ;
     conducteur_voiture.prenom ="";
-    //conducteur_voiture.date_naissance();
     conducteur_voiture.prix_max_reservation = 0;
     conducteur_voiture.solde = 0.0;
 
@@ -70,7 +71,6 @@ Voiture::~Voiture()
 {
     conducteur_voiture.nom ="" ;
     conducteur_voiture.prenom ="";
-    //conducteur_voiture.date_naissance();
     conducteur_voiture.prix_max_reservation = 0;
     conducteur_voiture.solde = 0.0;
     vitesse = 0;
@@ -79,6 +79,7 @@ Voiture::~Voiture()
 
 
 }
+
 
 
 void Voiture::payer()
