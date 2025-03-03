@@ -78,8 +78,8 @@ Route Parking::get_route_park() {
 }
 
 void Parking::set_route_park(Route r) {
-	route_park.set_pX(r.get_pX) ;
-	route_park.set_pY(r.get_pY) ;
+	route_park.route.set_pX(r.route.get_pX()) ;
+	route_park.route.set_pY(r.route.get_pY()) ;
 	route_park.longueur = r.longueur ;
 	route_park.largeur = r.largeur ;
 	route_park.sens = r.sens ;
