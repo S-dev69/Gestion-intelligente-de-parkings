@@ -16,6 +16,6 @@ class Date {
         ~Date();
         /*Postconditon : destructeur*/
 
-}
+};
 
 #endif
