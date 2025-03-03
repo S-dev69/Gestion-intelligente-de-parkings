@@ -1,0 +1,35 @@
+all: bin/main
+
+bin/main: obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o
+		g++ -g obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o -o bin/main
+
+obj/main.o: src/main.cpp src/Voiture.h src/Parking.h src/Route.h src/Place.h src/Position.h src/Date.h
+		g++ -g -Wall -c src/main.cpp -o obj/main.o
+
+obj/Voiture.o: src/Voiture.h src/Voiture.cpp src/Parking.h src/Route.h src/Place.h src/Position.h src/Date.h
+		g++ -g -Wall -c src/Voiture.cpp -o obj/Voiture.o
+
+obj/Parking.o: src/Parking.h src/Parking.cpp src/Route.h src/Place.h src/Position.h
+		g++ -g -Wall -c src/Parking.cpp -o obj/Parking.o
+
+obj/Route.o: src/Route.h src/Route.cpp src/Position.h
+		g++ -g -Wall -c src/Route.cpp -o obj/Route.o
+
+obj/Place.o: src/Place.h src/Place.cpp src/Position.h
+		g++ -g -Wall -c src/Place.cpp -o obj/Place.o
+
+obj/Position.o: src/Position.h src/Position.cpp
+		g++ -g -Wall -c src/Position.cpp -o obj/Position.o
+
+obj/Date.o: src/Date.h src/Date.cpp
+		g++ -g -Wall -c src/Date.cpp -o obj/Date.o
+
+doc: doc/doxyfile
+		cd doc ; doxygen doxyfile
+
+clean:
+		rm -f obj/*.o
+
+veryclean: clean
+		rm -f bin/main
+		rm -rf obj/* doc/html
