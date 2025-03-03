@@ -41,7 +41,7 @@ void Voiture::deplacer(Route & r, Parking & pi, Place & pli)
 		if (p.get_pX() > pi.get_Position().get_pX() - 1 ) {
 			set_vitesse(0) ;
 			sleep(2) ;
-			if (conducteur_voiture.prix_max_reservation < pi.get_Prix() || conducteur_voiture.solde < pi.get_Prix()) {
+			if (conducteur_voiture.prix_max_reservation < pi.get_Prix() || conducteur_voiture.solde < pi.get_Prix() || pi.get_EstPlein()) {
 				set_vitesse(50) ;
 			}
 
@@ -49,7 +49,7 @@ void Voiture::deplacer(Route & r, Parking & pi, Place & pli)
 				p.set_pY(pi.get_Position().get_pY() + 1) ;
 				nb_tours ++ ;
 				set_vitesse(20) ;
-				if (p.get_pY() > pli.pos_place.get_pY() - 1 && pli.dispo == true ) {
+				if (p.get_pY() > pli.pos_place.get_pY() - 1 && pli.dispo == true) {
 					set_position_voiture(pli.pos_place) ;
 					set_vitesse(0) ;
 				}
