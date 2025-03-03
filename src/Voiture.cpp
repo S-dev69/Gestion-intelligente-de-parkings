@@ -20,21 +20,21 @@ void Voiture::deplacer(Route & r, Parking & pi, Place & pli)
 	do {
 		set_vitesse(50);
 		if (nb_tours % 2 == 0) {
-			if (r.sens = "e") {
+			if (r.sens == 'e') {
 				p.set_pX(p.get_pX() + deplacement_x) ;
 			}
-			if (r.sens = "o") {
+			if (r.sens == 'o') {
 				p.set_pX(p.get_pX() - deplacement_x) ;
 			}
 		}
 		else {
-			if (r.sens = "n") {
+			if (r.sens == 'n') {
 				p.set_pY(p.get_pY() + deplacement_y) ;
 			}
-			if (r.sens = "s") {
+			if (r.sens == 's') {
 				p.set_pY(p.get_pY() - deplacement_y) ;
 			}
-		if (p.get_pX() > pi.get_pX() - 1 (avec pi un parking quelconque)) {
+		if (p.get_pX() > pi.get_pX() - 1 ) {
 			set_vitesse(0) ;
 			sleep(2) ;
 			if (conducteur_voiture.prix_max_reservation < pi.get_Prix()) {
@@ -83,12 +83,8 @@ Voiture::~Voiture()
 }
 
 
-<<<<<<< HEAD
 
-void Voiture::payer()
-=======
 void Voiture::payer( Parking &p)
->>>>>>> 205613fd3993f8aadb33bf8b44406d25511fb00c
 {
     
     if (conducteur_voiture.prix_max_reservation >= p.get_Prix())
