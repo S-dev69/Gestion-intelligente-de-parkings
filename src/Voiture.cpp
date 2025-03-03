@@ -82,13 +82,7 @@ Voiture::~Voiture()
 
 }
 
-
-<<<<<<< HEAD
-
-void Voiture::payer()
-=======
 void Voiture::payer( Parking &p)
->>>>>>> 205613fd3993f8aadb33bf8b44406d25511fb00c
 {
     
     if (conducteur_voiture.prix_max_reservation >= p.get_Prix())
