@@ -1,6 +1,6 @@
 #ifndef _ROUTE
 #define _ROUTE
-
+#include "Position.h"
 struct Route {
 	// Position route
 	Position route ;
