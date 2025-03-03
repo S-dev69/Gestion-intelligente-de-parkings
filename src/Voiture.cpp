@@ -9,6 +9,7 @@ using namespace std;
 #include "Parking.h"
 #include "Position.h"
 #include "Route.h"
+#include "Place.h"
 
 void Voiture::deplacer(Route & r, Parking & pi, Place & pli)
 {
