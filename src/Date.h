@@ -1,6 +1,5 @@
 #ifndef _Date
 #define _Date
-#include <string.h>
 
 class Date {
 

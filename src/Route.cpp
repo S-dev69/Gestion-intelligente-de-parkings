@@ -1,5 +1,4 @@
 #include "Route.h"
-#include <cassert>
 #include "Position.h"
 using namespace std ;
 
