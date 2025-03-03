@@ -1,5 +1,6 @@
 #include "Route.h"
 #include "Position.h"
+#include <cassert>
 using namespace std ;
 
 Route::Route() {
