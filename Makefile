@@ -3,6 +3,7 @@ all: bin/main
 bin/main: obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o obj/Pixel.o obj/Image.o obj/ImageViewer.o
 		g++ -g obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o obj/Pixel.o obj/Image.o obj/ImageViewer.o -o bin/main -lSDL2 -lSDL2_image
 
+
 obj/main.o: src/main.cpp src/Voiture.h src/Parking.h src/Route.h src/Place.h src/Position.h src/Date.h src/Pixel.h src/Image.h src/ImageViewer.h
 		g++ -g -Wall -c src/main.cpp -o obj/main.o
 

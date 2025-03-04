@@ -96,6 +96,10 @@ class Parking {
          * @brief Indique si le parking est plein.
          * @return true si le parking est plein, false sinon.
          */
+        
+        Place get_Place(int x) ;
+        void set_Place(int x, Place p) ;
+        
         bool get_EstPlein();
 
         /**
