@@ -21,12 +21,12 @@ ImageViewer::ImageViewer()
 
     
     window = SDL_CreateWindow(
-        "Voici l'mage présentée par ImageViewer.cpp",
+        "Voici l'image présentée par ImageViewer.cpp",
         SDL_WINDOWPOS_CENTERED,
         SDL_WINDOWPOS_CENTERED,
-        200,  
-        200,  
-        0     
+        800,  
+        600,  
+       	0
     );
     if( window == nullptr ) {
         SDL_Quit();
@@ -75,8 +75,8 @@ void ImageViewer::afficher(const Image &im) {
     
     SDL_Surface *image_surface = SDL_CreateRGBSurfaceWithFormatFrom(
         (void*)im.getData(),
-        dimx, dimy,
-        sizeof(Pixel)*8,       
+        dimx*25, dimy*25,
+        sizeof(Pixel),       
         dimx*sizeof(Pixel),    
         SDL_PIXELFORMAT_RGB24  
     );
