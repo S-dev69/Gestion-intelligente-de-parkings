@@ -1,7 +1,7 @@
 all: bin/main
 
-bin/main: obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o
-		g++ -g obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o -o bin/main
+bin/main: obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o 
+		g++ -g obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o -o bin/main 
 
 obj/main.o: src/main.cpp src/Voiture.h src/Parking.h src/Route.h src/Place.h src/Position.h src/Date.h
 		g++ -g -Wall -c src/main.cpp -o obj/main.o
