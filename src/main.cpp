@@ -9,6 +9,9 @@
 #include "Position.h"
 #include "Route.h"
 #include "Voiture.h"
+#include "Pixel.h"
+#include "Image.h"
+#include "ImageViewer.h"
 using namespace std ;
 
 int main() {
