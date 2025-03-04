@@ -1,14 +1,16 @@
+// Position.cpp
 #include "Position.h"
 #include <iostream>
 using namespace std;
 
 Position::Position() : pX(0), pY(0) {}
 
-Position::~Position() {
-    pX=0;
-    pY=0;
-}
+Position::Position(int x, int y) : pX(x), pY(y) {}  // Nouveau constructeur avec paramètres
 
+Position::~Position() {
+    pX = 0;
+    pY = 0;
+}
 
 int Position::get_pX() {
     return pX;
@@ -25,3 +27,4 @@ int Position::get_pY() {
 void Position::set_pY(int y) {
     pY = y;
 }
+

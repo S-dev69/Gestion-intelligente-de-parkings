@@ -1,9 +1,10 @@
 all: bin/main
 
-bin/main: obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o 
-		g++ -g obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o -o bin/main 
+bin/main: obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o obj/Pixel.o obj/Image.o obj/ImageViewer.o
+		g++ -g obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o obj/Pixel.o obj/Image.o obj/ImageViewer.o -o bin/main -lSDL2 -lSDL2_image
 
-obj/main.o: src/main.cpp src/Voiture.h src/Parking.h src/Route.h src/Place.h src/Position.h src/Date.h
+
+obj/main.o: src/main.cpp src/Voiture.h src/Parking.h src/Route.h src/Place.h src/Position.h src/Date.h src/Pixel.h src/Image.h src/ImageViewer.h
 		g++ -g -Wall -c src/main.cpp -o obj/main.o
 
 obj/Voiture.o: src/Voiture.h src/Voiture.cpp src/Parking.h src/Route.h src/Place.h src/Position.h src/Date.h
@@ -23,6 +24,15 @@ obj/Position.o: src/Position.h src/Position.cpp
 
 obj/Date.o: src/Date.h src/Date.cpp
 		g++ -g -Wall -c src/Date.cpp -o obj/Date.o
+
+obj/Pixel.o: src/Pixel.h src/Pixel.cpp
+		g++ -g -Wall -c src/Pixel.cpp -o obj/Pixel.o
+
+obj/Image.o: src/Image.h src/Image.cpp src/Pixel.h
+		g++ -g -Wall -c src/Image.cpp -o obj/Image.o
+
+obj/ImageViewer.o: src/ImageViewer.h src/ImageViewer.cpp src/Pixel.h src/Image.h
+		g++ -g -Wall -c src/ImageViewer.cpp -o obj/ImageViewer.o
 
 doc: doc/doxyfile
 		cd doc ; doxygen doxyfile
