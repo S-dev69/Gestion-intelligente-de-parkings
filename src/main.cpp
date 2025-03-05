@@ -43,6 +43,7 @@ int main() {
 //		}
 //	}
 
+
 	Image image(201, 201) ;
 	Pixel blanc(255, 255, 255);
     Pixel noir(0, 0, 0);
