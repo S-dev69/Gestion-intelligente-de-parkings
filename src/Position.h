@@ -10,9 +10,9 @@ class Position {
     
         ~Position();
     
-        int get_pX();
+        int get_pX() const ;
         void set_pX(int x);
-        int get_pY();
+        int get_pY() const ;
         void set_pY(int y);
     
     private:
