@@ -46,6 +46,12 @@ int main() {
 	for (int i = 0 ; i < 40 ; i++) {
 		pk.set_Place(i, t[i]) ;
 	}
+	
+	Voiture v ;
+	Position p0 ;
+	p0.set_pX(95) ;
+	p0.set_pY(180) ;
+	v.set_position_voiture(p0) ;
 
 	Image image(201, 201) ;
 	Pixel blanc(255, 255, 255);
@@ -53,6 +59,9 @@ int main() {
     Pixel rouge(255, 0, 0);
     Pixel bleu(0, 0, 255);
     Pixel vert(0, 255, 0);
+    Pixel jaune(255, 255, 0);
+    Pixel cyan(0, 255, 255) ;
+    Pixel magenta(255, 0, 255) ;
     Pixel gris(127, 127, 127) ;
     image.effacer(blanc) ;
     image.dessinerRectangle(pk.get_Position().get_pX(), pk.get_Position().get_pY(), pk.get_dimX(), pk.get_dimY(), noir) ;
@@ -64,6 +73,8 @@ int main() {
 	    	image.dessinerRectangle(pk.get_Place(10 * i + j).pos_place.get_pX() + 2, pk.get_Place(10 * i + j).pos_place.get_pY() + 2, pk.get_Place(10 * i + j).pos_place.get_pX() + pk.get_Place(10 * i + j).longueur - 2, pk.get_Place(10 * i + j).pos_place.get_pY() + pk.get_Place(10 * i + j).largeur - 2, blanc) ;
     	}
     }
+    image.dessinerRectangle(v.get_position_voiture().get_pX(), v.get_position_voiture().get_pY() - 10, v.get_position_voiture().get_pX() + 10, v.get_position_voiture().get_pY() + 10, bleu);
+    image.dessinerRectangle(v.get_position_voiture().get_pX() + 3, v.get_position_voiture().get_pY() - 5, v.get_position_voiture().get_pX() + 7, v.get_position_voiture().get_pY() + 5, rouge);
     ImageViewer imview; 
     imview.afficher(image);
 	return 0 ;
