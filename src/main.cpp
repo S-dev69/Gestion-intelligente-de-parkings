@@ -91,7 +91,7 @@ int main() {
 
     // Créer une voiture
     Voiture voiture;
-    voiture.set_position_voiture(Position(100, 100));  // Position initiale de la voiture
+    voiture.set_position_voiture(Position(45, 45));  // Position initiale de la voiture
 
     // Gestion des événements
     SDL_Event event;
