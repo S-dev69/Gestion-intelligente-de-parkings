@@ -13,10 +13,6 @@ using namespace std;
 
 void Voiture::deplacer(const Route & r, Parking & pi, const Place & pli, Position p, float deplacement_x, float deplacement_y, int nb_tours)
 {
-//	Position p = get_position_voiture() ;
-//	int deplacement_x = vitesse / 50 ;
-//	int deplacement_y = vitesse / 20 ;
-//	int nb_tours = 0 ;
 	set_vitesse(50);
 	if (nb_tours % 2 == 0) {
 		if (r.sens == 'e') {
