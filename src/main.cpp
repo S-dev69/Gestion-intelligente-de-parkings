@@ -3,6 +3,8 @@
 #include <time.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <stdexcept>
+#include <SDL2/SDL.h>
 #include "Date.h"
 #include "Parking.h"
 #include "Place.h"
@@ -12,119 +14,55 @@
 #include "Pixel.h"
 #include "Image.h"
 #include "ImageViewer.h"
-#include <SDL2/SDL.h>
-#include <vector>
-
 using namespace std ;
 
-
-// Fonction pour afficher une place de parking
-void afficherPlace(SDL_Renderer* renderer, Place& place) {
-    SDL_Rect rect;
-    rect.x = place.pos_place.get_pX();
-    rect.y = place.pos_place.get_pY();
-    rect.w = place.longueur;  // Largeur de la place
-    rect.h = place.largeur;   // Hauteur de la place
-    
-    if (place.dispo) {
-        SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);  // Vert pour une place libre
-    } else {
-        SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);  // Rouge pour une place occupée
-    }
-
-    SDL_RenderFillRect(renderer, &rect);
-}
-
-// Fonction pour afficher une voiture dans le parking
-void afficherVoiture(SDL_Renderer* renderer, Voiture& voiture) {
-    Position pos = voiture.get_position_voiture();
-    
-    SDL_Rect rect;
-    rect.x = pos.get_pX();
-    rect.y = pos.get_pY();
-    rect.w = 30;  // Largeur de la voiture
-    rect.h = 60;  // Hauteur de la voiture
-
-    SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);  // Bleu pour la voiture
-    SDL_RenderFillRect(renderer, &rect);
-}
-
 int main() {
-    // Initialiser SDL
-    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
-        cerr << "Erreur d'initialisation SDL: " << SDL_GetError() << endl;
-        return -1;
-    }
+	Position po ;
+	po.set_pX(0) ;
+	po.set_pY(0) ;
 
-    // Créer la fenêtre et le renderer
-    SDL_Window* window = SDL_CreateWindow("Parking avec SDL", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, 0);
-    if (!window) {
-        cerr << "Erreur de création de fenêtre: " << SDL_GetError() << endl;
-        SDL_Quit();
-        return -1;
-    }
+	Parking pk ;
+	pk.set_dimX(200) ;
+	pk.set_dimY(200) ;
+	pk.set_Position(po) ;
+//	Route rp ;
+//	rp.largeur = 190 ;
+//	rp.longueur = 30 ;
+//	rp.sens = 'e' ;
+//	rp.route.set_pX(50) ;
+//	rp.route.set_pY(50) ;
+//	pk.set_route_park(rp) ;
+//	Place tab[40] ;
+//	for (int i = 0 ; i < 4 ; i++) {
+//		for (int j = 0 ; j < 10 ; j++) {
+//			tab[10 * i + j].dispo = false ;
+//			tab[10 * i + j].longueur = 25 ;
+//			tab[10 * i + j].largeur = 17 ;
+//			tab[10 * i + j].pos_place.set_pX(pk.get_Position().get_pX() + 5 + (i + 1) * tab[10 * i + j].longueur + i * pk.get_route_park().longueur) ;
+//			tab[10 * i + j].pos_place.set_pY(pk.get_Position().get_pY() + 5 + (j + 1) * tab[10 * i + j].largeur) ;
+//		}
+//	}
 
-    SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
-    if (!renderer) {
-        cerr << "Erreur de création de renderer: " << SDL_GetError() << endl;
-        SDL_DestroyWindow(window);
-        SDL_Quit();
-        return -1;
-    }
 
-    // Créer un parking avec quelques places
-    Parking parking;
-    parking.set_dimX(10);  // 10 places en largeur
-    parking.set_dimY(5);   // 5 places en hauteur
-    parking.set_Prix(10.0f);
-    parking.set_idPark(1);
-    parking.set_EstPlein(false);
-    parking.set_NbPlaceLibre(10);
-
-    // Créer des places dans le parking
-    vector<Place> places;
-    for (int i = 0; i < 10; ++i) {
-        Position pos(i * 70, i < 5 ? 100 : 200);  // Disposer les places dans 2 lignes
-        Place place(pos, 60, 60, true);  // Taille des places: 60x60
-        places.push_back(place);
-    }
-
-    // Créer une voiture
-    Voiture voiture;
-    voiture.set_position_voiture(Position(45, 45));  // Position initiale de la voiture
-
-    // Gestion des événements
-    SDL_Event event;
-    bool quit = false;
-    while (!quit) {
-        while (SDL_PollEvent(&event)) {
-            if (event.type == SDL_QUIT) {
-                quit = true;
-            }
-        }
-
-        // Effacer la fenêtre
-        SDL_RenderClear(renderer);
-
-        // Afficher les places de parking
-        for (Place& place : places) {
-            afficherPlace(renderer, place);
-        }
-
-        // Afficher la voiture
-        afficherVoiture(renderer, voiture);
-
-        // Mettre à jour l'écran
-        SDL_RenderPresent(renderer);
-
-        // Délai pour rendre l'affichage
-        SDL_Delay(100);
-    }
-
-    // Nettoyage et fermeture
-    SDL_DestroyRenderer(renderer);
-    SDL_DestroyWindow(window);
-    SDL_Quit();
-
-    return 0;
+	Image image(201, 201) ;
+	Pixel blanc(255, 255, 255);
+    Pixel noir(0, 0, 0);
+    Pixel rouge(255, 0, 0);
+    Pixel bleu(0, 0, 255);
+    Pixel vert(0, 255, 0);
+    Pixel gris(127, 127, 127) ;
+    image.effacer(blanc) ;
+    image.dessinerRectangle(pk.get_Position().get_pX(), pk.get_Position().get_pY(), pk.get_dimX(), pk.get_dimY(), noir) ;
+    image.dessinerRectangle(pk.get_dimX() / 2 - 10, pk.get_dimY() - 5, pk.get_dimX() / 2 + 10, pk.get_dimY(), blanc) ;
+    image.dessinerRectangle(pk.get_Position().get_pX() + 5, pk.get_Position().get_pY() + 5, pk.get_dimX() - 5, pk.get_dimY() - 5, blanc);
+//    for (int i = 0 ; i < 4 ; i++) {
+//    	for (int j = 0 ; j < 10 ; j++) {
+//	    	image.dessinerRectangle(tab[10 * i + j].pos_place.get_pX(), tab[10 * i + j].pos_place.get_pY(), tab[10 * i + j].pos_place.get_pX() + (i + 1) * tab[10 * i + j].longueur + i * pk.get_route_park().longueur, tab[10 * i + j].pos_place.get_pY() + (j + 1) * tab[10 * i + j].largeur, gris) ;
+//    	}
+//    }
+	image.dessinerRectangle(30, 22, 55, 39, gris) ;
+	image.dessinerRectangle(32, 24, 53, 37, blanc) ;
+    ImageViewer imview; 
+    imview.afficher(image);
+	return 0 ;
 }
