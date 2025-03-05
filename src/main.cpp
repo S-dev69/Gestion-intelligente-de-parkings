@@ -25,14 +25,14 @@ int main() {
 	pk.set_dimX(200) ;
 	pk.set_dimY(200) ;
 	pk.set_Position(po) ;
-//	Route rp ;
-//	rp.largeur = 190 ;
-//	rp.longueur = 30 ;
-//	rp.sens = 'e' ;
-//	rp.route.set_pX(50) ;
-//	rp.route.set_pY(50) ;
-//	pk.set_route_park(rp) ;
-//	Place tab[40] ;
+	Route rp ;
+	rp.largeur = 190 ;
+	rp.longueur = 30 ;
+	rp.sens = 'e' ;
+	rp.route.set_pX(50) ;
+	rp.route.set_pY(50) ;
+	pk.set_route_park(rp) ;
+	Place tab[40] ;
 //	for (int i = 0 ; i < 4 ; i++) {
 //		for (int j = 0 ; j < 10 ; j++) {
 //			tab[10 * i + j].dispo = false ;
@@ -57,7 +57,7 @@ int main() {
     image.dessinerRectangle(pk.get_Position().get_pX() + 5, pk.get_Position().get_pY() + 5, pk.get_dimX() - 5, pk.get_dimY() - 5, blanc);
 //    for (int i = 0 ; i < 4 ; i++) {
 //    	for (int j = 0 ; j < 10 ; j++) {
-//	    	image.dessinerRectangle(tab[10 * i + j].pos_place.get_pX(), tab[10 * i + j].pos_place.get_pY(), tab[10 * i + j].pos_place.get_pX() + (i + 1) * tab[10 * i + j].longueur + i * pk.get_route_park().longueur, tab[10 * i + j].pos_place.get_pY() + (j + 1) * tab[10 * i + j].largeur, gris) ;
+//	    	image.dessinerRectangle(tab[10 * i + j].pos_place.get_pX(), tab[10 * i + j].pos_place.get_pY(), tab[10 * i + j].pos_place.get_pX() + tab[10 * i + j].longueur, tab[10 * i + j].pos_place.get_pY() + tab[10 * i + j].largeur, gris) ;
 //    	}
 //    }
 	image.dessinerRectangle(30, 22, 55, 39, gris) ;
