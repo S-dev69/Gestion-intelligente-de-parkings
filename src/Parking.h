@@ -131,6 +131,7 @@ class Parking {
          * @param r Nouvelle route du parking.
          */
         void set_route_park(Route r);
+        void affecter_tableau(int taille) ;
 };
 
 #endif

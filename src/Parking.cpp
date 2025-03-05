@@ -54,8 +54,20 @@ void Parking::set_Prix(float PrixProposer) {
 int Parking::get_idPark()  {
     return idPark;
 }
-void Parking:: set_idPark(int identif){
+void Parking::set_idPark(int identif){
     idPark=identif;
+}
+
+Place Parking::get_Place(int x) {
+	return tab[x] ;
+}
+
+void Parking::set_Place(int x, Place p) {
+	tab[x].dispo = p.dispo ;
+	tab[x].longueur = p.longueur ;
+	tab[x].largeur = p.largeur ;
+	tab[x].pos_place.set_pX(p.pos_place.get_pX()) ;
+	tab[x].pos_place.set_pY(p.pos_place.get_pY()) ;
 }
 
 bool Parking::get_EstPlein()  {
@@ -84,4 +96,8 @@ void Parking::set_route_park(Route r) {
 	route_park.longueur = r.longueur ;
 	route_park.largeur = r.largeur ;
 	route_park.sens = r.sens ;
+}
+
+void Parking::affecter_tableau(int taille) {
+	tab = new Place[taille] ;
 }

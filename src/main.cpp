@@ -32,17 +32,20 @@ int main() {
 	rp.route.set_pX(50) ;
 	rp.route.set_pY(50) ;
 	pk.set_route_park(rp) ;
-	Place tab[40] ;
+	Place t[40] ;
 	for (int i = 0 ; i < 4 ; i++) {
 		for (int j = 0 ; j < 10 ; j++) {
-			tab[10 * i + j].dispo = false ;
-			tab[10 * i + j].longueur = 25 ;
-			tab[10 * i + j].largeur = 17 ;
-			tab[10 * i + j].pos_place.set_pX(pk.get_Position().get_pX() + 5 + i * (tab[10 * i + j].longueur + pk.get_route_park().longueur)) ;
-			tab[10 * i + j].pos_place.set_pY(pk.get_Position().get_pY() + 5 + (j + 1) * tab[10 * i + j].largeur) ;
+			t[10 * i + j].dispo = false ;
+			t[10 * i + j].longueur = 25 ;
+			t[10 * i + j].largeur = 17 ;
+			t[10 * i + j].pos_place.set_pX(pk.get_Position().get_pX() + 5 + i * (t[10 * i + j].longueur + pk.get_route_park().longueur)) ;
+			t[10 * i + j].pos_place.set_pY(pk.get_Position().get_pY() + 5 + (j + 1) * t[10 * i + j].largeur) ;
 		}
 	}
-
+	pk.affecter_tableau(40) ;
+	for (int i = 0 ; i < 40 ; i++) {
+		pk.set_Place(i, t[i]) ;
+	}
 
 	Image image(201, 201) ;
 	Pixel blanc(255, 255, 255);
@@ -57,8 +60,8 @@ int main() {
     image.dessinerRectangle(pk.get_Position().get_pX() + 5, pk.get_Position().get_pY() + 5, pk.get_dimX() - 5, pk.get_dimY() - 5, blanc);
     for (int i = 0 ; i < 4 ; i++) {
     	for (int j = 0 ; j < 10 ; j++) {
-	    	image.dessinerRectangle(tab[10 * i + j].pos_place.get_pX(), tab[10 * i + j].pos_place.get_pY(), tab[10 * i + j].pos_place.get_pX() + tab[10 * i + j].longueur, tab[10 * i + j].pos_place.get_pY() + tab[10 * i + j].largeur, gris) ;
-	    	image.dessinerRectangle(tab[10 * i + j].pos_place.get_pX() + 2, tab[10 * i + j].pos_place.get_pY() + 2, tab[10 * i + j].pos_place.get_pX() + tab[10 * i + j].longueur - 2, tab[10 * i + j].pos_place.get_pY() + tab[10 * i + j].largeur - 2, blanc) ;
+	    	image.dessinerRectangle(pk.get_Place(10 * i + j).pos_place.get_pX(), pk.get_Place(10 * i + j).pos_place.get_pY(), pk.get_Place(10 * i + j).pos_place.get_pX() + pk.get_Place(10 * i + j).longueur, pk.get_Place(10 * i + j).pos_place.get_pY() + pk.get_Place(10 * i + j).largeur, gris) ;
+	    	image.dessinerRectangle(pk.get_Place(10 * i + j).pos_place.get_pX() + 2, pk.get_Place(10 * i + j).pos_place.get_pY() + 2, pk.get_Place(10 * i + j).pos_place.get_pX() + pk.get_Place(10 * i + j).longueur - 2, pk.get_Place(10 * i + j).pos_place.get_pY() + pk.get_Place(10 * i + j).largeur - 2, blanc) ;
     	}
     }
     ImageViewer imview; 
