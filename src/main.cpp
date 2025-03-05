@@ -84,8 +84,8 @@ int main() {
     }
 
     for (int i = 0; i < 40; i++) {
-        image.dessinerRectangle(voitures[i].get_position_voiture().get_pX(), voitures[i].get_position_voiture().get_pY() - 5, voitures[i].get_position_voiture().get_pX() + 10, voitures[i].get_position_voiture().get_pY() + 10, bleu); 
-        image.dessinerRectangle(voitures[i].get_position_voiture().get_pX() + 3, voitures[i].get_position_voiture().get_pY() - 5,voitures[i].get_position_voiture().get_pX() + 7, voitures[i].get_position_voiture().get_pY() + 5, rouge); 
+        image.dessinerRectangle(voitures[i].get_position_voiture().get_pX(), voitures[i].get_position_voiture().get_pY() - 5, voitures[i].get_position_voiture().get_pX() + 20, voitures[i].get_position_voiture().get_pY() + 5, bleu); 
+        image.dessinerRectangle(voitures[i].get_position_voiture().get_pX() + 5, voitures[i].get_position_voiture().get_pY() - 2,voitures[i].get_position_voiture().get_pX() + 15, voitures[i].get_position_voiture().get_pY() + 2, rouge); 
     }
 
     ImageViewer imview;
