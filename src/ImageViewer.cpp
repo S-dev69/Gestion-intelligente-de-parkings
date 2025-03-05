@@ -75,11 +75,11 @@ void ImageViewer::afficher(const Image &im) {
     
     SDL_Surface *image_surface = SDL_CreateRGBSurfaceWithFormatFrom(
         (void*)im.getData(),
-        dimx*25, dimy*25,
-        sizeof(Pixel),       
-        dimx*sizeof(Pixel),    
+        dimx, dimy,            // Taille correcte
+        24,                    // Profondeur couleur en bits (24 pour RGB24)
+        dimx * 3,              // Pitch (3 octets par pixel)
         SDL_PIXELFORMAT_RGB24  
-    );
+    );    
     if( image_surface == nullptr )
         throw std::runtime_error("ERREUR: Impossible de créer une Surface SDL");
 
