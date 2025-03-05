@@ -37,7 +37,7 @@ int main() {
     Place t[40];
     for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 10; j++) {
-            t[10 * i + j].dispo = false;
+            t[10 * i + j].dispo = true;
             t[10 * i + j].longueur = 25;
             t[10 * i + j].largeur = 17;
             t[10 * i + j].pos_place.set_pX(pk.get_Position().get_pX() + 5 + i * (t[10 * i + j].longueur + pk.get_route_park().longueur));
@@ -97,7 +97,7 @@ int main() {
 	do {
 	    sleep(1) ;
 	    image.dessinerRectangle(v.get_position_voiture().get_pX(), v.get_position_voiture().get_pY() - 10, v.get_position_voiture().get_pX() + 10, v.get_position_voiture().get_pY() + 10, blanc); 
-	    v.deplacer(pk.get_route_park(), pk, pk.get_Place(0), v.get_position_voiture(), v.get_vitesse() / 50, v.get_vitesse() / 20, nb_tours) ;
+	    v.deplacer(pk.get_route_park(), pk, pk.get_Place(10), v.get_position_voiture(), v.get_vitesse() / 50, v.get_vitesse() / 20, nb_tours) ;
 	    image.dessinerRectangle(v.get_position_voiture().get_pX(), v.get_position_voiture().get_pY() - 10, v.get_position_voiture().get_pX() + 10, v.get_position_voiture().get_pY() + 10, bleu); 
 		image.dessinerRectangle(v.get_position_voiture().get_pX() + 3, v.get_position_voiture().get_pY() - 5, v.get_position_voiture().get_pX() + 7, v.get_position_voiture().get_pY() + 5, rouge);
 	} while (v.get_vitesse() != 0) ;
