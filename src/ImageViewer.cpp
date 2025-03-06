@@ -70,7 +70,7 @@ ImageViewer::~ImageViewer() {
 void ImageViewer::afficher(const Image &im) {
 
     unsigned int dimx, dimy;
-    im.getDim(dimx, dimy);  
+    im.getDim(dimx, dimy);
 
     
     SDL_Surface *image_surface = SDL_CreateRGBSurfaceWithFormatFrom(
