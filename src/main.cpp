@@ -97,7 +97,7 @@ int main() {
 //	image.dessinerRectangle(v.get_position_voiture().get_pX() + 3, v.get_position_voiture().get_pY() - 5, v.get_position_voiture().get_pX() + 7, v.get_position_voiture().get_pY() + 5, rouge);
 	do {
 		srand((unsigned int)time(NULL)) ;
-//	    sleep(1) ;
+	    sleep(1) ;
 	    image.dessinerRectangle(v.get_position_voiture().get_pX(), v.get_position_voiture().get_pY() - 10, v.get_position_voiture().get_pX() + 10, v.get_position_voiture().get_pY() + 10, blanc); 
 	    v.deplacer(pk.get_route_park(), pk, pk.get_Place(rand() % 40), v.get_position_voiture(), v.get_vitesse() / 50, v.get_vitesse() / 20, nb_tours) ;
 	    cout << "Position voiture : (" << v.get_position_voiture().get_pX() << ", " << v.get_position_voiture().get_pY() << ")" << endl ;

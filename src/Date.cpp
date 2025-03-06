@@ -10,7 +10,7 @@ Date::Date()
 }
 
 Date::~Date() {
-	cout << "Date détruite";
+
 }
 
 void Date::saisir() {
