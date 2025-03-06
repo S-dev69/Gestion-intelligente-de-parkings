@@ -44,9 +44,9 @@ void Voiture::deplacer(const Route & r, Parking & pi, const Place & pli, Positio
 				set_position_voiture(pli.pos_place) ;
 				set_vitesse(0) ;
 			}
-			set_position_voiture(p) ;
 		}
 	}
+	set_position_voiture(p) ;
 }
 
 
@@ -116,7 +116,8 @@ void Voiture::set_modele(string mdl)
 
 void Voiture::set_position_voiture(Position pv)
 {
-	position_voiture = pv;
+	position_voiture.set_pX(pv.get_pX()) ;
+	position_voiture.set_pY(pv.get_pY()) ;
 }
 
 unsigned int Voiture::get_vitesse() {

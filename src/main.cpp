@@ -64,6 +64,7 @@ int main() {
 	p0.set_pX(95) ;
 	p0.set_pY(180) ;
 	v.set_position_voiture(p0) ;
+	v.set_vitesse(50) ;
 
     Image image(201, 201);
     Pixel blanc(255, 255, 255);
@@ -92,14 +93,15 @@ int main() {
 //        image.dessinerRectangle(voitures[i].get_position_voiture().get_pX(), voitures[i].get_position_voiture().get_pY() - 5, voitures[i].get_position_voiture().get_pX() + 20, voitures[i].get_position_voiture().get_pY() + 5, bleu); 
 //        image.dessinerRectangle(voitures[i].get_position_voiture().get_pX() + 5, voitures[i].get_position_voiture().get_pY() - 2,voitures[i].get_position_voiture().get_pX() + 15, voitures[i].get_position_voiture().get_pY() + 2, rouge); 
 //    }
-    image.dessinerRectangle(v.get_position_voiture().get_pX(), v.get_position_voiture().get_pY() - 10, v.get_position_voiture().get_pX() + 10, v.get_position_voiture().get_pY() + 10, bleu); 
-	image.dessinerRectangle(v.get_position_voiture().get_pX() + 3, v.get_position_voiture().get_pY() - 5, v.get_position_voiture().get_pX() + 7, v.get_position_voiture().get_pY() + 5, rouge);
+//  image.dessinerRectangle(v.get_position_voiture().get_pX(), v.get_position_voiture().get_pY() - 10, v.get_position_voiture().get_pX() + 10, v.get_position_voiture().get_pY() + 10, bleu); 
+//	image.dessinerRectangle(v.get_position_voiture().get_pX() + 3, v.get_position_voiture().get_pY() - 5, v.get_position_voiture().get_pX() + 7, v.get_position_voiture().get_pY() + 5, rouge);
 	do {
-	    sleep(1) ;
-	    image.dessinerRectangle(v.get_position_voiture().get_pX(), v.get_position_voiture().get_pY() - 10, v.get_position_voiture().get_pX() + 10, v.get_position_voiture().get_pY() + 10, blanc); 
+//	    sleep(1) ;
+//	    image.dessinerRectangle(v.get_position_voiture().get_pX(), v.get_position_voiture().get_pY() - 10, v.get_position_voiture().get_pX() + 10, v.get_position_voiture().get_pY() + 10, blanc); 
 	    v.deplacer(pk.get_route_park(), pk, pk.get_Place(10), v.get_position_voiture(), v.get_vitesse() / 50, v.get_vitesse() / 20, nb_tours) ;
-	    image.dessinerRectangle(v.get_position_voiture().get_pX(), v.get_position_voiture().get_pY() - 10, v.get_position_voiture().get_pX() + 10, v.get_position_voiture().get_pY() + 10, bleu); 
-		image.dessinerRectangle(v.get_position_voiture().get_pX() + 3, v.get_position_voiture().get_pY() - 5, v.get_position_voiture().get_pX() + 7, v.get_position_voiture().get_pY() + 5, rouge);
+	    cout << "Position voiture : (" << v.get_position_voiture().get_pX() << ", " << v.get_position_voiture().get_pY() << ")" << endl ;
+//	    image.dessinerRectangle(v.get_position_voiture().get_pX(), v.get_position_voiture().get_pY() - 10, v.get_position_voiture().get_pX() + 10, v.get_position_voiture().get_pY() + 10, bleu); 
+//		image.dessinerRectangle(v.get_position_voiture().get_pX() + 3, v.get_position_voiture().get_pY() - 5, v.get_position_voiture().get_pX() + 7, v.get_position_voiture().get_pY() + 5, rouge);
 	} while (v.get_vitesse() != 0) ;
     ImageViewer imview;
     imview.afficher(image);
