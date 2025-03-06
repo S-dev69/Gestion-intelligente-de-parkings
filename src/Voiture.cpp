@@ -11,37 +11,45 @@ using namespace std;
 #include "Route.h"
 #include "Place.h"
 
-void Voiture::deplacer(const Route & r, Parking & pi, const Place & pli, Position p, float deplacement_x, float deplacement_y, int nb_tours)
+void Voiture::deplacer(const Route & r, Parking & pi, const Place & pli, Position p, float deplacement_x, float deplacement_y, int & nb_tours)
 {
 	set_vitesse(50);
 	if (nb_tours % 2 == 0) {
 		if (r.sens == 'e') {
 			p.set_pX(p.get_pX() + deplacement_x) ;
+			cout << "N°1" << endl ;
 		}
 		if (r.sens == 'o') {
 			p.set_pX(p.get_pX() - deplacement_x) ;
+			cout << "N°2" << endl ;
 		}
 	}
 	else {
 		if (r.sens == 'n') {
 			p.set_pY(p.get_pY() + deplacement_y) ;
+			cout << "N°3" << endl ;
 		}
 		if (r.sens == 's') {
 			p.set_pY(p.get_pY() - deplacement_y) ;
+			cout << "N°4" << endl ;
 		}
 	}
 	if (p.get_pX() > pi.get_Position().get_pX() - 10 ) {
 		set_vitesse(0) ;
+		cout << "N°5" << endl ;
 		sleep(2) ;
 		if (conducteur_voiture.prix_max_reservation < pi.get_Prix() || conducteur_voiture.solde < pi.get_Prix() || pi.get_EstPlein()) {
 			set_vitesse(50) ;
+			cout << "N°6" << endl ;
 		}
 		else {
-			p.set_pY(pi.get_Position().get_pY() + 1) ;
+			cout << "N°7" << endl ;
 			nb_tours ++ ;
 			set_vitesse(20) ;
 			if (p.get_pY() > pli.pos_place.get_pY() - 10 && pli.dispo == true) {
-				set_position_voiture(pli.pos_place) ;
+				p.set_pX(pli.pos_place.get_pX()) ;
+				p.set_pY(pli.pos_place.get_pY()) ;
+				cout << "N°8" << endl ;
 				set_vitesse(0) ;
 			}
 		}
