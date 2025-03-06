@@ -24,8 +24,8 @@ ImageViewer::ImageViewer()
         "Voici l'image présentée par ImageViewer.cpp",
         SDL_WINDOWPOS_CENTERED,
         SDL_WINDOWPOS_CENTERED,
-        800,  
-        600,  
+        201,  
+        201,  
        	0
     );
     if( window == nullptr ) {
