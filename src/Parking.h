@@ -36,7 +36,7 @@ class Parking {
          * @brief Récupère la largeur du parking.
          * @return La largeur du parking.
          */
-        int get_dimX();
+        int get_dimX() const;
 
         /**
          * @brief Définit la largeur du parking.
@@ -48,7 +48,7 @@ class Parking {
          * @brief Récupère la hauteur du parking.
          * @return La hauteur du parking.
          */
-        int get_dimY();
+        int get_dimY() const;
 
         /**
          * @brief Définit la hauteur du parking.
@@ -60,7 +60,7 @@ class Parking {
          * @brief Récupère la position du parking.
          * @return La position actuelle du parking.
          */
-        Position get_Position();
+        Position get_Position() const;
 
         /**
          * @brief Définit la position du parking.
@@ -72,7 +72,7 @@ class Parking {
          * @brief Récupère le prix du stationnement.
          * @return Le prix du parking.
          */
-        float get_Prix();
+        float get_Prix() const;
 
         /**
          * @brief Définit le prix du stationnement.
@@ -90,17 +90,17 @@ class Parking {
          * @brief Récupère l'identifiant du parking.
          * @return L'identifiant du parking.
          */
-        int get_idPark();
+        int get_idPark() const;
 
         /**
          * @brief Indique si le parking est plein.
          * @return true si le parking est plein, false sinon.
          */
         
-        Place get_Place(int x) ;
+        Place get_Place(int x) const ;
         void set_Place(int x, Place p) ;
         
-        bool get_EstPlein();
+        bool get_EstPlein() const;
 
         /**
          * @brief Définit l'état de remplissage du parking.
@@ -112,7 +112,7 @@ class Parking {
          * @brief Récupère le nombre de places libres dans le parking.
          * @return Nombre de places libres.
          */
-        int get_NbPlaceLibre();
+        int get_NbPlaceLibre() const;
 
         /**
          * @brief Définit le nombre de places libres dans le parking.
@@ -124,7 +124,7 @@ class Parking {
          * @brief Récupère la route associée au parking.
          * @return La route du parking.
          */
-        Route get_route_park();
+        Route get_route_park() const;
 
         /**
          * @brief Définit la route associée au parking.

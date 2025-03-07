@@ -58,7 +58,7 @@ public:
      * @brief Obtient la marque de la voiture.
      * @return La marque de la voiture.
      */
-    string get_marque();
+    string get_marque() const;
 
     /**
      * @brief Définit la marque de la voiture.
@@ -70,7 +70,7 @@ public:
      * @brief Obtient le modèle de la voiture.
      * @return Le modèle de la voiture.
      */
-    string get_modele();
+    string get_modele() const;
 
     /**
      * @brief Définit le modèle de la voiture.
@@ -82,7 +82,7 @@ public:
      * @brief Obtient la position actuelle de la voiture.
      * @return La position de la voiture sous forme d'objet Position.
      */
-    Position get_position_voiture();
+    Position get_position_voiture() const;
 
     /**
      * @brief Définit la position actuelle de la voiture.
@@ -94,7 +94,7 @@ public:
      * @brief Obtient la vitesse actuelle de la voiture.
      * @return La vitesse de la voiture (en unités arbitraires).
      */
-    unsigned int get_vitesse();
+    unsigned int get_vitesse() const;
 
     /**
      * @brief Définit la vitesse actuelle de la voiture.

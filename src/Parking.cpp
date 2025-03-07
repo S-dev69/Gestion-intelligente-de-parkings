@@ -18,7 +18,7 @@ Parking::~Parking() {
     
 }
 
-int Parking::get_dimX() {
+int Parking::get_dimX() const {
     return dimX;
 }
 
@@ -26,7 +26,7 @@ void Parking::set_dimX(int x) {
     dimX = x;
 }
 
-int Parking::get_dimY()  {
+int Parking::get_dimY() const {
     return dimY;
 }
 
@@ -34,7 +34,7 @@ void Parking::set_dimY(int y) {
     dimY = y;
 }
 
-Position Parking::get_Position() {
+Position Parking::get_Position() const {
 	return Position_Originale ;
 }
 
@@ -43,7 +43,7 @@ void Parking::set_Position(Position p) {
 	Position_Originale.set_pY(p.get_pY()) ;
 }
 
-float Parking::get_Prix()  {
+float Parking::get_Prix() const {
     return PrixPark;
 }
 
@@ -51,14 +51,14 @@ void Parking::set_Prix(float PrixProposer) {
     PrixPark = PrixProposer;
 }
 
-int Parking::get_idPark()  {
+int Parking::get_idPark() const {
     return idPark;
 }
 void Parking::set_idPark(int identif){
     idPark=identif;
 }
 
-Place Parking::get_Place(int x) {
+Place Parking::get_Place(int x) const {
 	return tab[x] ;
 }
 
@@ -70,7 +70,7 @@ void Parking::set_Place(int x, Place p) {
 	tab[x].pos_place.set_pY(p.pos_place.get_pY()) ;
 }
 
-bool Parking::get_EstPlein()  {
+bool Parking::get_EstPlein() const {
     return Est_Plein;
 }
 
@@ -78,7 +78,7 @@ void Parking::set_EstPlein(bool libre) {
     Est_Plein = libre;
 }
 
-int Parking::get_NbPlaceLibre()  {
+int Parking::get_NbPlaceLibre() const {
     return NbPlaceLibre;
 }
 
@@ -86,7 +86,7 @@ void Parking::set_NbPlaceLibre(int nbPlace) {
     NbPlaceLibre = nbPlace;
 }
 
-Route Parking::get_route_park() {
+Route Parking::get_route_park() const {
 	return route_park ;
 }
 

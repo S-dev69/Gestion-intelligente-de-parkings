@@ -96,7 +96,7 @@ void Voiture::payer( Parking &p)
 
 }
 
-string Voiture::get_marque()
+string Voiture::get_marque() const
 {
     return marque;
 }
@@ -106,7 +106,7 @@ void Voiture::set_marque(string m)
  marque = m;
 }
 
-string Voiture::get_modele()
+string Voiture::get_modele() const
 {
     return modele ;
 }
@@ -116,7 +116,7 @@ void Voiture::set_modele(string mdl)
     modele = mdl;
 }
 
- Position Voiture::get_position_voiture()
+ Position Voiture::get_position_voiture() const
  {
     return position_voiture;
  }
@@ -128,7 +128,7 @@ void Voiture::set_position_voiture(Position pv)
 	position_voiture.set_pY(pv.get_pY()) ;
 }
 
-unsigned int Voiture::get_vitesse() {
+unsigned int Voiture::get_vitesse() const {
 	return vitesse ;
 }
 
