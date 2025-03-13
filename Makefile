@@ -1,17 +1,12 @@
 # Cibles par défaut
 all: bin/main
 
-<<<<<<< HEAD
 # Lien de l'exécutable final avec SFML
 bin/main: obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o
 		g++ -g obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o -o bin/main -lsfml-graphics -lsfml-window -lsfml-system
 
 # Compilation de main.o
-=======
-bin/main: obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o
-		g++ -g obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o -o bin/main -lSDL2 -lSDL2_image
 
->>>>>>> 9f070b301122d4b88a6147b9d28d015245394b0e
 obj/main.o: src/main.cpp src/Voiture.h src/Parking.h src/Route.h src/Place.h src/Position.h src/Date.h
 		g++ -g -Wall -c src/main.cpp -o obj/main.o
 
