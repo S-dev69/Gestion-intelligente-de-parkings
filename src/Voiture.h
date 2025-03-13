@@ -45,7 +45,7 @@ public:
      * @param pli La place où la voiture peut s'arrêter.
      * @note La voiture se déplacera dynamiquement jusqu'à trouver une place libre.
      */
-    void deplacer(const Route &r, Parking &pi, const Place &pli, Position p, float deplacement_x, float deplacement_y, int & nb_tours);
+    void deplacer(const Route &r, Parking &pi, Place &pli, Position p, float deplacement_x, float deplacement_y, int & nb_tours);
 
     /**
      * @brief Effectue le paiement du stationnement.

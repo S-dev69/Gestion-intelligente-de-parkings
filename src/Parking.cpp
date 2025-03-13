@@ -11,11 +11,8 @@ Parking::Parking()
 Parking::~Parking() {
     if (tab != nullptr){
         delete[] tab;
-        
     }
-    
     tab = nullptr;
-    
 }
 
 int Parking::get_dimX() const {
@@ -39,8 +36,7 @@ Position Parking::get_Position() const {
 }
 
 void Parking::set_Position(Position p) {
-	Position_Originale.set_pX(p.get_pX()) ;
-	Position_Originale.set_pY(p.get_pY()) ;
+    Position_Originale = p;
 }
 
 float Parking::get_Prix() const {
@@ -54,20 +50,22 @@ void Parking::set_Prix(float PrixProposer) {
 int Parking::get_idPark() const {
     return idPark;
 }
+
 void Parking::set_idPark(int identif){
-    idPark=identif;
+    idPark = identif;
 }
 
 Place Parking::get_Place(int x) const {
-	return tab[x] ;
+    return tab[x];
 }
 
 void Parking::set_Place(int x, Place p) {
-	tab[x].dispo = p.dispo ;
-	tab[x].longueur = p.longueur ;
-	tab[x].largeur = p.largeur ;
-	tab[x].pos_place.set_pX(p.pos_place.get_pX()) ;
-	tab[x].pos_place.set_pY(p.pos_place.get_pY()) ;
+    if (x >= 0 && x < NbPlaceLibre) {  // Assurez-vous que l'indice est valide
+        tab[x].dispo = p.dispo;
+        tab[x].longueur = p.longueur;
+        tab[x].largeur = p.largeur;
+        tab[x].pos_place = p.pos_place;  // Affectation directe
+    }
 }
 
 bool Parking::get_EstPlein() const {
@@ -84,20 +82,25 @@ int Parking::get_NbPlaceLibre() const {
 
 void Parking::set_NbPlaceLibre(int nbPlace) {
     NbPlaceLibre = nbPlace;
+    Est_Plein = (NbPlaceLibre == 0);  // Synchronisation avec Est_Plein
 }
 
 Route Parking::get_route_park() const {
-	return route_park ;
+    return route_park;
 }
 
 void Parking::set_route_park(Route r) {
-	route_park.route.set_pX(r.route.get_pX()) ;
-	route_park.route.set_pY(r.route.get_pY()) ;
-	route_park.longueur = r.longueur ;
-	route_park.largeur = r.largeur ;
-	route_park.sens = r.sens ;
+    route_park.route.set_pX(r.route.get_pX());
+    route_park.route.set_pY(r.route.get_pY());
+    route_park.longueur = r.longueur;
+    route_park.largeur = r.largeur;
+    route_park.sens = r.sens;
 }
 
 void Parking::affecter_tableau(int taille) {
-	tab = new Place[taille] ;
+    if (taille > 0) {
+        tab = new Place[taille];
+    } else {
+        cout << "Erreur: taille invalide pour le tableau." << endl;
+    }
 }
