@@ -97,7 +97,6 @@ void ImageViewer::afficher(const Image &im) {
 
     SDL_Event event;
     while( true ) {
-
         while( SDL_PollEvent(&event) ) {
             switch( event.type ) {
             case SDL_QUIT:
@@ -156,6 +155,7 @@ void ImageViewer::afficher(const Image &im) {
         SDL_RenderPresent(renderer);  
 
         SDL_Delay(100);  
+
     }
 
 end:
