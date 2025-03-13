@@ -1,7 +1,6 @@
 # Cibles par défaut
 all: bin/main
 
-
 # Lien de l'exécutable final avec SFML
 bin/main: obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o
 		g++ -g obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o -o bin/main -lsfml-graphics -lsfml-window -lsfml-system
