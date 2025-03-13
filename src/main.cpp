@@ -1,48 +1,33 @@
-
 #include <SFML/Graphics.hpp>
-#include "Voiture.h"
-#include "Route.h"
-#include "Parking.h"
-#include "Place.h"
-#include "Position.h"
 
 int main() {
-    // Créer une fenêtre SFML
     sf::RenderWindow window(sf::VideoMode(800, 600), "Simulation Voiture");
 
-    // Créer une route (représentée par un rectangle)
-    sf::RectangleShape roadShape(sf::Vector2f(500.f, 20.f));  // Route de longueur 500px et largeur 20px
-    roadShape.setFillColor(sf::Color(169, 169, 169));  // Couleur grise pour la route (utilisation du RGB)
-    roadShape.setPosition(100.f, 250.f);  // Position de la route
+    // Création de la route
+    sf::RectangleShape roadShape(sf::Vector2f(500.f, 20.f));
+    roadShape.setFillColor(sf::Color(169, 169, 169));
+    roadShape.setPosition(100.f, 250.f);
 
-    // Créer un parking (représenté par un rectangle bleu)
-    sf::RectangleShape parkingShape(sf::Vector2f(200.f, 100.f)); // Taille du parking
-    parkingShape.setFillColor(sf::Color::Blue);  // Couleur du parking
-    parkingShape.setPosition(500.f, 200.f); // Position du parking
+    // Création du parking
+    sf::RectangleShape parkingShape(sf::Vector2f(200.f, 100.f));
+    parkingShape.setFillColor(sf::Color::Blue);
+    parkingShape.setPosition(500.f, 200.f);
 
-    // Créer une place dans le parking (petit rectangle rouge)
-    sf::RectangleShape placeShape(sf::Vector2f(50.f, 50.f));  // Taille de la place
-    placeShape.setFillColor(sf::Color::Red);  // Couleur de la place
-    placeShape.setPosition(510.f, 210.f);  // Position de la place dans le parking
+    // Création de la place de stationnement
+    sf::RectangleShape placeShape(sf::Vector2f(50.f, 50.f));
+    placeShape.setFillColor(sf::Color::Red);
+    placeShape.setPosition(510.f, 210.f);
 
-    // Créer un objet voiture
-    Voiture voiture;
-    Position positionVoiture(100, 100); // Position initiale
-    voiture.set_position_voiture(positionVoiture);
+    // Création de la voiture
+    sf::RectangleShape carShape(sf::Vector2f(50.f, 30.f));
+    carShape.setFillColor(sf::Color::Green);
+    sf::Vector2f carPosition(100.f, 235.f); // Aligné avec la route
+    carShape.setPosition(carPosition);
 
-    // Créer un objet rectangle pour représenter la voiture
-    sf::RectangleShape carShape(sf::Vector2f(50.f, 30.f));  // Taille de la voiture
-    carShape.setFillColor(sf::Color::Green);  // Couleur de la voiture
-    carShape.setPosition(positionVoiture.get_pX(), positionVoiture.get_pY());
-
-    // Créer une horloge pour l'animation
     sf::Clock clock;
+    float vitesseX = 2.f, vitesseY = 0.f;
+    bool enRoute = true;
 
-    // Variables de mouvement automatique
-    float vitesseX = 2.f;  // Vitesse de déplacement de la voiture sur l'axe X
-    float vitesseY = 0.f;  // Vitesse de déplacement de la voiture sur l'axe Y (déplace la voiture uniquement en horizontal ici)
-
-    // Boucle de gestion de l'affichage et de l'animation
     while (window.isOpen()) {
         sf::Event event;
         while (window.pollEvent(event)) {
@@ -50,41 +35,29 @@ int main() {
                 window.close();
         }
 
-        // Logique de déplacement automatique de la voiture
-        positionVoiture.set_pX(positionVoiture.get_pX() + vitesseX); // Déplacer la voiture automatiquement sur l'axe X
-        positionVoiture.set_pY(positionVoiture.get_pY() + vitesseY); // Déplacer la voiture automatiquement sur l'axe Y
-
-        // Si la voiture atteint la fin de la route, on la fait revenir au début (animation circulaire)
-        if (positionVoiture.get_pX() > 600) {  // Limite la position de la voiture pour simuler un mouvement de retour
-            positionVoiture.set_pX(100);  // Réinitialiser la position X de la voiture
+        // Déplacement de la voiture
+        if (enRoute) {
+            carPosition.x += vitesseX;
+            if (carPosition.x >= 500) { // Arrivée au parking
+                enRoute = false;
+                vitesseX = 0;
+                vitesseY = -2.f; // Tourne vers le parking
+            }
+        } else {
+            carPosition.y += vitesseY;
+            if (carPosition.y <= 210) { // Position alignée avec la place
+                vitesseY = 0;
+            }
         }
+        carShape.setPosition(carPosition);
 
-        // Mettre à jour la position de la voiture dans l'affichage
-        carShape.setPosition(positionVoiture.get_pX(), positionVoiture.get_pY());
-
-        // Effacer l'écran (mettre le fond en noir)
+        // Rendu
         window.clear(sf::Color::Black);
-
-        // Dessiner la route
         window.draw(roadShape);
-
-        // Dessiner le parking
         window.draw(parkingShape);
-
-        // Dessiner la place dans le parking
         window.draw(placeShape);
-
-        // Dessiner la voiture
         window.draw(carShape);
-
-        // Afficher ce qui a été dessiné
         window.display();
-
-        // Pour contrôler la vitesse de l'animation
-        sf::Time elapsed = clock.getElapsedTime();
-        if (elapsed.asSeconds() > 0.01f) {  // Tous les 10ms
-            clock.restart();
-        }
     }
 
     return 0;
