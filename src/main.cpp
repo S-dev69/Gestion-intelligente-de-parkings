@@ -1,64 +1,94 @@
 #include <SFML/Graphics.hpp>
+#include <vector>
+#include <cmath>  // Ajoute cette ligne pour sqrt
+
+struct Car {
+    sf::RectangleShape shape;
+    sf::Vector2f target;
+    bool moving = true;
+};
 
 int main() {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Simulation Voiture");
+    sf::RenderWindow window(sf::VideoMode(900, 700), "Simulation Parking");
 
-    // Création de la route
-    sf::RectangleShape roadShape(sf::Vector2f(500.f, 20.f));
-    roadShape.setFillColor(sf::Color(169, 169, 169));
-    roadShape.setPosition(100.f, 250.f);
+    // Création des routes
+    sf::RectangleShape roadHorizontal(sf::Vector2f(900.f, 50.f));
+    roadHorizontal.setFillColor(sf::Color(169, 169, 169));
+    roadHorizontal.setPosition(0.f, 300.f);
+    
+    sf::RectangleShape roadVertical(sf::Vector2f(50.f, 700.f));
+    roadVertical.setFillColor(sf::Color(169, 169, 169));
+    roadVertical.setPosition(425.f, 0.f);
 
-    // Création du parking
-    sf::RectangleShape parkingShape(sf::Vector2f(200.f, 100.f));
-    parkingShape.setFillColor(sf::Color::Blue);
-    parkingShape.setPosition(500.f, 200.f);
+    // Création des parkings
+    std::vector<sf::RectangleShape> parkings;
+    sf::RectangleShape parking1(sf::Vector2f(300.f, 200.f));
+    parking1.setFillColor(sf::Color::Blue);
+    parking1.setPosition(50.f, 50.f);
+    parkings.push_back(parking1);
+    
+    sf::RectangleShape parking2(sf::Vector2f(300.f, 200.f));
+    parking2.setFillColor(sf::Color::Blue);
+    parking2.setPosition(550.f, 50.f);
+    parkings.push_back(parking2);
+    
+    sf::RectangleShape parking3(sf::Vector2f(800.f, 200.f));
+    parking3.setFillColor(sf::Color::Blue);
+    parking3.setPosition(50.f, 450.f);
+    parkings.push_back(parking3);
 
-    // Création de la place de stationnement
-    sf::RectangleShape placeShape(sf::Vector2f(50.f, 50.f));
-    placeShape.setFillColor(sf::Color::Red);
-    placeShape.setPosition(510.f, 210.f);
-
-    // Création de la voiture
-    sf::RectangleShape carShape(sf::Vector2f(50.f, 30.f));
-    carShape.setFillColor(sf::Color::Green);
-    sf::Vector2f carPosition(100.f, 235.f); // Aligné avec la route
-    carShape.setPosition(carPosition);
-
-    sf::Clock clock;
-    float vitesseX = 2.f, vitesseY = 0.f;
-    bool enRoute = true;
-
+    // Création des places de parking
+    std::vector<sf::RectangleShape> places;
+    for (int i = 0; i < 3; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            sf::RectangleShape place(sf::Vector2f(50.f, 50.f));
+            place.setFillColor(sf::Color::Red);
+            place.setPosition(parkings[i].getPosition().x + 10 + j * 60, parkings[i].getPosition().y + 10);
+            places.push_back(place);
+        }
+    }
+    
+    // Création des voitures
+    std::vector<Car> cars;
+    for (int i = 0; i < 3; ++i) {
+        Car car;
+        car.shape.setSize(sf::Vector2f(40.f, 20.f));
+        car.shape.setFillColor(sf::Color::Green);
+        car.shape.setPosition(100.f + i * 150.f, 320.f);
+        car.target = places[i].getPosition();
+        cars.push_back(car);
+    }
+    
     while (window.isOpen()) {
         sf::Event event;
         while (window.pollEvent(event)) {
             if (event.type == sf::Event::Closed)
                 window.close();
         }
-
-        // Déplacement de la voiture
-        if (enRoute) {
-            carPosition.x += vitesseX;
-            if (carPosition.x >= 500) { // Arrivée au parking
-                enRoute = false;
-                vitesseX = 0;
-                vitesseY = -2.f; // Tourne vers le parking
-            }
-        } else {
-            carPosition.y += vitesseY;
-            if (carPosition.y <= 210) { // Position alignée avec la place
-                vitesseY = 0;
+        
+        // Déplacement des voitures
+        for (auto &car : cars) {
+            if (car.moving) {
+                sf::Vector2f direction = car.target - car.shape.getPosition();
+                float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
+                if (length > 1.f) {
+                    direction /= length;
+                    car.shape.move(direction * 2.f);
+                } else {
+                    car.moving = false;
+                }
             }
         }
-        carShape.setPosition(carPosition);
 
         // Rendu
         window.clear(sf::Color::Black);
-        window.draw(roadShape);
-        window.draw(parkingShape);
-        window.draw(placeShape);
-        window.draw(carShape);
+        window.draw(roadHorizontal);
+        window.draw(roadVertical);
+        for (auto &p : parkings) window.draw(p);
+        for (auto &pl : places) window.draw(pl);
+        for (auto &car : cars) window.draw(car.shape);
         window.display();
     }
-
+    
     return 0;
 }
