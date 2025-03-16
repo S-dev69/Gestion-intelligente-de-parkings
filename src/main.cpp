@@ -11,23 +11,7 @@
 // Fonction pour déplacer une voiture avec une animation fluide sans utiliser la fonction distance
 void deplacerVoiture(Voiture& voiture, const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places) {
     Position currentPos = voiture.get_position_voiture();
-
-    // Trouver une place de parking disponible
-    Place* targetPlace = nullptr;
-    for (auto& place : places) {
-        if (place.dispo) {
-            targetPlace = &place;
-            break;  // Choisir la première place disponible
-        }
-    }
-
-    // Si aucune place n'est disponible, la voiture continue de circuler
-    if (!targetPlace) {
-        std::cout << "Aucune place disponible pour la voiture." << std::endl;
-        return;
-    }
-
-    Position targetPos = targetPlace->pos_place;  // Cible la place de parking disponible
+    Position targetPos = places[0].pos_place;  // Cible la première place de parking pour l'exemple
 
     // Calcul de la distance entre les deux positions (sans utiliser la méthode distance)
     float deltaX = targetPos.get_pX() - currentPos.get_pX();
@@ -44,10 +28,8 @@ void deplacerVoiture(Voiture& voiture, const Route& route, std::vector<Parking>&
         Position newPos(currentPos.get_pX() + deplacement_x, currentPos.get_pY() + deplacement_y);
         voiture.set_position_voiture(newPos);
     } else {
-        // Si la voiture a atteint sa destination (parking), elle se gare
+        // Si la voiture a atteint sa destination (parking), elle reste sur place
         voiture.set_position_voiture(targetPos);
-        targetPlace->dispo = false;  // Marquer la place comme occupée
-        std::cout << "Voiture garée à la place (" << targetPos.get_pX() << ", " << targetPos.get_pY() << ")" << std::endl;
     }
 }
 
