@@ -101,6 +101,7 @@ public:
      * @param vitesse La vitesse à attribuer à la voiture.
      */
     void set_vitesse(unsigned int vitesse);
+    void quitterParking(Parking &pi, Place &pli);
 
 private:
     Conducteur conducteur_voiture; /**< Le conducteur de la voiture */

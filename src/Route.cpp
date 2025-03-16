@@ -36,7 +36,7 @@ Permet d'initialiser une route avec les valeurs spécifiées.
 empêche l'utilisation de toute valeur valide pour s. Cela devrait être corrigé en utilisant assert(s == 'o' || s == 'e' || s == 's' || s == 'n').
 */
 Route::Route(Position r, int lo, int la, char s) {
-	assert(s != 'o' && s != 'e' && s != 's' && s != 'n');
+	assert(s == 'o' || s == 'e' || s == 's' || s == 'n');
 	route.set_pX(r.get_pX());
 	route.set_pY(r.get_pY());
 	longueur = lo;

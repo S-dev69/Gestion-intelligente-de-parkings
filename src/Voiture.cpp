@@ -11,9 +11,9 @@ using namespace std;
 #include "Route.h"
 #include "Place.h"
 
-void Voiture::deplacer(const Route & r, Parking & pi,  Place & pli, Position p, float deplacement_x, float deplacement_y, int & nb_tours)
+void Voiture::deplacer(const Route & r, Parking & pi, Place & pli, Position p, float deplacement_x, float deplacement_y, int & nb_tours)
 {
-    set_vitesse(50);
+    set_vitesse(50);  // Vitesse initiale de la voiture
     
     // Déplacement selon la direction de la route
     if (nb_tours % 2 == 0) {
@@ -59,12 +59,25 @@ void Voiture::deplacer(const Route & r, Parking & pi,  Place & pli, Position p, 
                 cout << "Voiture garée à la place." << endl;
                 set_vitesse(0); // Arrêt complet
                 pli.dispo = false; // La place devient occupée
+
+                // Simuler un temps d'arrêt au parking sans bloquer l'exécution
+                int timeInParking = 0;
+                while (timeInParking < 120) { // Simuler 2 secondes d'arrêt dans le parking
+                    // Vous pouvez ajouter un délai ou logique d'animation ici si nécessaire
+                    timeInParking++;
+                    usleep(10000);  // Attendre 10ms (une petite pause pour ne pas bloquer)
+                }
+                quitterParking(pi, pli);  // Quitter le parking après un temps d'arrêt
+            }
+            else {
+                cout << "Place non disponible ou position incorrecte." << endl;
             }
         }
     }
 
     set_position_voiture(p); // Mettre à jour la position de la voiture
 }
+
 
 Voiture::Voiture()
 {
@@ -134,5 +147,12 @@ unsigned int Voiture::get_vitesse() const {
 void Voiture::set_vitesse(unsigned int v) {
     if (v >= 0) {
         vitesse = v;
+    }
+}
+void Voiture::quitterParking(Parking &pi, Place &pli) {
+    if (!pli.dispo) {  // Si la place est occupée
+        pli.dispo = true;  // Libérer la place
+        set_vitesse(50);  // Reprendre la vitesse
+        cout << "Voiture quitte le parking." << endl;
     }
 }
