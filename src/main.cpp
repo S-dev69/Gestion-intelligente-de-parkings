@@ -8,30 +8,6 @@
 #include "Route.h"
 #include "Voiture.h"
 
-// Fonction pour déplacer une voiture avec une animation fluide sans utiliser la fonction distance
-void deplacerVoiture(Voiture& voiture, const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places) {
-    Position currentPos = voiture.get_position_voiture();
-    Position targetPos = places[0].pos_place;  // Cible la première place de parking pour l'exemple
-
-    // Calcul de la distance entre les deux positions (sans utiliser la méthode distance)
-    float deltaX = targetPos.get_pX() - currentPos.get_pX();
-    float deltaY = targetPos.get_pY() - currentPos.get_pY();
-    float distance = std::sqrt(deltaX * deltaX + deltaY * deltaY);  // Calcul de la distance euclidienne
-
-    // Si la distance est suffisante, on déplace la voiture
-    if (distance > 1) {
-        // Calculer l'incrément du déplacement (animation fluide)
-        float deplacement_x = deltaX / distance;
-        float deplacement_y = deltaY / distance;
-
-        // Mettre à jour la position de la voiture
-        Position newPos(currentPos.get_pX() + deplacement_x, currentPos.get_pY() + deplacement_y);
-        voiture.set_position_voiture(newPos);
-    } else {
-        // Si la voiture a atteint sa destination (parking), elle reste sur place
-        voiture.set_position_voiture(targetPos);
-    }
-}
 
 int main() {
     sf::RenderWindow window(sf::VideoMode(900, 700), "Simulation Parking");
@@ -93,7 +69,7 @@ int main() {
 
         // Déplacement des voitures
         for (auto& voiture : voitures) {
-            deplacerVoiture(voiture, route1, parkings, places);
+            voiture.deplacerVoiture(route1, parkings, places);
         }
 
         // Rendu

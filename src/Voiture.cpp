@@ -10,72 +10,31 @@ using namespace std;
 #include "Position.h"
 #include "Route.h"
 #include "Place.h"
+#include <vector>
+#include <cmath>
 
-void Voiture::deplacer(const Route & r, Parking & pi, Place & pli, Position p, float deplacement_x, float deplacement_y, int & nb_tours)
-{
-    set_vitesse(50);  // Vitesse initiale de la voiture
-    
-    // Déplacement selon la direction de la route
-    if (nb_tours % 2 == 0) {
-        if (r.sens == 'e') {
-            p.set_pX(p.get_pX() + deplacement_x);
-            cout << "Déplacement vers l'est" << endl;
-        }
-        else if (r.sens == 'o') {
-            p.set_pX(p.get_pX() - deplacement_x);
-            cout << "Déplacement vers l'ouest" << endl;
-        }
+void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places) {
+    Position currentPos = get_position_voiture();
+    Position targetPos = places[0].pos_place;  // Cible la première place de parking pour l'exemple
+
+    // Calcul de la distance entre les deux positions (sans utiliser la méthode distance)
+    float deltaX = targetPos.get_pX() - currentPos.get_pX();
+    float deltaY = targetPos.get_pY() - currentPos.get_pY();
+    float distance = std::sqrt(deltaX * deltaX + deltaY * deltaY);  // Calcul de la distance euclidienne
+
+    // Si la distance est suffisante, on déplace la voiture
+    if (distance > 1) {
+        // Calculer l'incrément du déplacement (animation fluide)
+        float deplacement_x = deltaX / distance;
+        float deplacement_y = deltaY / distance;
+
+        // Mettre à jour la position de la voiture
+        Position newPos(currentPos.get_pX() + deplacement_x, currentPos.get_pY() + deplacement_y);
+        set_position_voiture(newPos);
+    } else {
+        // Si la voiture a atteint sa destination (parking), elle reste sur place
+        set_position_voiture(targetPos);
     }
-    else {
-        if (r.sens == 'n') {
-            p.set_pY(p.get_pY() + deplacement_y);
-            cout << "Déplacement vers le nord" << endl;
-        }
-        else if (r.sens == 's') {
-            p.set_pY(p.get_pY() - deplacement_y);
-            cout << "Déplacement vers le sud" << endl;
-        }
-    }
-
-    // Vérification si la voiture est proche du parking
-    if (p.get_pX() > pi.get_Position().get_pX() - 10) {
-        set_vitesse(0); // Arrêt avant le parking
-        cout << "Voiture proche du parking, arrêtée." << endl;
-        
-        // Vérification des conditions avant de se garer
-        if (conducteur_voiture.solde < pi.get_Prix() || pi.get_EstPlein()) {
-            set_vitesse(50); // Reprendre la vitesse si les conditions sont mauvaises
-            cout << "Conditions non remplies pour garer, mouvement repris." << endl;
-        }
-        else {
-            cout << "Conditions remplies pour garer." << endl;
-            nb_tours++;
-            set_vitesse(20); // Ralentir pour se garer
-
-            // Vérifier si la place est libre et se garer
-            if (p.get_pY() > pli.pos_place.get_pY() - 10 && pli.dispo) {
-                p.set_pX(pli.pos_place.get_pX());
-                p.set_pY(pli.pos_place.get_pY());
-                cout << "Voiture garée à la place." << endl;
-                set_vitesse(0); // Arrêt complet
-                pli.dispo = false; // La place devient occupée
-
-                // Simuler un temps d'arrêt au parking sans bloquer l'exécution
-                int timeInParking = 0;
-                while (timeInParking < 120) { // Simuler 2 secondes d'arrêt dans le parking
-                    // Vous pouvez ajouter un délai ou logique d'animation ici si nécessaire
-                    timeInParking++;
-                    usleep(10000);  // Attendre 10ms (une petite pause pour ne pas bloquer)
-                }
-                quitterParking(pi, pli);  // Quitter le parking après un temps d'arrêt
-            }
-            else {
-                cout << "Place non disponible ou position incorrecte." << endl;
-            }
-        }
-    }
-
-    set_position_voiture(p); // Mettre à jour la position de la voiture
 }
 
 
