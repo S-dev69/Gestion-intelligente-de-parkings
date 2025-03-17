@@ -15,27 +15,38 @@ using namespace std;
 
 void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places) {
     Position currentPos = get_position_voiture();
-    Position targetPos = places[0].pos_place;  // Cible la première place de parking pour l'exemple
 
-    // Calcul de la distance entre les deux positions (sans utiliser la méthode distance)
-    float deltaX = targetPos.get_pX() - currentPos.get_pX();
-    float deltaY = targetPos.get_pY() - currentPos.get_pY();
-    float distance = std::sqrt(deltaX * deltaX + deltaY * deltaY);  // Calcul de la distance euclidienne
+    // Étape 1 : Tant que la voiture est sur la route, elle avance
+    if (currentPos.get_pX() < 800) {  // Déplacement vers la droite sur la route
+        set_position_voiture(Position(currentPos.get_pX() + 2, currentPos.get_pY()));
+        return; // Continue de rouler sur la route
+    }
 
-    // Si la distance est suffisante, on déplace la voiture
-    if (distance > 1) {
-        // Calculer l'incrément du déplacement (animation fluide)
-        float deplacement_x = deltaX / distance;
-        float deplacement_y = deltaY / distance;
+    // Étape 2 : Une fois arrivée à la fin de la route, chercher une place libre
+    for (auto& place : places) {
+        if (place.dispo) {  // Vérifier si la place est libre
+            float deltaX = place.pos_place.get_pX() - currentPos.get_pX();
+            float deltaY = place.pos_place.get_pY() - currentPos.get_pY();
+            float distance = std::sqrt(deltaX * deltaX + deltaY * deltaY);
 
-        // Mettre à jour la position de la voiture
-        Position newPos(currentPos.get_pX() + deplacement_x, currentPos.get_pY() + deplacement_y);
-        set_position_voiture(newPos);
-    } else {
-        // Si la voiture a atteint sa destination (parking), elle reste sur place
-        set_position_voiture(targetPos);
+            if (distance > 1) { // Si pas encore arrivé à la place, avancer vers elle
+                float deplacement_x = deltaX / distance;
+                float deplacement_y = deltaY / distance;
+
+                Position newPos(currentPos.get_pX() + deplacement_x, currentPos.get_pY() + deplacement_y);
+                set_position_voiture(newPos);
+            } else { // Arrêt de la voiture sur la place
+                set_position_voiture(place.pos_place);
+                place.dispo = false; // Marquer la place comme occupée
+            }
+            return; // Arrêter la recherche après avoir trouvé une place
+        }
     }
 }
+
+
+
+
 
 
 Voiture::Voiture()
