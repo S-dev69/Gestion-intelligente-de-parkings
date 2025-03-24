@@ -132,6 +132,8 @@ class Parking {
          */
         void set_route_park(Route r);
         void affecter_tableau(int taille) ;
+        bool contient(const Place& p) const;
+		Position get_entree() const;
 };
 
 #endif
