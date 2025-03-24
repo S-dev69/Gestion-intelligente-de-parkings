@@ -15,60 +15,7 @@ using namespace std;
 
 void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places) {
     Position currentPos = get_position_voiture();
-    cout << "🚗 Position actuelle de la voiture : (" << currentPos.get_pX() << ", " << currentPos.get_pY() << ")" << endl;
 
-    // Étape 1 : Avancer sur la route
-    if (currentPos.get_pX() < 800) {
-        set_position_voiture(Position(currentPos.get_pX() + 2, currentPos.get_pY()));
-        cout << "➡️ La voiture avance sur la route : (" << get_position_voiture().get_pX() << ", " << get_position_voiture().get_pY() << ")" << endl;
-        return;
-    }
-
-    // Étape 2 : Vérifier la présence d'un parking
-    for (auto& parking : parkings) {
-        Position entreeParking = parking.get_entree();
-        cout << "🅿️ Parking détecté à : (" << parking.get_Position().get_pX() << ", " << parking.get_Position().get_pY() << ")" << endl;
-        cout << "📍 Entrée du parking : (" << entreeParking.get_pX() << ", " << entreeParking.get_pY() << ")" << endl;
-
-        // Vérifier si la voiture doit avancer vers l'entrée
-        if (currentPos.get_pX() != entreeParking.get_pX() || currentPos.get_pY() != entreeParking.get_pY()) {
-            float deltaX = entreeParking.get_pX() - currentPos.get_pX();
-            float deltaY = entreeParking.get_pY() - currentPos.get_pY();
-            float distance = std::sqrt(deltaX * deltaX + deltaY * deltaY);
-
-            if (distance > 1) {  
-                float deplacement_x = deltaX / distance;
-                float deplacement_y = deltaY / distance;
-                set_position_voiture(Position(currentPos.get_pX() + deplacement_x, currentPos.get_pY() + deplacement_y));
-                cout << "🚘 La voiture avance vers l'entrée du parking : (" << get_position_voiture().get_pX() << ", " << get_position_voiture().get_pY() << ")" << endl;
-                return;
-            }
-        }
-
-        // Étape 3 : Chercher une place et se garer
-        cout << "🔍 La voiture cherche une place dans le parking..." << endl;
-        for (auto& place : places) {
-            cout << "➡️ Vérification d'une place à (" << place.pos_place.get_pX() << ", " << place.pos_place.get_pY() << ") - Disponible : " << place.dispo << endl;
-
-            if (place.dispo && parking.contient(place)) {  
-                float deltaXP = place.pos_place.get_pX() - currentPos.get_pX();
-                float deltaYP = place.pos_place.get_pY() - currentPos.get_pY();
-                float distancePlace = std::sqrt(deltaXP * deltaXP + deltaYP * deltaYP);
-
-                if (distancePlace > 1) { 
-                    float deplacement_x = deltaXP / distancePlace;
-                    float deplacement_y = deltaYP / distancePlace;
-                    set_position_voiture(Position(currentPos.get_pX() + deplacement_x, currentPos.get_pY() + deplacement_y));
-                    cout << "🅿️ La voiture avance vers une place libre : (" << get_position_voiture().get_pX() << ", " << get_position_voiture().get_pY() << ")" << endl;
-                } else { 
-                    set_position_voiture(place.pos_place);
-                    place.dispo = false;
-                    cout << "✅ Voiture garée à la place (" << place.pos_place.get_pX() << ", " << place.pos_place.get_pY() << ")" << endl;
-                }
-                return;
-            }
-        }
-        cout << "❌ Aucune place libre trouvée !" << endl;
     if (get_state() == MOVING_TO_ROAD) {
         if (currentPos.get_pX() < 425) {
             set_position_voiture(Position(currentPos.get_pX() + 2, currentPos.get_pY()));
@@ -204,7 +151,6 @@ Voiture::Voiture() {
     int colorIndex = rand() % 4;
     color = colors[colorIndex];
 }
-
 
 Voiture::~Voiture() {
     conducteur_voiture.nom = "";
