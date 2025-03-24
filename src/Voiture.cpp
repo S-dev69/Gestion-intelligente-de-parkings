@@ -15,6 +15,7 @@ using namespace std;
 
 void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places) {
     Position currentPos = get_position_voiture();
+    srand((unsigned int)time(NULL)) ;
 
     if (get_state() == MOVING_TO_ROAD) {
         if (currentPos.get_pX() < 425) {
@@ -110,7 +111,7 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
 
     if (get_state() == PARKED) {
         increment_parkedTimer();
-        if (get_parkedTimer() >= 300) {
+        if (get_parkedTimer() >= rand() % 3001) {
             quitterParking(*targetParking, *targetPlace);
             set_state(LEAVING);
         }
