@@ -75,7 +75,8 @@ int main() {
 
         // Déplacement des voitures et suppression des voitures sortantes
         for (auto it = voitures.begin(); it != voitures.end();) {
-            it->deplacerVoiture(route1, parkings, places);
+            //it->deplacerVoiture(route1, parkings, places);
+            it->deplacerVoiture(route2, parkings, places);
             if (it->get_state() == LEAVING && 
                 it->get_position_voiture().get_pX() == it->get_targetParking()->get_entrance().get_pX() &&
                 it->get_position_voiture().get_pY() == it->get_targetParking()->get_entrance().get_pY()) {
@@ -128,7 +129,7 @@ int main() {
         }
 
         for (auto& voiture : voitures) {
-            sf::RectangleShape carShape(sf::Vector2f(40.f, 20.f));
+            sf::RectangleShape carShape(sf::Vector2f(20.f, 20.f));
             carShape.setFillColor(voiture.get_color());
             Position pos = voiture.get_position_voiture();
             carShape.setPosition(pos.get_pX(), pos.get_pY());
