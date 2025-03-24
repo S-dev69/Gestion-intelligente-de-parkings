@@ -17,7 +17,6 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
     Position currentPos = get_position_voiture();
     cout << "🚗 Position actuelle de la voiture : (" << currentPos.get_pX() << ", " << currentPos.get_pY() << ")" << endl;
 
-<<<<<<< HEAD
     // Étape 1 : Avancer sur la route
     if (currentPos.get_pX() < 800) {
         set_position_voiture(Position(currentPos.get_pX() + 2, currentPos.get_pY()));
@@ -70,7 +69,6 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
             }
         }
         cout << "❌ Aucune place libre trouvée !" << endl;
-=======
     if (get_state() == MOVING_TO_ROAD) {
         if (currentPos.get_pX() < 425) {
             set_position_voiture(Position(currentPos.get_pX() + 2, currentPos.get_pY()));
@@ -187,7 +185,6 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
             set_position_voiture(entrancePos);
         }
         return;
->>>>>>> bda7f0ff3e06d7569a92268c841865844ca5a007
     }
 }
 
@@ -208,13 +205,8 @@ Voiture::Voiture() {
     color = colors[colorIndex];
 }
 
-<<<<<<< HEAD
 
-Voiture::Voiture()
-{
-=======
 Voiture::~Voiture() {
->>>>>>> bda7f0ff3e06d7569a92268c841865844ca5a007
     conducteur_voiture.nom = "";
     conducteur_voiture.prenom = "";
     conducteur_voiture.prix_max_reservation = 0;

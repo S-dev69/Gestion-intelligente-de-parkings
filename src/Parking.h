@@ -42,7 +42,6 @@ public:
     void set_route_park(Route r);
     void affecter_tableau(int taille);
 
-<<<<<<< HEAD
         /**
          * @brief Récupère la largeur du parking.
          * @return La largeur du parking.
@@ -145,11 +144,9 @@ public:
         void affecter_tableau(int taille) ;
         bool contient(const Place& p) const;
 		Position get_entree() const;
-=======
     // Ajout des méthodes manquantes
     void set_entrance(Position e);
     Position get_entrance() const;
->>>>>>> bda7f0ff3e06d7569a92268c841865844ca5a007
 };
 
 #endif

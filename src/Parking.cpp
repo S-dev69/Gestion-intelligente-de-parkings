@@ -108,7 +108,6 @@ void Parking::affecter_tableau(int taille) {
     }
 }
 
-<<<<<<< HEAD
 bool Parking::contient(const Place& p) const {
     for (int i = 0; i < NbPlaceLibre; i++) {
         if (tab[i].pos_place.get_pX() == p.pos_place.get_pX() &&
@@ -133,7 +132,6 @@ Position Parking::get_entree() const {
     return Position(entreeX, entreeY);
 }
 
-=======
 // Implémentation des nouvelles méthodes
 void Parking::set_entrance(Position e) {
     entrance = e;
@@ -142,4 +140,3 @@ void Parking::set_entrance(Position e) {
 Position Parking::get_entrance() const {
     return entrance;
 }
->>>>>>> bda7f0ff3e06d7569a92268c841865844ca5a007
