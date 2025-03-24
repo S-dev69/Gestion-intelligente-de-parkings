@@ -1,37 +1,48 @@
-#ifndef _PARKING_H
-#define _PARKING_H
+#ifndef PARKING_H
+#define PARKING_H
 
 #include "Position.h"
 #include "Place.h"
 #include "Route.h"
 
-/**
- * @class Parking
- * @brief Classe représentant un parking avec ses caractéristiques et fonctionnalités.
- */
 class Parking {
-    private:
-        int dimX;  ///< Largeur du parking
-        int dimY;  ///< Hauteur du parking
-        Position Position_Originale;  ///< Position initiale du parking
-        float PrixPark;  ///< Prix du stationnement
-        int idPark;  ///< Identifiant unique du parking
-        Place * tab;  ///< Tableau des places du parking
-        bool Est_Plein;  ///< Indique si le parking est plein
-        int NbPlaceLibre;  ///< Nombre de places libres
-        Route route_park;  ///< Route associée au parking
+private:
+    int dimX;
+    int dimY;
+    Position Position_Originale;
+    float PrixPark;
+    int idPark;
+    Place* tab;
+    bool Est_Plein;
+    int NbPlaceLibre;
+    Route route_park;
+    Position entrance;  // Entrée du parking
 
-    public:
-        /**
-         * @brief Constructeur par défaut de la classe Parking.
-         */
-        Parking();
+public:
+    Parking();
+    ~Parking();
 
-        /**
-         * @brief Destructeur de la classe Parking.
-         */
-        ~Parking();
+    int get_dimX() const;
+    void set_dimX(int x);
+    int get_dimY() const;
+    void set_dimY(int y);
+    Position get_Position() const;
+    void set_Position(Position p);
+    float get_Prix() const;
+    void set_Prix(float PrixProposer);
+    int get_idPark() const;
+    void set_idPark(int identif);
+    Place get_Place(int x) const;
+    void set_Place(int x, Place p);
+    bool get_EstPlein() const;
+    void set_EstPlein(bool libre);
+    int get_NbPlaceLibre() const;
+    void set_NbPlaceLibre(int nbPlace);
+    Route get_route_park() const;
+    void set_route_park(Route r);
+    void affecter_tableau(int taille);
 
+<<<<<<< HEAD
         /**
          * @brief Récupère la largeur du parking.
          * @return La largeur du parking.
@@ -134,6 +145,11 @@ class Parking {
         void affecter_tableau(int taille) ;
         bool contient(const Place& p) const;
 		Position get_entree() const;
+=======
+    // Ajout des méthodes manquantes
+    void set_entrance(Position e);
+    Position get_entrance() const;
+>>>>>>> bda7f0ff3e06d7569a92268c841865844ca5a007
 };
 
 #endif

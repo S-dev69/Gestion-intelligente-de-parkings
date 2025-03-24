@@ -6,8 +6,7 @@
 using namespace std;
 
 Parking::Parking() 
-    : dimX(0), dimY(0), PrixPark(0.0), idPark(0), tab(nullptr), Est_Plein(false), NbPlaceLibre(0) {}
-
+    : dimX(0), dimY(0), PrixPark(0.0), idPark(0), tab(nullptr), Est_Plein(false), NbPlaceLibre(0), entrance(Position(0, 0)) {}
 Parking::~Parking() {
     if (tab != nullptr){
         delete[] tab;
@@ -32,7 +31,7 @@ void Parking::set_dimY(int y) {
 }
 
 Position Parking::get_Position() const {
-	return Position_Originale ;
+    return Position_Originale;
 }
 
 void Parking::set_Position(Position p) {
@@ -51,7 +50,7 @@ int Parking::get_idPark() const {
     return idPark;
 }
 
-void Parking::set_idPark(int identif){
+void Parking::set_idPark(int identif) {
     idPark = identif;
 }
 
@@ -109,6 +108,7 @@ void Parking::affecter_tableau(int taille) {
     }
 }
 
+<<<<<<< HEAD
 bool Parking::contient(const Place& p) const {
     for (int i = 0; i < NbPlaceLibre; i++) {
         if (tab[i].pos_place.get_pX() == p.pos_place.get_pX() &&
@@ -133,3 +133,13 @@ Position Parking::get_entree() const {
     return Position(entreeX, entreeY);
 }
 
+=======
+// Implémentation des nouvelles méthodes
+void Parking::set_entrance(Position e) {
+    entrance = e;
+}
+
+Position Parking::get_entrance() const {
+    return entrance;
+}
+>>>>>>> bda7f0ff3e06d7569a92268c841865844ca5a007
