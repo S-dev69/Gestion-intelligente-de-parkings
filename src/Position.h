@@ -9,7 +9,7 @@ class Position {
         Position(int x, int y);
     
         ~Position();
-    
+    	bool operator!=(const Position& other) const ;
         int get_pX() const ;
         void set_pX(int x);
         int get_pY() const ;

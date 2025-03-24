@@ -94,7 +94,11 @@ void Parking::set_route_park(Route r) {
     route_park.longueur = r.longueur;
     route_park.largeur = r.largeur;
     route_park.sens = r.sens;
+
+    cout << "🛣 Route associée au parking : (" 
+         << r.route.get_pX() << ", " << r.route.get_pY() << ")" << endl;
 }
+
 
 void Parking::affecter_tableau(int taille) {
     if (taille > 0) {
@@ -102,6 +106,30 @@ void Parking::affecter_tableau(int taille) {
     } else {
         cout << "Erreur: taille invalide pour le tableau." << endl;
     }
+}
+
+bool Parking::contient(const Place& p) const {
+    for (int i = 0; i < NbPlaceLibre; i++) {
+        if (tab[i].pos_place.get_pX() == p.pos_place.get_pX() &&
+            tab[i].pos_place.get_pY() == p.pos_place.get_pY()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+Position Parking::get_entree() const {
+    int entreeX = Position_Originale.get_pX();
+    int entreeY = Position_Originale.get_pY();
+
+    if (route_park.sens == 'n') entreeY -= 10; // Entrée en haut
+    else if (route_park.sens == 's') entreeY += 10; // Entrée en bas
+    else if (route_park.sens == 'e') entreeX += 10; // Entrée à droite
+    else if (route_park.sens == 'o') entreeX -= 10; // Entrée à gauche
+
+    cout << "📍 Entrée du parking : (" << entreeX << ", " << entreeY << ")" << endl;
+    
+    return Position(entreeX, entreeY);
 }
 
 // Implémentation des nouvelles méthodes

@@ -28,3 +28,6 @@ void Position::set_pY(int y) {
     pY = y;
 }
 
+bool Position::operator!=(const Position& other) const {
+    return pX != other.pX || pY != other.pY;
+}
