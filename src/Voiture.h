@@ -1,115 +1,60 @@
-#ifndef _VOITURE
-#define _VOITURE
+#ifndef VOITURE_H
+#define VOITURE_H
 
-#include <string.h>
-using namespace std;
-#include "Date.h"
-#include "Position.h"
+#include <string>
+#include <SFML/Graphics.hpp>
 #include "Parking.h"
-#include "Route.h"
 #include "Place.h"
-#include <vector>
-/**
- * @struct Conducteur
- * @brief Représente un conducteur de voiture.
- */
+#include "Position.h"
+
+enum VoitureState { MOVING_TO_ROAD, MOVING_TO_ENTRANCE, MOVING_TO_SPOT, PARKED, LEAVING };
+
 struct Conducteur {
-public:
-    string nom;                  /**< Nom du conducteur */
-    string prenom;               /**< Prénom du conducteur */
-    Date date_naissance;         /**< Date de naissance du conducteur */
-    float prix_max_reservation;  /**< Prix maximum que le conducteur est prêt à payer pour une réservation */
-    float solde;                 /**< Solde disponible du conducteur */
+    std::string nom;
+    std::string prenom;
+    int prix_max_reservation;
+    float solde;
 };
 
-/**
- * @class Voiture
- * @brief Classe représentant une voiture.
- */
 class Voiture {
-public:
-    /**
-     * @brief Constructeur par défaut de la voiture.
-     */
-    Voiture();
+private:
+    Conducteur conducteur_voiture;
+    unsigned int vitesse;
+    std::string marque;
+    std::string modele;
+    Position position_voiture;
+    VoitureState state;
+    Parking* targetParking;  // Parking cible
+    Place* targetPlace;      // Place cible
+    sf::Color color;         // Couleur de la voiture
+    int parkedTimer;         // Compteur de temps passé garé
 
-    /**
-     * @brief Destructeur de la voiture.
-     */
+public:
+    Voiture();
     ~Voiture();
 
-    /**
-     * @brief Déplace la voiture en fonction de la route et du parking.
-     * @param r La route sur laquelle la voiture se déplace.
-     * @param pi Le parking où la voiture peut se garer.
-     * @param pli La place où la voiture peut s'arrêter.
-     * @note La voiture se déplacera dynamiquement jusqu'à trouver une place libre.
-     */
-    void deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places) ;
-
-    /**
-     * @brief Effectue le paiement du stationnement.
-     * @param p Le parking où la voiture s'est garée.
-     * @note Le paiement est effectué en fonction du solde du conducteur.
-     */
+    void deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places);
     void payer(Parking &p);
-
-    /**
-     * @brief Obtient la marque de la voiture.
-     * @return La marque de la voiture.
-     */
-    string get_marque() const;
-
-    /**
-     * @brief Définit la marque de la voiture.
-     * @param marque La marque à attribuer à la voiture.
-     */
-    void set_marque(string marque);
-
-    /**
-     * @brief Obtient le modèle de la voiture.
-     * @return Le modèle de la voiture.
-     */
-    string get_modele() const;
-
-    /**
-     * @brief Définit le modèle de la voiture.
-     * @param modele Le modèle à attribuer à la voiture.
-     */
-    void set_modele(string modele);
-
-    /**
-     * @brief Obtient la position actuelle de la voiture.
-     * @return La position de la voiture sous forme d'objet Position.
-     */
+    std::string get_marque() const;
+    void set_marque(std::string m);
+    std::string get_modele() const;
+    void set_modele(std::string mdl);
     Position get_position_voiture() const;
-
-    /**
-     * @brief Définit la position actuelle de la voiture.
-     * @param position_voiture La position à attribuer à la voiture.
-     */
-    void set_position_voiture(Position position_voiture);
-
-    /**
-     * @brief Obtient la vitesse actuelle de la voiture.
-     * @return La vitesse de la voiture (en unités arbitraires).
-     */
+    void set_position_voiture(Position pv);
     unsigned int get_vitesse() const;
-
-    /**
-     * @brief Définit la vitesse actuelle de la voiture.
-     * @param vitesse La vitesse à attribuer à la voiture.
-     */
-    void set_vitesse(unsigned int vitesse);
+    void set_vitesse(unsigned int v);
     void quitterParking(Parking &pi, Place &pli);
 
-private:
-    Conducteur conducteur_voiture; /**< Le conducteur de la voiture */
-    string marque;                 /**< Marque de la voiture */
-    string modele;                 /**< Modèle de la voiture */
-    Position position_voiture;      /**< Position actuelle de la voiture */
-    unsigned int vitesse;           /**< Vitesse actuelle de la voiture */
+    void set_targetParking(Parking* p);
+    Parking* get_targetParking() const;  // Nouvelle méthode ajoutée
+    sf::Color get_color() const;
+    VoitureState get_state() const;
+    void set_state(VoitureState s);
+    void set_targetPlace(Place* p);
+
+    int get_parkedTimer() const;
+    void increment_parkedTimer();
+    void reset_parkedTimer();
 };
 
 #endif
-

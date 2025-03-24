@@ -16,41 +16,143 @@ using namespace std;
 void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places) {
     Position currentPos = get_position_voiture();
 
-    // Étape 1 : Tant que la voiture est sur la route, elle avance
-    if (currentPos.get_pX() < 800) {  // Déplacement vers la droite sur la route
-        set_position_voiture(Position(currentPos.get_pX() + 2, currentPos.get_pY()));
-        return; // Continue de rouler sur la route
+    if (get_state() == MOVING_TO_ROAD) {
+        if (currentPos.get_pX() < 425) {
+            set_position_voiture(Position(currentPos.get_pX() + 2, currentPos.get_pY()));
+            return;
+        }
+
+        if (targetParking && targetParking->get_NbPlaceLibre() > 0) {
+            set_state(MOVING_TO_ENTRANCE);
+        } else {
+            Parking* nearestParking = nullptr;
+            float minDistance = std::numeric_limits<float>::max();
+            for (auto& parking : parkings) {
+                bool hasFreeSpot = false;
+                for (auto& place : places) {
+                    if (place.dispo && 
+                        place.pos_place.get_pX() >= parking.get_Position().get_pX() &&
+                        place.pos_place.get_pX() <= parking.get_Position().get_pX() + parking.get_dimX() &&
+                        place.pos_place.get_pY() >= parking.get_Position().get_pY() &&
+                        place.pos_place.get_pY() <= parking.get_Position().get_pY() + parking.get_dimY()) {
+                        hasFreeSpot = true;
+                        break;
+                    }
+                }
+                if (hasFreeSpot) {
+                    float deltaX = parking.get_entrance().get_pX() - currentPos.get_pX();
+                    float deltaY = parking.get_entrance().get_pY() - currentPos.get_pY();
+                    float distance = std::sqrt(deltaX * deltaX + deltaY * deltaY);
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        nearestParking = &parking;
+                    }
+                }
+            }
+            if (nearestParking) {
+                set_targetParking(nearestParking);
+                set_state(MOVING_TO_ENTRANCE);
+            }
+        }
+        return;
     }
 
-    // Étape 2 : Une fois arrivée à la fin de la route, chercher une place libre
-    for (auto& place : places) {
-        if (place.dispo) {  // Vérifier si la place est libre
-            float deltaX = place.pos_place.get_pX() - currentPos.get_pX();
-            float deltaY = place.pos_place.get_pY() - currentPos.get_pY();
+    if (get_state() == MOVING_TO_ENTRANCE) {
+        Position entrancePos = targetParking->get_entrance();
+        float deltaX = entrancePos.get_pX() - currentPos.get_pX();
+        float deltaY = entrancePos.get_pY() - currentPos.get_pY();
+        float distance = std::sqrt(deltaX * deltaX + deltaY * deltaY);
+
+        if (distance > 1) {
+            float deplacement_x = deltaX / distance * 2;
+            float deplacement_y = deltaY / distance * 2;
+            Position newPos(currentPos.get_pX() + deplacement_x, currentPos.get_pY() + deplacement_y);
+            set_position_voiture(newPos);
+        } else {
+            set_position_voiture(entrancePos);
+            set_state(MOVING_TO_SPOT);
+        }
+        return;
+    }
+
+    if (get_state() == MOVING_TO_SPOT) {
+        for (auto& place : places) {
+            if (place.dispo &&
+                place.pos_place.get_pX() >= targetParking->get_Position().get_pX() &&
+                place.pos_place.get_pX() <= targetParking->get_Position().get_pX() + targetParking->get_dimX() &&
+                place.pos_place.get_pY() >= targetParking->get_Position().get_pY() &&
+                place.pos_place.get_pY() <= targetParking->get_Position().get_pY() + targetParking->get_dimY()) {
+                set_targetPlace(&place);
+                break;
+            }
+        }
+
+        if (targetPlace) {
+            float deltaX = targetPlace->pos_place.get_pX() - currentPos.get_pX();
+            float deltaY = targetPlace->pos_place.get_pY() - currentPos.get_pY();
             float distance = std::sqrt(deltaX * deltaX + deltaY * deltaY);
 
-            if (distance > 1) { // Si pas encore arrivé à la place, avancer vers elle
-                float deplacement_x = deltaX / distance;
-                float deplacement_y = deltaY / distance;
-
+            if (distance > 1) {
+                float deplacement_x = deltaX / distance * 2;
+                float deplacement_y = deltaY / distance * 2;
                 Position newPos(currentPos.get_pX() + deplacement_x, currentPos.get_pY() + deplacement_y);
                 set_position_voiture(newPos);
-            } else { // Arrêt de la voiture sur la place
-                set_position_voiture(place.pos_place);
-                place.dispo = false; // Marquer la place comme occupée
+            } else {
+                set_position_voiture(targetPlace->pos_place);
+                targetPlace->dispo = false;
+                targetParking->set_NbPlaceLibre(targetParking->get_NbPlaceLibre() - 1);
+                set_state(PARKED);
+                reset_parkedTimer();
             }
-            return; // Arrêter la recherche après avoir trouvé une place
         }
+        return;
+    }
+
+    if (get_state() == PARKED) {
+        increment_parkedTimer();
+        if (get_parkedTimer() >= 300) {
+            quitterParking(*targetParking, *targetPlace);
+            set_state(LEAVING);
+        }
+        return;
+    }
+
+    if (get_state() == LEAVING) {
+        Position entrancePos = targetParking->get_entrance();
+        float deltaX = entrancePos.get_pX() - currentPos.get_pX();
+        float deltaY = entrancePos.get_pY() - currentPos.get_pY();
+        float distance = std::sqrt(deltaX * deltaX + deltaY * deltaY);
+
+        if (distance > 1) {
+            float deplacement_x = deltaX / distance * 2;
+            float deplacement_y = deltaY / distance * 2;
+            Position newPos(currentPos.get_pX() + deplacement_x, currentPos.get_pY() + deplacement_y);
+            set_position_voiture(newPos);
+        } else {
+            set_position_voiture(entrancePos);
+        }
+        return;
     }
 }
 
+Voiture::Voiture() {
+    conducteur_voiture.nom = "";
+    conducteur_voiture.prenom = "";
+    conducteur_voiture.prix_max_reservation = 0;
+    conducteur_voiture.solde = 0.0;
+    vitesse = 0;
+    marque = "";
+    modele = "";
+    state = MOVING_TO_ROAD;
+    targetParking = nullptr;
+    targetPlace = nullptr;
+    parkedTimer = 0;
+    static sf::Color colors[] = {sf::Color::Red, sf::Color::Blue, sf::Color::Yellow, sf::Color::Green};
+    int colorIndex = rand() % 4;
+    color = colors[colorIndex];
+}
 
-
-
-
-
-Voiture::Voiture()
-{
+Voiture::~Voiture() {
     conducteur_voiture.nom = "";
     conducteur_voiture.prenom = "";
     conducteur_voiture.prix_max_reservation = 0;
@@ -60,52 +162,33 @@ Voiture::Voiture()
     modele = "";
 }
 
-Voiture::~Voiture()
-{
-    conducteur_voiture.nom = "";
-    conducteur_voiture.prenom = "";
-    conducteur_voiture.prix_max_reservation = 0;
-    conducteur_voiture.solde = 0.0;
-    vitesse = 0;
-    marque = "";
-    modele = "";
-}
-
-void Voiture::payer(Parking &p)
-{
-    // Si le conducteur peut payer, on déduit le prix du parking
+void Voiture::payer(Parking &p) {
     if (conducteur_voiture.solde >= p.get_Prix()) {
         conducteur_voiture.solde -= p.get_Prix();
     }
 }
 
-string Voiture::get_marque() const
-{
+string Voiture::get_marque() const {
     return marque;
 }
 
-void Voiture::set_marque(string m)
-{
+void Voiture::set_marque(string m) {
     marque = m;
 }
 
-string Voiture::get_modele() const
-{
+string Voiture::get_modele() const {
     return modele;
 }
 
-void Voiture::set_modele(string mdl)
-{
+void Voiture::set_modele(string mdl) {
     modele = mdl;
 }
 
-Position Voiture::get_position_voiture() const
-{
+Position Voiture::get_position_voiture() const {
     return position_voiture;
 }
 
-void Voiture::set_position_voiture(Position pv)
-{
+void Voiture::set_position_voiture(Position pv) {
     position_voiture.set_pX(pv.get_pX());
     position_voiture.set_pY(pv.get_pY());
 }
@@ -119,10 +202,48 @@ void Voiture::set_vitesse(unsigned int v) {
         vitesse = v;
     }
 }
+
 void Voiture::quitterParking(Parking &pi, Place &pli) {
-    if (!pli.dispo) {  // Si la place est occupée
-        pli.dispo = true;  // Libérer la place
-        set_vitesse(50);  // Reprendre la vitesse
+    if (!pli.dispo) {
+        pli.dispo = true;
+        pi.set_NbPlaceLibre(pi.get_NbPlaceLibre() + 1);
+        set_vitesse(50);
         cout << "Voiture quitte le parking." << endl;
     }
+}
+
+void Voiture::set_targetParking(Parking* p) {
+    targetParking = p;
+}
+
+Parking* Voiture::get_targetParking() const {
+    return targetParking;
+}
+
+sf::Color Voiture::get_color() const {
+    return color;
+}
+
+VoitureState Voiture::get_state() const {
+    return state;
+}
+
+void Voiture::set_state(VoitureState s) {
+    state = s;
+}
+
+void Voiture::set_targetPlace(Place* p) {
+    targetPlace = p;
+}
+
+int Voiture::get_parkedTimer() const {
+    return parkedTimer;
+}
+
+void Voiture::increment_parkedTimer() {
+    parkedTimer++;
+}
+
+void Voiture::reset_parkedTimer() {
+    parkedTimer = 0;
 }
