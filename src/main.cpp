@@ -79,7 +79,7 @@ int main() {
             if (it->get_state() == LEAVING && 
                 it->get_position_voiture().get_pX() == it->get_targetParking()->get_entrance().get_pX() &&
                 it->get_position_voiture().get_pY() == it->get_targetParking()->get_entrance().get_pY()) {
-                it = voitures.erase(it);  // Supprime la voiture une fois qu'elle atteint l'entrée
+                it = voitures.erase(it);  
             } else {
                 ++it;
             }
