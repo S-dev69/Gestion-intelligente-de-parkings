@@ -1,7 +1,9 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
 #include <cmath>
-#include <unistd.h>  // Pour sleep
+#include <unistd.h>
+#include <cstdlib> // Pour rand()
+#include <ctime>   // Pour srand()
 #include "Parking.h"
 #include "Place.h"
 #include "Position.h"
@@ -9,13 +11,12 @@
 #include "Voiture.h"
 
 int main() {
+    srand(time(0)); // Initialiser le générateur aléatoire
     sf::RenderWindow window(sf::VideoMode(900, 700), "Simulation Parking");
     window.setFramerateLimit(60);
 
-    int nextParkIndex = 0;
-
-    Route route1(Position(0, 300), 900, 50, 'e');
-    Route route2(Position(425, 0), 50, 700, 's');
+    Route route1(Position(0, 300), 900, 50, 'e'); // Route horizontale
+    Route route2(Position(425, 0), 50, 700, 's'); // Route verticale
 
     std::vector<Parking> parkings;
     Parking parking1;
@@ -45,7 +46,8 @@ int main() {
     std::vector<Place> places;
     for (auto& parking : parkings) {
         for (int i = 0; i < 12; ++i) {
-            Place place(Position(parking.get_Position().get_pX() + 10 + (i % 4) * 60, parking.get_Position().get_pY() + 10 + (i / 4) * 60), 50, 50, true);
+            Place place(Position(parking.get_Position().get_pX() + 10 + (i % 4) * 60,
+                                parking.get_Position().get_pY() + 10 + (i / 4) * 60), 50, 50, true);
             places.push_back(place);
         }
     }
@@ -57,19 +59,53 @@ int main() {
     while (window.isOpen()) {
         sf::Event event;
         while (window.pollEvent(event)) {
-            if (event.type == sf::Event::Closed)
-                window.close();
+            if (event.type == sf::Event::Closed) window.close();
         }
 
         spawnTimer++;
         if (spawnTimer >= spawnInterval) {
             Voiture voiture;
-            voiture.set_position_voiture(Position(0, 320));
-            voiture.set_marque("Toyota");
-            voiture.set_modele("Corolla");
-            voiture.set_targetParking(&parkings[nextParkIndex]);
-            nextParkIndex = (nextParkIndex + 1) % 3;
-            voitures.push_back(voiture);
+            // Choisir un point d'apparition aléatoire
+            int spawnPoint = rand() % 4; // 0: gauche, 1: droite, 2: haut, 3: bas
+            switch (spawnPoint) {
+                case 0: // Gauche (route1)
+                    voiture.set_position_voiture(Position(0, 320));
+                    break;
+                case 1: // Droite (route1)
+                    voiture.set_position_voiture(Position(900 - 40, 320));
+                    break;
+                case 2: // Haut (route2)
+                    voiture.set_position_voiture(Position(445, 0));
+                    break;
+                case 3: // Bas (route2)
+                    voiture.set_position_voiture(Position(445, 700 - 20));
+                    break;
+            }
+
+            // Choisir un parking aléatoire avec des places disponibles
+            bool parkingAssigned = false;
+            int attempts = 0;
+            while (!parkingAssigned && attempts < 3) { // Limiter les tentatives
+                int parkIndex = rand() % parkings.size();
+                int availableSpots = 0;
+                for (const auto& place : places) {
+                    if (place.dispo && 
+                        place.pos_place.get_pX() >= parkings[parkIndex].get_Position().get_pX() &&
+                        place.pos_place.get_pX() < parkings[parkIndex].get_Position().get_pX() + parkings[parkIndex].get_dimX() &&
+                        place.pos_place.get_pY() >= parkings[parkIndex].get_Position().get_pY() &&
+                        place.pos_place.get_pY() < parkings[parkIndex].get_Position().get_pY() + parkings[parkIndex].get_dimY()) {
+                        availableSpots++;
+                    }
+                }
+                if (availableSpots > 0) {
+                    voiture.set_targetParking(&parkings[parkIndex]);
+                    voiture.set_marque("Toyota");
+                    voiture.set_modele("Corolla");
+                    voitures.push_back(voiture);
+                    parkingAssigned = true;
+                }
+                attempts++;
+            }
             spawnTimer = 0;
         }
 
@@ -78,16 +114,16 @@ int main() {
             //it->deplacerVoiture(route1, parkings, places);
             it->deplacerVoiture(route2, parkings, places);
             if (it->get_state() == LEAVING && 
-                it->get_position_voiture().get_pX() == it->get_targetParking()->get_entrance().get_pX() &&
+                it->get_position_voiture().get_pX() == it->get_targetParking()->get_entrance().get_pX() && 
                 it->get_position_voiture().get_pY() == it->get_targetParking()->get_entrance().get_pY()) {
-                it = voitures.erase(it);  
+                it = voitures.erase(it);
             } else {
                 ++it;
             }
         }
 
+        // Rendu graphique (inchangé)
         window.clear(sf::Color::Black);
-
         sf::RectangleShape roadHorizontal(sf::Vector2f(route1.longueur, route1.largeur));
         roadHorizontal.setFillColor(sf::Color(169, 169, 169));
         roadHorizontal.setPosition(route1.route.get_pX(), route1.route.get_pY());

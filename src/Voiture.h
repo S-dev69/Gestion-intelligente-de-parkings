@@ -7,8 +7,13 @@
 #include "Place.h"
 #include "Position.h"
 
-enum VoitureState { MOVING_TO_ROAD, MOVING_TO_ENTRANCE, MOVING_TO_SPOT, PARKED, LEAVING };
-
+enum VoitureState {
+    MOVING_TO_ROAD,
+    MOVING_TO_ENTRANCE,
+    MOVING_TO_SPOT,
+    PARKED,
+    LEAVING
+};
 struct Conducteur {
     std::string nom;
     std::string prenom;
