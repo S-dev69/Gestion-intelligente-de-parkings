@@ -19,6 +19,7 @@ int main() {
     Route route2(Position(425, 0), 50, 700, 's'); // Route verticale
 
     std::vector<Parking> parkings;
+    // Parking 1 (haut gauche)
     Parking parking1;
     parking1.set_Position(Position(50, 50));
     parking1.set_dimX(300);
@@ -27,6 +28,7 @@ int main() {
     parking1.set_entrance(Position(350, 150));
     parkings.push_back(parking1);
 
+    // Parking 2 (haut droite)
     Parking parking2;
     parking2.set_Position(Position(550, 50));
     parking2.set_dimX(300);
@@ -35,13 +37,23 @@ int main() {
     parking2.set_entrance(Position(550, 150));
     parkings.push_back(parking2);
 
+    // Parking 3 (bas gauche) - Ajusté pour être plus petit
     Parking parking3;
     parking3.set_Position(Position(50, 450));
-    parking3.set_dimX(800);
+    parking3.set_dimX(300); // Réduit de 800 à 300 pour correspondre à l'image
     parking3.set_dimY(200);
     parking3.affecter_tableau(12);
-    parking3.set_entrance(Position(450, 450));
+    parking3.set_entrance(Position(350, 450));
     parkings.push_back(parking3);
+
+    // Parking 4 (bas droite) - Nouveau parking
+    Parking parking4;
+    parking4.set_Position(Position(550, 450));
+    parking4.set_dimX(300);
+    parking4.set_dimY(200);
+    parking4.affecter_tableau(12);
+    parking4.set_entrance(Position(550, 450));
+    parkings.push_back(parking4);
 
     std::vector<Place> places;
     for (auto& parking : parkings) {
@@ -85,7 +97,7 @@ int main() {
             // Choisir un parking aléatoire avec des places disponibles
             bool parkingAssigned = false;
             int attempts = 0;
-            while (!parkingAssigned && attempts < 3) { // Limiter les tentatives
+            while (!parkingAssigned && attempts < 4) { // Limiter les tentatives à 4 (nombre de parkings)
                 int parkIndex = rand() % parkings.size();
                 int availableSpots = 0;
                 for (const auto& place : places) {
