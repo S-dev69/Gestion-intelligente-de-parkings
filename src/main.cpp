@@ -52,7 +52,7 @@ int main() {
 
     std::vector<Voiture> voitures;
     int spawnTimer = 0;
-    const int spawnInterval = 60;
+    const int spawnInterval = 100;
 
     while (window.isOpen()) {
         sf::Event event;
