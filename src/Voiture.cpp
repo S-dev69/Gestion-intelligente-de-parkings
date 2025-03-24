@@ -111,7 +111,7 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
 
     if (get_state() == PARKED) {
         increment_parkedTimer();
-        if (get_parkedTimer() >= (rand() % 3001)) {
+        if (get_parkedTimer() >= rand() % 3001) {
             quitterParking(*targetParking, *targetPlace);
             set_state(LEAVING);
         }

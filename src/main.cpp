@@ -97,8 +97,8 @@ int main() {
             // Choisir un parking aléatoire avec des places disponibles
             bool parkingAssigned = false;
             int attempts = 0;
-            while (!parkingAssigned && attempts < 4) { // Limiter les tentatives à 4 (nombre de parkings)
-                int parkIndex = rand() % parkings.size();
+            while (!parkingAssigned && attempts <= 4) { // Limiter les tentatives à 4 (nombre de parkings)
+                int parkIndex = rand() % (parkings.size() + 1);
                 int availableSpots = 0;
                 for (const auto& place : places) {
                     if (place.dispo && 
