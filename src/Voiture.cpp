@@ -15,7 +15,7 @@ using namespace std;
 
 // Fonction pour journaliser les informations de négociation
 void logNegociation(const Voiture& voiture, const Parking* parking, float prixInitial, float prixFinal, bool succes) {
-    std::ofstream logFile("negociation_log.txt", std::ios::app); // Ouvre le fichier en mode append
+    std::ofstream logFile("/home/soufiane/Gestion-Intelligente-de-Parkings/data/negociation_log.txt", std::ios::app); // Ouvre le fichier en mode append
     if (logFile.is_open()) {
         logFile << "Voiture: " << voiture.get_marque() << " " << voiture.get_modele() << "\n";
         logFile << "Conducteur: " << voiture.get_nom() << " " << voiture.get_prenom() << "\n";
