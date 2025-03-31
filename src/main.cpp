@@ -13,27 +13,18 @@
 #include <iostream>
 #include <string.h>
 
-
-// Fonction pour journaliser les informations de négociation
-void logNegociation(const Voiture& voiture, const Parking* parking, float prixInitial, float prixFinal, bool succes) {
-    std::ofstream logFile("negociation_log.txt", std::ios::app); // Ouvre le fichier en mode append
-    if (logFile.is_open()) {
-        logFile << "Voiture: " << voiture.get_marque() << " " << voiture.get_modele() << "\n";
-        logFile << "Conducteur: " << voiture.get_nom() << " " << voiture.get_prenom() << "\n";
-        logFile << "Parking: (" << parking->get_Position().get_pX() << ", " << parking->get_Position().get_pY() << ")\n";
-        logFile << "Prix initial: " << prixInitial << "\n";
-        logFile << "Prix après négociation: " << prixFinal << "\n";
-        logFile << "Négociation réussie: " << (succes ? "Oui" : "Non") << "\n";
-        logFile << "------------------------\n";
-        logFile.close();
-    } else {
-        std::cerr << "Erreur : Impossible d'ouvrir le fichier negociation_log.txt" << std::endl;
-    }
-}
-
-
 int main() {
     srand(time(0));
+
+    ofstream logFile("/home/soufiane/Gestion-Intelligente-de-Parkings/data/negociation_log.txt", std::ios::trunc);
+    if (logFile.is_open()) {
+        logFile << "Journal des négociations\n";
+        logFile << "=======================\n";
+        logFile.close();
+    } else {
+        cerr << "Erreur : Impossible de créer ou vider le fichier " << "/home/soufiane/Gestion-Intelligente-de-Parkings/data/negociation_log.txt" << endl;
+    }
+
     sf::RenderWindow window(sf::VideoMode(900, 700), "Simulation Parking");
     window.setFramerateLimit(60);
     

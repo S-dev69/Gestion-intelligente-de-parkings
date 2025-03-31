@@ -8,6 +8,20 @@
 #include "Position.h"
 #include <string.h>
 using namespace std;
+#include <vector>
+#include <cmath>
+#include <unistd.h>
+#include <cstdlib>
+#include <ctime>
+#include "Parking.h"
+#include "Place.h"
+#include "Position.h"
+#include "Route.h"
+#include <fstream>
+#include <iostream>
+#include <string.h>
+
+
 enum VoitureState {
     MOVING_TO_ROAD,
     MOVING_TO_ENTRANCE,
@@ -63,6 +77,14 @@ public:
     void reset_parkedTimer();
     string get_nom() const;
     string get_prenom() const ;
+
 };
+
+
+
+
+
+
+
 
 #endif

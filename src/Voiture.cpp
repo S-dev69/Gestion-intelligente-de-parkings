@@ -13,20 +13,41 @@ using namespace std;
 #include <vector>
 #include <cmath>
 
+// Fonction pour journaliser les informations de négociation
+void logNegociation(const Voiture& voiture, const Parking* parking, float prixInitial, float prixFinal, bool succes) {
+    std::ofstream logFile("negociation_log.txt", std::ios::app); // Ouvre le fichier en mode append
+    if (logFile.is_open()) {
+        logFile << "Voiture: " << voiture.get_marque() << " " << voiture.get_modele() << "\n";
+        logFile << "Conducteur: " << voiture.get_nom() << " " << voiture.get_prenom() << "\n";
+        logFile << "Parking: (" << parking->get_Position().get_pX() << ", " << parking->get_Position().get_pY() << ")\n";
+        logFile << "Prix initial: " << prixInitial << "\n";
+        logFile << "Prix après négociation: " << prixFinal << "\n";
+        logFile << "Négociation réussie: " << (succes ? "Oui" : "Non") << "\n";
+        logFile << "------------------------\n";
+        logFile.close();
+    } else {
+        std::cerr << "Erreur : Impossible d'ouvrir le fichier negociation_log.txt" << std::endl;
+    }
+}
+
 bool Voiture::negocierAvecParking(Parking* parking, std::vector<Parking>& parkings, std::vector<Place>& places) {
-    if (!parking) return false;
+    bool succes;
+    float prixInitial = parking->get_Prix();
+    float prixFinal = prixInitial;
+    
+    if (!parking) succes = false;
 
     float prixParking = parking->get_Prix();
     if (conducteur_voiture.prix_max_reservation >= prixParking) {
         cout << "Voiture accepte le prix de " << prixParking << " pour le parking." << endl;
-        return true;
+        succes = true;
     } else {
         cout << "Voiture trouve le prix de " << prixParking << " trop élevé (max: " << conducteur_voiture.prix_max_reservation << ")." << endl;
         float nouveauPrix = prixParking * 0.9;
         if (conducteur_voiture.prix_max_reservation >= nouveauPrix) {
             parking->set_Prix(nouveauPrix);
             cout << "Négociation réussie ! Le parking réduit son prix à " << nouveauPrix << "." << endl;
-            return true;
+            succes = true;
         } else {
             cout << "Négociation échouée. Recherche d'un autre parking..." << endl;
             Parking* nearestParking = nullptr;
@@ -58,13 +79,16 @@ bool Voiture::negocierAvecParking(Parking* parking, std::vector<Parking>& parkin
             if (nearestParking) {
                 set_targetParking(nearestParking);
                 cout << "Voiture choisit un autre parking avec un prix de " << nearestParking->get_Prix() << "." << endl;
-                return true;
+                succes = true;
             } else {
                 cout << "Aucun parking abordable trouvé. La voiture abandonne." << endl;
-                return false;
+                succes = false;
             }
         }
     }
+    
+    logNegociation(*this, succes ? targetParking : parking, prixInitial, prixFinal, succes);
+    return succes;
 }
 
 void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places) {
