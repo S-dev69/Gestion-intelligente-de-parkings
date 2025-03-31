@@ -68,6 +68,7 @@ bool Voiture::negocierAvecParking(Parking* parking, std::vector<Parking>& parkin
 }
 
 void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places) {
+	srand((unsigned int) time(NULL)) ;
     Position currentPos = get_position_voiture();
 
     if (get_state() == MOVING_TO_ROAD) {
@@ -180,7 +181,7 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
 
     if (get_state() == PARKED) {
         increment_parkedTimer();
-        if (get_parkedTimer() >= 300) {
+        if (get_parkedTimer() >= rand() % 200001) {
             quitterParking(*targetParking, *targetPlace);
             set_state(LEAVING);
         }
