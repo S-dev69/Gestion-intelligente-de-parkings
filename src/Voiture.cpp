@@ -206,8 +206,11 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
 }
 
 Voiture::Voiture() {
-    conducteur_voiture.nom = "";
-    conducteur_voiture.prenom = "";
+    // Liste de noms et prénoms pour simuler des conducteurs
+    static const std::string noms[] = {"Dupont", "Martin", "Bernard", "Thomas", "Petit", "Gana" ,"Bourzik-Oufli","Taghiaoui" , "Pasvalidé" , "Nulachier", "Aknine"};
+    static const std::string prenoms[] = {"Jean", "Marie", "Luc", "Sophie", "Paul","Nahel", "Mohamed","Soufiane", "Ali", "Haddou", "Samir"};
+    conducteur_voiture.nom = noms[rand() % 5];
+    conducteur_voiture.prenom = prenoms[rand() % 5];
     conducteur_voiture.prix_max_reservation = rand() % 50 + 10; // Par exemple, entre 10 et 60
     conducteur_voiture.solde = 100.0f; // Solde initial
     vitesse = 0;
@@ -316,4 +319,12 @@ void Voiture::increment_parkedTimer() {
 
 void Voiture::reset_parkedTimer() {
     parkedTimer = 0;
+}
+
+string Voiture::get_nom() const {
+    return conducteur_voiture.nom;
+}
+
+string Voiture::get_prenom() const {
+    return conducteur_voiture.prenom;
 }
