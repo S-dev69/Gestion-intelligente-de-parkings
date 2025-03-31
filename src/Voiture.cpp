@@ -13,9 +13,62 @@ using namespace std;
 #include <vector>
 #include <cmath>
 
+bool Voiture::negocierAvecParking(Parking* parking, std::vector<Parking>& parkings, std::vector<Place>& places) {
+    if (!parking) return false;
+
+    float prixParking = parking->get_Prix();
+    if (conducteur_voiture.prix_max_reservation >= prixParking) {
+        cout << "Voiture accepte le prix de " << prixParking << " pour le parking." << endl;
+        return true;
+    } else {
+        cout << "Voiture trouve le prix de " << prixParking << " trop élevé (max: " << conducteur_voiture.prix_max_reservation << ")." << endl;
+        float nouveauPrix = prixParking * 0.9;
+        if (conducteur_voiture.prix_max_reservation >= nouveauPrix) {
+            parking->set_Prix(nouveauPrix);
+            cout << "Négociation réussie ! Le parking réduit son prix à " << nouveauPrix << "." << endl;
+            return true;
+        } else {
+            cout << "Négociation échouée. Recherche d'un autre parking..." << endl;
+            Parking* nearestParking = nullptr;
+            float minDistance = std::numeric_limits<float>::max();
+            Position currentPos = get_position_voiture();
+            for (auto& p : parkings) {
+                if (&p == parking) continue;
+                bool hasFreeSpot = false;
+                for (auto& place : places) {
+                    if (place.dispo && 
+                        place.pos_place.get_pX() >= p.get_Position().get_pX() &&
+                        place.pos_place.get_pX() <= p.get_Position().get_pX() + p.get_dimX() &&
+                        place.pos_place.get_pY() >= p.get_Position().get_pY() &&
+                        place.pos_place.get_pY() <= p.get_Position().get_pY() + p.get_dimY()) {
+                        hasFreeSpot = true;
+                        break;
+                    }
+                }
+                if (hasFreeSpot && p.get_Prix() <= conducteur_voiture.prix_max_reservation) {
+                    float deltaX = p.get_entrance().get_pX() - currentPos.get_pX();
+                    float deltaY = p.get_entrance().get_pY() - currentPos.get_pY();
+                    float distance = std::sqrt(deltaX * deltaX + deltaY * deltaY);
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        nearestParking = &p;
+                    }
+                }
+            }
+            if (nearestParking) {
+                set_targetParking(nearestParking);
+                cout << "Voiture choisit un autre parking avec un prix de " << nearestParking->get_Prix() << "." << endl;
+                return true;
+            } else {
+                cout << "Aucun parking abordable trouvé. La voiture abandonne." << endl;
+                return false;
+            }
+        }
+    }
+}
+
 void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places) {
     Position currentPos = get_position_voiture();
-    srand((unsigned int)time(NULL)) ;
 
     if (get_state() == MOVING_TO_ROAD) {
         if (currentPos.get_pX() < 425) {
@@ -24,7 +77,11 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
         }
 
         if (targetParking && targetParking->get_NbPlaceLibre() > 0) {
-            set_state(MOVING_TO_ENTRANCE);
+            if (negocierAvecParking(targetParking, parkings, places)) {
+                set_state(MOVING_TO_ENTRANCE);
+            } else {
+                set_state(LEAVING);
+            }
         } else {
             Parking* nearestParking = nullptr;
             float minDistance = std::numeric_limits<float>::max();
@@ -52,7 +109,11 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
             }
             if (nearestParking) {
                 set_targetParking(nearestParking);
-                set_state(MOVING_TO_ENTRANCE);
+                if (negocierAvecParking(targetParking, parkings, places)) {
+                    set_state(MOVING_TO_ENTRANCE);
+                } else {
+                    set_state(LEAVING);
+                }
             }
         }
         return;
@@ -71,7 +132,15 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
             set_position_voiture(newPos);
         } else {
             set_position_voiture(entrancePos);
-            set_state(MOVING_TO_SPOT);
+            // La voiture atteint l'entrée : elle doit payer avant d'entrer
+            if (conducteur_voiture.solde >= targetParking->get_Prix()) {
+                payer(*targetParking); // Appeler la méthode payer
+                cout << "Voiture paye " << targetParking->get_Prix() << ". Solde restant: " << conducteur_voiture.solde << endl;
+                set_state(MOVING_TO_SPOT); // Continuer vers une place
+            } else {
+                cout << "Solde insuffisant pour payer le parking (" << targetParking->get_Prix() << "). La voiture quitte." << endl;
+                set_state(LEAVING); // Si le paiement échoue, la voiture quitte
+            }
         }
         return;
     }
@@ -111,7 +180,7 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
 
     if (get_state() == PARKED) {
         increment_parkedTimer();
-        if (get_parkedTimer() >= rand() % 3001) {
+        if (get_parkedTimer() >= 300) {
             quitterParking(*targetParking, *targetPlace);
             set_state(LEAVING);
         }
@@ -139,8 +208,8 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
 Voiture::Voiture() {
     conducteur_voiture.nom = "";
     conducteur_voiture.prenom = "";
-    conducteur_voiture.prix_max_reservation = 0;
-    conducteur_voiture.solde = 0.0;
+    conducteur_voiture.prix_max_reservation = rand() % 50 + 10; // Par exemple, entre 10 et 60
+    conducteur_voiture.solde = 100.0f; // Solde initial
     vitesse = 0;
     marque = "";
     modele = "";

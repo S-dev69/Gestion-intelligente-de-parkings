@@ -14,7 +14,7 @@ int main() {
     srand(time(0));
     sf::RenderWindow window(sf::VideoMode(900, 700), "Simulation Parking");
     window.setFramerateLimit(60);
-
+    
     // Routes (40 pixels de large, comme dans les modifications précédentes)
     Route route1(Position(0, 330), 900, 40, 'e'); // Route horizontale
     Route route2(Position(430, 0), 40, 700, 's'); // Route verticale
@@ -27,6 +27,7 @@ int main() {
     parking1.set_dimY(330); // Ajusté pour la route horizontale (700 - 40) / 2
     parking1.affecter_tableau(24); // 24 places (6x4)
     parking1.set_entrance(Position(430, 165));
+    parking1.set_Prix(30.0f); // Prix du parking 1
     parkings.push_back(parking1);
 
     // Parking 2 (haut droite)
@@ -36,6 +37,7 @@ int main() {
     parking2.set_dimY(330);
     parking2.affecter_tableau(24);
     parking2.set_entrance(Position(470, 165));
+    parking2.set_Prix(40.0f); // Prix du parking 2
     parkings.push_back(parking2);
 
     // Parking 3 (bas gauche)
@@ -44,7 +46,8 @@ int main() {
     parking3.set_dimX(430);
     parking3.set_dimY(330);
     parking3.affecter_tableau(24);
-    parking3.set_entrance(Position(430, 370));
+    parking3.set_entrance(Position(430, 535)); // Ajusté pour correspondre à la flèche
+    parking3.set_Prix(25.0f); // Prix du parking 3
     parkings.push_back(parking3);
 
     // Parking 4 (bas droite)
@@ -53,7 +56,8 @@ int main() {
     parking4.set_dimX(430);
     parking4.set_dimY(330);
     parking4.affecter_tableau(24);
-    parking4.set_entrance(Position(470, 370));
+    parking4.set_entrance(Position(470, 535)); // Ajusté pour correspondre à la flèche
+    parking4.set_Prix(35.0f); // Prix du parking 4
     parkings.push_back(parking4);
 
     std::vector<Place> places;
@@ -91,7 +95,7 @@ int main() {
             bool parkingAssigned = false;
             int attempts = 0;
             while (!parkingAssigned && attempts < 4) { // Tentatives sur les 4 parkings
-                int parkIndex = rand() % parkings.size(); // Choisir parmi tous les parkings (0, 1, 2, 3)
+                int parkIndex = rand() % parkings.size();
                 int availableSpots = 0;
                 for (const auto& place : places) {
                     if (place.dispo && 
@@ -149,7 +153,7 @@ int main() {
 
         for (auto& parking : parkings) {
             sf::RectangleShape parkingShape(sf::Vector2f(parking.get_dimX(), parking.get_dimY()));
-            parkingShape.setFillColor(sf::Color(50, 50, 50)); // Couleur ajustée comme dans l'image
+            parkingShape.setFillColor(sf::Color(50, 50, 50));
             parkingShape.setPosition(parking.get_Position().get_pX(), parking.get_Position().get_pY());
             window.draw(parkingShape);
         }
