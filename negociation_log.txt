@@ -768,3 +768,311 @@ Prix initial: 29.16
 Prix après négociation: 29.16
 Négociation réussie: Oui
 ------------------------
+Voiture: Toyota Corolla
+Conducteur: Petit Jean
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Dupont Luc
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Martin Marie
+Parking: (470, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Dupont Luc
+Parking: (0, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Petit Marie
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Martin Jean
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Dupont Marie
+Parking: (0, 370)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Petit Jean
+Parking: (470, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Petit Paul
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Thomas Sophie
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Bernard Marie
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Martin Sophie
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Dupont Jean
+Parking: (470, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Martin Paul
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Bernard Sophie
+Parking: (470, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Bernard Marie
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Petit Jean
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Martin Sophie
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Petit Luc
+Parking: (470, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Petit Marie
+Parking: (470, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Thomas Luc
+Parking: (470, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Dupont Jean
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Petit Sophie
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Petit Sophie
+Parking: (0, 370)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Thomas Luc
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Thomas Marie
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Dupont Luc
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Martin Luc
+Parking: (470, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Petit Sophie
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Martin Marie
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Bernard Marie
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Petit Luc
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Martin Luc
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Thomas Sophie
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Thomas Sophie
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Martin Marie
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Thomas Luc
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Bernard Sophie
+Parking: (470, 0)
+Prix initial: 36
+Prix après négociation: 36
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Thomas Jean
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Martin Marie
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Petit Jean
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Martin Sophie
+Parking: (470, 0)
+Prix initial: 36
+Prix après négociation: 36
+Négociation réussie: Non
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Dupont Sophie
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Oui
+------------------------
+Voiture: Toyota Corolla
+Conducteur: Petit Sophie
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Oui
+------------------------
