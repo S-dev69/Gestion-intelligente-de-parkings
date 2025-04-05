@@ -239,8 +239,10 @@ Voiture::Voiture() {
     conducteur_voiture.prix_max_reservation = rand() % 50 + 10; // Par exemple, entre 10 et 60
     conducteur_voiture.solde = 100.0f; // Solde initial
     vitesse = 0;
-    marque = "";
-    modele = "";
+    static const std::string marques_voitures [] = {"Mercedes", "Fiat", "Peugeot", "Hyundai", "Ferrari", "Citroen" ,"Renault","Porsche" , "Seat" , "Kia", "Ford"};
+    marque = marques_voitures[rand() % 5];
+    static const std::string modeles_voitures [] = {"2001", "2014", "1998", "2015", "2025", "2008" ,"1991","2016" , "2012" , "2020", "2011"};
+    modele = modeles_voitures[rand()% 5];
     state = MOVING_TO_ROAD;
     targetParking = nullptr;
     targetPlace = nullptr;

@@ -1,259 +1,455 @@
 Journal des négociations
 =======================
-Voiture: Toyota Corolla
-Conducteur: Thomas Paul
-Parking: (470, 0)
-Prix initial: 40
-Prix après négociation: 40
-Négociation réussie: Non
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Thomas Sophie
+Voiture: Ferrari 2025
+Conducteur: Dupont Paul
 Parking: (0, 370)
 Prix initial: 25
 Prix après négociation: 25
 Négociation réussie: Oui
 ------------------------
-Voiture: Toyota Corolla
-Conducteur: Bernard Marie
+Voiture: Ferrari 2015
+Conducteur: Thomas Marie
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+------------------------
+Voiture: Ferrari 1998
+Conducteur: Martin Sophie
 Parking: (470, 0)
 Prix initial: 40
 Prix après négociation: 40
 Négociation réussie: Oui
 ------------------------
-Voiture: Toyota Corolla
-Conducteur: Bernard Paul
-Parking: (470, 0)
-Prix initial: 36
-Prix après négociation: 36
-Négociation réussie: Oui
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Martin Sophie
+Voiture: Peugeot 2001
+Conducteur: Martin Luc
 Parking: (0, 0)
 Prix initial: 30
 Prix après négociation: 30
 Négociation réussie: Non
 ------------------------
-Voiture: Toyota Corolla
-Conducteur: Dupont Sophie
-Parking: (470, 0)
-Prix initial: 36
-Prix après négociation: 36
-Négociation réussie: Non
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Bernard Paul
-Parking: (470, 0)
-Prix initial: 36
-Prix après négociation: 36
-Négociation réussie: Oui
-------------------------
-Voiture: Toyota Corolla
+Voiture: Mercedes 2025
 Conducteur: Dupont Paul
 Parking: (0, 0)
 Prix initial: 30
 Prix après négociation: 30
 Négociation réussie: Oui
 ------------------------
-Voiture: Toyota Corolla
-Conducteur: Thomas Marie
+Voiture: Ferrari 1998
+Conducteur: Thomas Sophie
+Parking: (470, 0)
+Prix initial: 36
+Prix après négociation: 36
+Négociation réussie: Oui
+------------------------
+Voiture: Hyundai 2015
+Conducteur: Martin Jean
 Parking: (0, 370)
 Prix initial: 25
 Prix après négociation: 25
 Négociation réussie: Oui
 ------------------------
-Voiture: Toyota Corolla
-Conducteur: Thomas Sophie
+Voiture: Ferrari 2014
+Conducteur: Dupont Sophie
 Parking: (0, 0)
 Prix initial: 30
 Prix après négociation: 30
 Négociation réussie: Oui
 ------------------------
-Voiture: Toyota Corolla
+Voiture: Peugeot 2025
+Conducteur: Dupont Marie
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Oui
+------------------------
+Voiture: Ferrari 2001
+Conducteur: Bernard Jean
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+------------------------
+Voiture: Hyundai 1998
+Conducteur: Petit Sophie
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Ferrari 2001
+Conducteur: Martin Paul
+Parking: (470, 0)
+Prix initial: 36
+Prix après négociation: 36
+Négociation réussie: Oui
+------------------------
+Voiture: Fiat 1998
+Conducteur: Bernard Jean
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Hyundai 2025
+Conducteur: Martin Paul
+Parking: (470, 0)
+Prix initial: 36
+Prix après négociation: 36
+Négociation réussie: Oui
+------------------------
+Voiture: Fiat 2025
+Conducteur: Thomas Luc
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Peugeot 2014
+Conducteur: Martin Luc
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+------------------------
+Voiture: Hyundai 1998
+Conducteur: Petit Jean
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Non
+------------------------
+Voiture: Fiat 1998
+Conducteur: Bernard Luc
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Mercedes 2015
+Conducteur: Petit Sophie
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Ferrari 2014
+Conducteur: Petit Jean
+Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Oui
+------------------------
+Voiture: Peugeot 2015
+Conducteur: Dupont Jean
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Ferrari 2015
+Conducteur: Dupont Jean
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Ferrari 2015
+Conducteur: Dupont Jean
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Fiat 2015
+Conducteur: Petit Luc
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Mercedes 2015
+Conducteur: Martin Luc
+Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Non
+------------------------
+Voiture: Fiat 2015
+Conducteur: Petit Luc
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Mercedes 2014
+Conducteur: Bernard Sophie
+Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Non
+------------------------
+Voiture: Fiat 2014
 Conducteur: Bernard Paul
 Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Non
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Bernard Marie
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Non
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Bernard Marie
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
+Prix initial: 27
+Prix après négociation: 27
 Négociation réussie: Oui
 ------------------------
-Voiture: Toyota Corolla
+Voiture: Ferrari 2014
+Conducteur: Dupont Marie
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Non
+------------------------
+Voiture: Fiat 2001
+Conducteur: Bernard Jean
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Hyundai 2014
+Conducteur: Martin Jean
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Mercedes 2015
+Conducteur: Dupont Luc
+Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Non
+------------------------
+Voiture: Ferrari 2025
+Conducteur: Petit Marie
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Mercedes 2001
 Conducteur: Petit Paul
 Parking: (470, 0)
 Prix initial: 32.4
 Prix après négociation: 32.4
-Négociation réussie: Oui
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Bernard Paul
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
 Négociation réussie: Non
 ------------------------
-Voiture: Toyota Corolla
+Voiture: Peugeot 2014
+Conducteur: Petit Jean
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Peugeot 2001
+Conducteur: Martin Luc
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Peugeot 2025
+Conducteur: Martin Paul
+Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Oui
+------------------------
+Voiture: Hyundai 2014
+Conducteur: Bernard Paul
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Mercedes 1998
+Conducteur: Thomas Luc
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Ferrari 2015
+Conducteur: Thomas Jean
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+------------------------
+Voiture: Peugeot 2025
 Conducteur: Dupont Jean
 Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Non
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Bernard Jean
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Oui
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Petit Jean
-Parking: (470, 0)
 Prix initial: 32.4
 Prix après négociation: 32.4
 Négociation réussie: Oui
 ------------------------
-Voiture: Toyota Corolla
-Conducteur: Bernard Luc
-Parking: (0, 370)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Oui
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Bernard Jean
-Parking: (470, 0)
-Prix initial: 32.4
-Prix après négociation: 32.4
+Voiture: Ferrari 2025
+Conducteur: Petit Paul
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
 Négociation réussie: Non
 ------------------------
-Voiture: Toyota Corolla
-Conducteur: Bernard Paul
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Non
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Martin Paul
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Oui
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Thomas Luc
-Parking: (470, 0)
-Prix initial: 32.4
-Prix après négociation: 32.4
-Négociation réussie: Oui
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Martin Sophie
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Oui
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Martin Paul
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Oui
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Martin Jean
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Oui
-------------------------
-Voiture: Toyota Corolla
+Voiture: Fiat 2014
 Conducteur: Thomas Marie
 Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Oui
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Martin Jean
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Oui
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Martin Luc
-Parking: (470, 0)
-Prix initial: 32.4
-Prix après négociation: 32.4
-Négociation réussie: Oui
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Thomas Luc
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
+Prix initial: 27
+Prix après négociation: 27
 Négociation réussie: Non
 ------------------------
-Voiture: Toyota Corolla
-Conducteur: Petit Luc
+Voiture: Ferrari 1998
+Conducteur: Bernard Paul
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Hyundai 2001
+Conducteur: Martin Luc
 Parking: (0, 370)
 Prix initial: 25
 Prix après négociation: 25
 Négociation réussie: Oui
 ------------------------
-Voiture: Toyota Corolla
-Conducteur: Petit Luc
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Non
-------------------------
-Voiture: Toyota Corolla
-Conducteur: Martin Luc
+Voiture: Peugeot 2025
+Conducteur: Dupont Sophie
 Parking: (0, 370)
 Prix initial: 25
 Prix après négociation: 25
 Négociation réussie: Non
 ------------------------
-Voiture: Toyota Corolla
-Conducteur: Thomas Jean
+Voiture: Hyundai 1998
+Conducteur: Dupont Luc
 Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Non
+------------------------
+Voiture: Fiat 2025
+Conducteur: Bernard Marie
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+------------------------
+Voiture: Fiat 2015
+Conducteur: Martin Paul
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Mercedes 2014
+Conducteur: Thomas Paul
+Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Non
+------------------------
+Voiture: Mercedes 1998
+Conducteur: Petit Sophie
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Fiat 2025
+Conducteur: Bernard Luc
+Parking: (0, 0)
 Prix initial: 32.4
 Prix après négociation: 32.4
 Négociation réussie: Oui
 ------------------------
-Voiture: Toyota Corolla
+Voiture: Fiat 1998
 Conducteur: Petit Jean
 Parking: (0, 370)
 Prix initial: 25
 Prix après négociation: 25
-Négociation réussie: Oui
+Négociation réussie: Non
 ------------------------
-Voiture: Toyota Corolla
-Conducteur: Petit Sophie
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Oui
-------------------------
-Voiture: Toyota Corolla
+Voiture: Peugeot 2025
 Conducteur: Bernard Marie
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Ferrari 2014
+Conducteur: Petit Sophie
+Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Oui
+------------------------
+Voiture: Fiat 1998
+Conducteur: Petit Jean
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Non
+------------------------
+Voiture: Peugeot 2025
+Conducteur: Bernard Marie
+Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Oui
+------------------------
+Voiture: Ferrari 2014
+Conducteur: Petit Sophie
+Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Oui
+------------------------
+Voiture: Peugeot 2015
+Conducteur: Dupont Sophie
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Non
+------------------------
+Voiture: Mercedes 2014
+Conducteur: Bernard Jean
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+------------------------
+Voiture: Hyundai 1998
+Conducteur: Dupont Sophie
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Non
+------------------------
+Voiture: Ferrari 2025
+Conducteur: Petit Sophie
+Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Non
+------------------------
+Voiture: Hyundai 2014
+Conducteur: Petit Jean
+Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Oui
+------------------------
+Voiture: Hyundai 2014
+Conducteur: Petit Marie
+Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Non
+------------------------
+Voiture: Peugeot 2025
+Conducteur: Martin Paul
 Parking: (470, 0)
 Prix initial: 32.4
 Prix après négociation: 32.4
