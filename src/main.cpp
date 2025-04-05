@@ -121,8 +121,8 @@ int main() {
                 }
                 if (availableSpots > 0) {
                     voiture.set_targetParking(&parkings[parkIndex]);
-                    voiture.set_marque("Toyota");
-                    voiture.set_modele("Corolla");
+                    voiture.get_marque();
+                    voiture.get_modele();
                     voitures.push_back(voiture);
                     parkingAssigned = true;
                 }

@@ -15,7 +15,7 @@ using namespace std;
 
 // Fonction pour journaliser les informations de négociation
 void logNegociation(const Voiture& voiture, const Parking* parking, float prixInitial, float prixFinal, bool succes) {
-    std::ofstream logFile("negociation_log.txt", std::ios::app); // Ouvre le fichier en mode append
+    std::ofstream logFile("/home/soufiane/Gestion-Intelligente-de-Parkings/data/negociation_log.txt", std::ios::app); // Ouvre le fichier en mode append
     if (logFile.is_open()) {
         logFile << "Voiture: " << voiture.get_marque() << " " << voiture.get_modele() << "\n";
         logFile << "Conducteur: " << voiture.get_nom() << " " << voiture.get_prenom() << "\n";
@@ -232,15 +232,17 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
 
 Voiture::Voiture() {
     // Liste de noms et prénoms pour simuler des conducteurs
-    static const std::string noms[] = {"Dupont", "Martin", "Bernard", "Thomas", "Petit", "Gana" ,"Bourzik-Oufli","Taghiaoui" , "Pasvalidé" , "Nulachier", "Aknine"};
-    static const std::string prenoms[] = {"Jean", "Marie", "Luc", "Sophie", "Paul","Nahel", "Mohamed","Soufiane", "Ali", "Haddou", "Samir"};
+    static const std::string noms[] = {"Dupont", "Martin", "Bernard", "Thomas", "Petit", "Gana" ,"Bourzik-Oufli","Taghiaoui" , "Louise" , "Sara", "François"};
+    static const std::string prenoms[] = {"Jean", "Marie", "Luc", "Sophie", "Paul","Nahel", "Mohamed","Soufiane", "Ali", "Haddou", "LeClerc"};
     conducteur_voiture.nom = noms[rand() % 5];
     conducteur_voiture.prenom = prenoms[rand() % 5];
     conducteur_voiture.prix_max_reservation = rand() % 50 + 10; // Par exemple, entre 10 et 60
     conducteur_voiture.solde = 100.0f; // Solde initial
     vitesse = 0;
-    marque = "";
-    modele = "";
+    static const std::string marques_voitures [] = {"Mercedes", "Fiat", "Peugeot", "Hyundai", "Ferrari", "Citroen" ,"Renault","Porsche" , "Seat" , "Kia", "Ford"};
+    marque = marques_voitures[rand() % 5];
+    static const std::string modeles_voitures [] = {"2001", "2014", "1998", "2015", "2025", "2008" ,"1991","2016" , "2012" , "2020", "2011"};
+    modele = modeles_voitures[rand()% 5];
     state = MOVING_TO_ROAD;
     targetParking = nullptr;
     targetPlace = nullptr;
