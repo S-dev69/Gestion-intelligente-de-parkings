@@ -3,6 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <vector>
+#include <cmath>
 using namespace std;
 #include "Date.h"
 #include "Voiture.h"
@@ -10,12 +12,10 @@ using namespace std;
 #include "Position.h"
 #include "Route.h"
 #include "Place.h"
-#include <vector>
-#include <cmath>
 
 // Fonction pour journaliser les informations de négociation
-void logNegociation(const Voiture& voiture, const Parking* parking, float prixInitial, float prixFinal, bool succes) {
-    std::ofstream logFile("/home/soufiane/Gestion-Intelligente-de-Parkings/data/negociation_log.txt", std::ios::app); // Ouvre le fichier en mode append
+void logNegociation(const Voiture& voiture, const Parking* parking, float prixInitial, float prixFinal, bool succes, string name) {
+    std::ofstream logFile(name + "/data/negociation_log.txt", std::ios::app); // Ouvre le fichier en mode append
     if (logFile.is_open()) {
         logFile << "Voiture: " << voiture.get_marque() << " " << voiture.get_modele() << "\n";
         logFile << "Conducteur: " << voiture.get_nom() << " " << voiture.get_prenom() << "\n";
@@ -30,7 +30,7 @@ void logNegociation(const Voiture& voiture, const Parking* parking, float prixIn
     }
 }
 
-bool Voiture::negocierAvecParking(Parking* parking, std::vector<Parking>& parkings, std::vector<Place>& places) {
+bool Voiture::negocierAvecParking(Parking* parking, std::vector<Parking>& parkings, std::vector<Place>& places, string name) {
     bool succes;
     float prixInitial = parking->get_Prix();
     float prixFinal = prixInitial;
@@ -87,11 +87,11 @@ bool Voiture::negocierAvecParking(Parking* parking, std::vector<Parking>& parkin
         }
     }
     
-    logNegociation(*this, succes ? targetParking : parking, prixInitial, prixFinal, succes);
+    logNegociation(*this, succes ? targetParking : parking, prixInitial, prixFinal, succes, name);
     return succes;
 }
 
-void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places) {
+void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places, string name) {
 	srand((unsigned int) time(NULL)) ;
     Position currentPos = get_position_voiture();
 
@@ -102,7 +102,7 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
         }
 
         if (targetParking && targetParking->get_NbPlaceLibre() > 0) {
-            if (negocierAvecParking(targetParking, parkings, places)) {
+            if (negocierAvecParking(targetParking, parkings, places, name)) {
                 set_state(MOVING_TO_ENTRANCE);
             } else {
                 set_state(LEAVING);
@@ -134,7 +134,7 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
             }
             if (nearestParking) {
                 set_targetParking(nearestParking);
-                if (negocierAvecParking(targetParking, parkings, places)) {
+                if (negocierAvecParking(targetParking, parkings, places, name)) {
                     set_state(MOVING_TO_ENTRANCE);
                 } else {
                     set_state(LEAVING);

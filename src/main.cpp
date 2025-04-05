@@ -12,17 +12,20 @@
 #include <fstream>
 #include <iostream>
 #include <string.h>
+using namespace std;
 
 int main() {
     srand(time(0));
-
-    ofstream logFile("/home/soufiane/Gestion-Intelligente-de-Parkings/data/negociation_log.txt", std::ios::trunc);
+    string name;
+	cout << "Écris le nom du chemin absolu qui s'affiche sur le terminal lorsque tu écris 'pwd' dans le dossier 'Gestion-Intelligente-de-Parkings' : ";
+	cin >> name;
+    ofstream logFile(name + "/data/negociation_log.txt", std::ios::trunc);
     if (logFile.is_open()) {
         logFile << "Journal des négociations\n";
         logFile << "=======================\n";
         logFile.close();
     } else {
-        cerr << "Erreur : Impossible de créer ou vider le fichier " << "/home/soufiane/Gestion-Intelligente-de-Parkings/data/negociation_log.txt" << endl;
+        cerr << "Erreur : Impossible de créer ou vider le fichier " << name + "/data/negociation_log.txt" << endl;
     }
 
     sf::RenderWindow window(sf::VideoMode(900, 700), "Simulation Parking");
@@ -132,7 +135,7 @@ int main() {
         }
 
         for (auto it = voitures.begin(); it != voitures.end();) {
-            it->deplacerVoiture(route1, parkings, places);
+            it->deplacerVoiture(route1, parkings, places, name);
             if (it->get_state() == LEAVING && 
                 it->get_position_voiture().get_pX() == it->get_targetParking()->get_entrance().get_pX() && 
                 it->get_position_voiture().get_pY() == it->get_targetParking()->get_entrance().get_pY()) {
