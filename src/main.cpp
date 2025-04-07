@@ -15,38 +15,32 @@
 using namespace std;
 
 int main() {
-    srand(time(0));  // Initialisation de la génération aléatoire
-
-    // Définir directement le chemin relatif du fichier de log
-    string logPath = "data/negociation_log.txt";  // Chemin relatif
-
-    // Ouverture du fichier de log
-    ofstream logFile(logPath, std::ios::trunc);
+    srand(time(0));
+    ofstream logFile("data/negociation_log.txt", std::ios::trunc);
     if (logFile.is_open()) {
         logFile << "Journal des négociations\n";
         logFile << "=======================\n";
         logFile.close();
     } else {
-        cerr << "Erreur : Impossible de créer ou vider le fichier " << logPath << endl;
-        return 1;  // Quitter si l'ouverture du fichier échoue
+        cerr << "Erreur : Impossible de créer ou vider le fichier " << "data/negociation_log.txt" << endl;
     }
 
     sf::RenderWindow window(sf::VideoMode(900, 700), "Simulation Parking");
     window.setFramerateLimit(60);
     
-    // Routes
+    // Routes (40 pixels de large, comme dans les modifications précédentes)
     Route route1(Position(0, 330), 900, 40, 'e'); // Route horizontale
     Route route2(Position(430, 0), 40, 700, 's'); // Route verticale
 
     std::vector<Parking> parkings;
-    // Création des parkings (similaire à avant)
+    // Parking 1 (haut gauche)
     Parking parking1;
     parking1.set_Position(Position(0, 0));
-    parking1.set_dimX(430);
-    parking1.set_dimY(330);
+    parking1.set_dimX(430); // Ajusté pour la route verticale (900 - 40) / 2
+    parking1.set_dimY(330); // Ajusté pour la route horizontale (700 - 40) / 2
     parking1.affecter_tableau(24); // 24 places (6x4)
     parking1.set_entrance(Position(430, 165));
-    parking1.set_Prix(30.0f);
+    parking1.set_Prix(30.0f); // Prix du parking 1
     parkings.push_back(parking1);
 
     // Parking 2 (haut droite)
@@ -79,13 +73,13 @@ int main() {
     parking4.set_Prix(35.0f); // Prix du parking 4
     parkings.push_back(parking4);
 
-    // Créer la liste des places pour chaque parking
     std::vector<Place> places;
     for (auto& parking : parkings) {
+        // Disposition en grille 6x4 (24 places par parking), avec des places plus petites
         for (int i = 0; i < 24; ++i) {
-            Place place(Position(parking.get_Position().get_pX() + 5 + (i % 6) * 70,
-                               parking.get_Position().get_pY() + 5 + (i / 6) * 80),
-                        35, 35, true);
+            Place place(Position(parking.get_Position().get_pX() + 5 + (i % 6) * 70,  // 6 colonnes (ajusté pour 430 pixels)
+                               parking.get_Position().get_pY() + 5 + (i / 6) * 80),   // 4 lignes (ajusté pour 330 pixels)
+                        35, 35, true);  // Places plus petites (35x35 au lieu de 50x50)
             places.push_back(place);
         }
     }
@@ -138,10 +132,28 @@ int main() {
         }
 
         for (auto it = voitures.begin(); it != voitures.end();) {
-            it->deplacerVoiture(route1, parkings, places, logPath);  // Passer logPath
-            if (it->get_state() == LEAVING && 
-                it->get_position_voiture().get_pX() == it->get_targetParking()->get_entrance().get_pX() && 
-                it->get_position_voiture().get_pY() == it->get_targetParking()->get_entrance().get_pY()) {
+            it->deplacerVoiture(route1, parkings, places);
+            Position pos = it->get_position_voiture();
+            bool shouldRemove = false;
+
+            // Remove car if it reaches the parking entrance while leaving
+            if (it->get_state() == LEAVING) {
+                if (it->get_targetParking()) {
+                    Position entrance = it->get_targetParking()->get_entrance();
+                    if (std::abs(pos.get_pX() - entrance.get_pX()) < 2 && 
+                        std::abs(pos.get_pY() - entrance.get_pY()) < 2) {
+                        shouldRemove = true;
+                    }
+                }
+                // Remove car if it reaches the edge of the map (exit points)
+                if (std::abs(pos.get_pX() - 0) < 2 && pos.get_pY() == 350) { // Left edge
+                    shouldRemove = true;
+                } else if (std::abs(pos.get_pX() - 900) < 2 && pos.get_pY() == 350) { // Right edge
+                    shouldRemove = true;
+                }
+            }
+
+            if (shouldRemove) {
                 it = voitures.erase(it);
             } else {
                 ++it;
@@ -220,7 +232,12 @@ int main() {
         }
 
         for (auto& voiture : voitures) {
-            sf::RectangleShape carShape(sf::Vector2f(40.f, 20.f));
+            sf::RectangleShape carShape;
+            if (voiture.get_orientation() == HORIZONTAL) {
+                carShape.setSize(sf::Vector2f(40.f, 20.f));
+            } else { // VERTICAL
+                carShape.setSize(sf::Vector2f(20.f, 40.f));
+            }
             carShape.setFillColor(voiture.get_color());
             Position pos = voiture.get_position_voiture();
             carShape.setPosition(pos.get_pX(), pos.get_pY());
