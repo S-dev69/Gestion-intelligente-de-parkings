@@ -133,9 +133,27 @@ int main() {
 
         for (auto it = voitures.begin(); it != voitures.end();) {
             it->deplacerVoiture(route1, parkings, places);
-            if (it->get_state() == LEAVING && 
-                it->get_position_voiture().get_pX() == it->get_targetParking()->get_entrance().get_pX() && 
-                it->get_position_voiture().get_pY() == it->get_targetParking()->get_entrance().get_pY()) {
+            Position pos = it->get_position_voiture();
+            bool shouldRemove = false;
+
+            // Remove car if it reaches the parking entrance while leaving
+            if (it->get_state() == LEAVING) {
+                if (it->get_targetParking()) {
+                    Position entrance = it->get_targetParking()->get_entrance();
+                    if (std::abs(pos.get_pX() - entrance.get_pX()) < 2 && 
+                        std::abs(pos.get_pY() - entrance.get_pY()) < 2) {
+                        shouldRemove = true;
+                    }
+                }
+                // Remove car if it reaches the edge of the map (exit points)
+                if (std::abs(pos.get_pX() - 0) < 2 && pos.get_pY() == 350) { // Left edge
+                    shouldRemove = true;
+                } else if (std::abs(pos.get_pX() - 900) < 2 && pos.get_pY() == 350) { // Right edge
+                    shouldRemove = true;
+                }
+            }
+
+            if (shouldRemove) {
                 it = voitures.erase(it);
             } else {
                 ++it;
@@ -214,7 +232,12 @@ int main() {
         }
 
         for (auto& voiture : voitures) {
-            sf::RectangleShape carShape(sf::Vector2f(40.f, 20.f));
+            sf::RectangleShape carShape;
+            if (voiture.get_orientation() == HORIZONTAL) {
+                carShape.setSize(sf::Vector2f(40.f, 20.f));
+            } else { // VERTICAL
+                carShape.setSize(sf::Vector2f(20.f, 40.f));
+            }
             carShape.setFillColor(voiture.get_color());
             Position pos = voiture.get_position_voiture();
             carShape.setPosition(pos.get_pX(), pos.get_pY());
