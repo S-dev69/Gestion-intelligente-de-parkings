@@ -1,5 +1,6 @@
 # Cibles par défaut
 all: bin/main
+		cp -r data bin/
 
 # Lien de l'exécutable final avec SFML
 bin/main: obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o

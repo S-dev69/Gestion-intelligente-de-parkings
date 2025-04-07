@@ -52,8 +52,8 @@ private:
 public:
     Voiture();
     ~Voiture();
-    bool negocierAvecParking(Parking* parking, std::vector<Parking>& parkings, std::vector<Place>& places, string name);
-    void deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places, string name);
+    bool negocierAvecParking(Parking* parking, std::vector<Parking>& parkings, std::vector<Place>& places);
+    void deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places);
     void payer(Parking &p);
     std::string get_marque() const;
     void set_marque(std::string m);
