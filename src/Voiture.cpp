@@ -232,17 +232,18 @@ void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings
 
 Voiture::Voiture() {
     // Liste de noms et prénoms pour simuler des conducteurs
-    static const std::string noms[] = {"Dupont", "Martin", "Bernard", "Thomas", "Petit", "Gana" ,"Bourzik-Oufli","Taghiaoui" , "Louise" , "Sara", "François"};
-    static const std::string prenoms[] = {"Jean", "Marie", "Luc", "Sophie", "Paul","Nahel", "Mohamed","Soufiane", "Ali", "Haddou", "LeClerc"};
-    conducteur_voiture.nom = noms[rand() % 5];
-    conducteur_voiture.prenom = prenoms[rand() % 5];
+    static const std::string noms[] = {"Martin", "Nguyen", "Smith", "Dubois", "Garcia", "Khan", "Tanaka", "Haddad", "Rossi", "Singh", "Müller", "Lopez", "Kim", "Ivanov", "Ahmed", "Lefevre", "Chen", "Silva", "Popescu", "Andersson", "Zhang", "Yilmaz", "Costa", "Morin", "Patel", "Gonzalez", "Schneider", "Osei", "Takahashi", "Hussein", "Williams", "Nakamura", "Cissé", "Fernandez", "Ali", "Leblanc", "Bianchi", "Nowak", "Diallo", "Jansen", "Rodriguez", "Meunier", "Bakr", "Öztürk", "Carvalho", "Santos", "Duarte", "Hamad", "Mohammed", "Dupont", "Lee", "Rahimi", "Morales", "Petrov", "Ait", "Gao", "Castro", "Mkandawire", "Kowalski", "Fischer", "Ribeiro", "Ndiaye", "Tan", "Berg"};
+    static const std::string prenoms[] = {"Noah", "Olivia", "Ethan", "Ava", "Lucas", "Isabella", "Mia", "Sophia", "Amir", "Fatima", "Hugo", "Chloe", "Mohamed", "Lea", "Yuki", "Aya", "Aria", "Zoe", "Kenji", "Lina", "Tariq", "Sasha", "Inaya", "Mateo", "Giulia", "Ivan", "Aisha", "Ravi", "Sofia", "Nina", "Omar", "Naomi", "Leo", "Elsa", "Abel", "Sara", "Ibrahim", "Camila", "Amara", "Kai", "Yara", "Soren", "Anya", "Malik", "Maya", "Kilian", "Lucia", "Adil", "Jade", "Jin", "Noor", "Rania", "Alex", "Hana", "Milo", "Nour", "Owen", "Liya", "Rami", "Tao", "Amin", "Selma", "Elio", "Imane"};
+    conducteur_voiture.nom = noms[rand() % 64];
+    conducteur_voiture.prenom = prenoms[rand() % 64];
     conducteur_voiture.prix_max_reservation = rand() % 50 + 10; // Par exemple, entre 10 et 60
     conducteur_voiture.solde = 100.0f; // Solde initial
     vitesse = 0;
-    static const std::string marques_voitures [] = {"Mercedes", "Fiat", "Peugeot", "Hyundai", "Ferrari", "Citroen" ,"Renault","Porsche" , "Seat" , "Kia", "Ford"};
-    marque = marques_voitures[rand() % 5];
-    static const std::string modeles_voitures [] = {"2001", "2014", "1998", "2015", "2025", "2008" ,"1991","2016" , "2012" , "2020", "2011"};
-    modele = modeles_voitures[rand()% 5];
+    static const std::string marques_voitures [] = {"Abarth", "Acura", "Alfa Romeo", "Alpine", "Aston Martin", "Audi", "Bentley", "BMW", "Bugatti", "Buick", "Cadillac", "Chevrolet", "Chrysler", "Citroën", "Cupra", "Dacia", "Daewoo", "Daihatsu", "Dodge", "DS Automobiles", "Ferrari", "Fiat", "Ford", "Genesis", "GMC", "Honda", "Hyundai", "Infiniti", "Isuzu", "Jaguar", "Jeep", "Kia", "Lamborghini", "Lancia", "Land Rover", "Lexus", "Lincoln", "Lotus", "Maserati", "Mazda", "McLaren", "Mercedes-Benz", "MG", "Mini", "Mitsubishi", "Nissan", "Opel", "Peugeot", "Polestar", "Porsche", "RAM", "Renault", "Rolls-Royce", "Saab", "Seat", "Škoda", "Smart", "SsangYong", "Subaru", "Suzuki", "Tesla", "Toyota", "Volkswagen", "Volvo"};
+
+    marque = marques_voitures[rand() % 64];
+    static const std::string modeles_voitures [] = {"1962", "1963", "1964", "1965", "1966", "1967", "1968", "1969", "1970", "1971", "1972", "1973", "1974", "1975", "1976", "1977", "1978", "1979", "1980", "1981", "1982", "1983", "1984", "1985", "1986", "1987", "1988", "1989", "1990", "1991", "1992", "1993", "1994", "1995", "1996", "1997", "1998", "1999", "2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"};
+    modele = modeles_voitures[rand()% 64];
     state = MOVING_TO_ROAD;
     targetParking = nullptr;
     targetPlace = nullptr;

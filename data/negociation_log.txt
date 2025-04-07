@@ -1,58 +1,786 @@
 Journal des négociations
 =======================
-Voiture: Ferrari 2025
-Conducteur: Bernard Paul
-Parking: (0, 370)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Oui
-------------------------
-Voiture: Mercedes 2001
-Conducteur: Dupont Sophie
-Parking: (0, 370)
-Prix initial: 40
-Prix après négociation: 40
-Négociation réussie: Oui
-------------------------
-Voiture: Ferrari 2025
-Conducteur: Petit Jean
-Parking: (470, 0)
-Prix initial: 40
-Prix après négociation: 40
-Négociation réussie: Oui
-------------------------
-Voiture: Mercedes 2014
-Conducteur: Dupont Luc
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Oui
-------------------------
-Voiture: Ferrari 1998
-Conducteur: Dupont Marie
+Voiture: Smart 1973
+Conducteur: Costa Lea
 Parking: (470, 0)
 Prix initial: 40
 Prix après négociation: 40
 Négociation réussie: Non
 ------------------------
-Voiture: Mercedes 1998
-Conducteur: Bernard Sophie
+Voiture: Bentley 2018
+Conducteur: Fernandez Malik
+Parking: (0, 370)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Oui
+------------------------
+Voiture: Seat 1992
+Conducteur: Martin Noah
+Parking: (470, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Oui
+------------------------
+Voiture: Tesla 2017
+Conducteur: Bakr Abel
 Parking: (0, 370)
 Prix initial: 25
 Prix après négociation: 25
 Négociation réussie: Oui
 ------------------------
-Voiture: Peugeot 2025
-Conducteur: Martin Jean
+Voiture: Lamborghini 1964
+Conducteur: Popescu Tariq
+Parking: (470, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Non
+------------------------
+Voiture: Bugatti 2000
+Conducteur: Ndiaye Yuki
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Volkswagen 2001
+Conducteur: Kim Rami
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Non
+------------------------
+Voiture: Cupra 2025
+Conducteur: Carvalho Noor
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Oui
+------------------------
+Voiture: Lexus 2006
+Conducteur: Gonzalez Naomi
+Parking: (470, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Oui
+------------------------
+Voiture: Ford 1972
+Conducteur: Kim Hugo
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Oui
+------------------------
+Voiture: Lamborghini 1982
+Conducteur: Gonzalez Mia
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Non
+------------------------
+Voiture: Citroën 1995
+Conducteur: Fischer Omar
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Non
+------------------------
+Voiture: Fiat 1983
+Conducteur: Chen Amara
+Parking: (470, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Oui
+------------------------
+Voiture: Hyundai 2003
+Conducteur: Osei Kenji
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Non
+------------------------
+Voiture: Land Rover 1975
+Conducteur: Nowak Malik
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Volvo 1979
+Conducteur: Ribeiro Yuki
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Non
+------------------------
+Voiture: Renault 1970
+Conducteur: Takahashi Ivan
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Land Rover 2025
+Conducteur: Mkandawire Ethan
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Non
+------------------------
+Voiture: Ferrari 2023
+Conducteur: Carvalho Ibrahim
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Non
+------------------------
+Voiture: Chevrolet 1966
+Conducteur: Lee Abel
+Parking: (0, 0)
+Prix initial: 30
+Prix après négociation: 30
+Négociation réussie: Oui
+------------------------
+Voiture: Tesla 2007
+Conducteur: Müller Fatima
 Parking: (0, 0)
 Prix initial: 27
 Prix après négociation: 27
 Négociation réussie: Oui
 ------------------------
-Voiture: Hyundai 2025
-Conducteur: Thomas Luc
+Voiture: Cupra 1970
+Conducteur: Martin Elsa
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Volkswagen 2015
+Conducteur: Kim Elsa
+Parking: (0, 370)
+Prix initial: 36
+Prix après négociation: 36
+Négociation réussie: Oui
+------------------------
+Voiture: Lexus 2001
+Conducteur: Garcia Noah
+Parking: (0, 0)
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+------------------------
+Voiture: Polestar 1989
+Conducteur: Gao Elsa
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Oui
+------------------------
+Voiture: McLaren 1974
+Conducteur: Costa Kilian
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Jeep 2004
+Conducteur: Tan Chloe
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Chevrolet 2001
+Conducteur: Diallo Leo
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Oui
+------------------------
+Voiture: Nissan 1989
+Conducteur: Takahashi Inaya
+Parking: (0, 0)
+Prix initial: 36
+Prix après négociation: 36
+Négociation réussie: Oui
+------------------------
+Voiture: DS Automobiles 1970
+Conducteur: Khan Lucas
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Oui
+------------------------
+Voiture: Cupra 2024
+Conducteur: Zhang Elio
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Non
+------------------------
+Voiture: Dacia 1975
+Conducteur: Mkandawire Ibrahim
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Oui
+------------------------
+Voiture: Volvo 1988
+Conducteur: Morin Leo
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Oui
+------------------------
+Voiture: Tesla 1967
+Conducteur: Hamad Sofia
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Non
+------------------------
+Voiture: Maserati 2015
+Conducteur: Morales Aya
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Oui
+------------------------
+Voiture: Jeep 2014
+Conducteur: Öztürk Kilian
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Non
+------------------------
+Voiture: Subaru 1981
+Conducteur: Yilmaz Isabella
+Parking: (0, 0)
+Prix initial: 36
+Prix après négociation: 36
+Négociation réussie: Oui
+------------------------
+Voiture: Cupra 2011
+Conducteur: Meunier Ethan
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Non
+------------------------
+Voiture: Jeep 2006
+Conducteur: Leblanc Ravi
 Parking: (470, 0)
-Prix initial: 40
-Prix après négociation: 40
+Prix initial: 36
+Prix après négociation: 36
+Négociation réussie: Non
+------------------------
+Voiture: Rolls-Royce 1987
+Conducteur: Hussein Maya
+Parking: (470, 0)
+Prix initial: 36
+Prix après négociation: 36
+Négociation réussie: Oui
+------------------------
+Voiture: Bugatti 1976
+Conducteur: Ali Naomi
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Oui
+------------------------
+Voiture: Tesla 1970
+Conducteur: Cissé Omar
+Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Oui
+------------------------
+Voiture: Isuzu 1995
+Conducteur: Berg Alex
+Parking: (470, 0)
+Prix initial: 32.4
+Prix après négociation: 32.4
+Négociation réussie: Oui
+------------------------
+Voiture: Subaru 1986
+Conducteur: Tan Kenji
+Parking: (470, 0)
+Prix initial: 29.16
+Prix après négociation: 29.16
+Négociation réussie: Oui
+------------------------
+Voiture: Saab 2001
+Conducteur: Singh Noah
+Parking: (470, 0)
+Prix initial: 29.16
+Prix après négociation: 29.16
+Négociation réussie: Oui
+------------------------
+Voiture: Lancia 1999
+Conducteur: Ahmed Chloe
+Parking: (470, 0)
+Prix initial: 29.16
+Prix après négociation: 29.16
+Négociation réussie: Oui
+------------------------
+Voiture: Mercedes-Benz 2022
+Conducteur: Cissé Jade
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Porsche 2010
+Conducteur: Yilmaz Kai
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Oui
+------------------------
+Voiture: Volvo 1974
+Conducteur: Smith Isabella
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Mercedes-Benz 2013
+Conducteur: Kim Camila
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Oui
+------------------------
+Voiture: Aston Martin 2007
+Conducteur: Schneider Tariq
+Parking: (0, 0)
+Prix initial: 24.3
+Prix après négociation: 24.3
+Négociation réussie: Oui
+------------------------
+Voiture: MG 1989
+Conducteur: Tanaka Olivia
+Parking: (0, 0)
+Prix initial: 21.87
+Prix après négociation: 21.87
+Négociation réussie: Oui
+------------------------
+Voiture: Ferrari 1974
+Conducteur: Rossi Imane
+Parking: (470, 0)
+Prix initial: 29.16
+Prix après négociation: 29.16
+Négociation réussie: Oui
+------------------------
+Voiture: Bugatti 2025
+Conducteur: Petrov Sasha
+Parking: (470, 0)
+Prix initial: 29.16
+Prix après négociation: 29.16
+Négociation réussie: Oui
+------------------------
+Voiture: Saab 2011
+Conducteur: Garcia Anya
+Parking: (470, 0)
+Prix initial: 29.16
+Prix après négociation: 29.16
+Négociation réussie: Oui
+------------------------
+Voiture: Bentley 2012
+Conducteur: Chen Selma
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Non
+------------------------
+Voiture: Genesis 1974
+Conducteur: Silva Noor
+Parking: (0, 0)
+Prix initial: 21.87
+Prix après négociation: 21.87
+Négociation réussie: Oui
+------------------------
+Voiture: Infiniti 1973
+Conducteur: Hussein Aria
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Lamborghini 1996
+Conducteur: Bianchi Ivan
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Isuzu 1990
+Conducteur: Haddad Sasha
+Parking: (0, 0)
+Prix initial: 21.87
+Prix après négociation: 21.87
+Négociation réussie: Oui
+------------------------
+Voiture: Chevrolet 1971
+Conducteur: Silva Lucia
+Parking: (0, 0)
+Prix initial: 21.87
+Prix après négociation: 21.87
+Négociation réussie: Oui
+------------------------
+Voiture: Dodge 2016
+Conducteur: Fischer Inaya
+Parking: (470, 0)
+Prix initial: 29.16
+Prix après négociation: 29.16
+Négociation réussie: Oui
+------------------------
+Voiture: Fiat 2003
+Conducteur: Nowak Rania
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Rolls-Royce 2014
+Conducteur: Bakr Rami
+Parking: (0, 0)
+Prix initial: 21.87
+Prix après négociation: 21.87
+Négociation réussie: Oui
+------------------------
+Voiture: Fiat 1991
+Conducteur: Chen Soren
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Mercedes-Benz 1997
+Conducteur: Mohammed Adil
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Non
+------------------------
+Voiture: Chevrolet 2013
+Conducteur: Dupont Ivan
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Non
+------------------------
+Voiture: Dacia 2009
+Conducteur: Santos Sofia
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Oui
+------------------------
+Voiture: Renault 1992
+Conducteur: Ivanov Lucia
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Non
+------------------------
+Voiture: Polestar 2013
+Conducteur: Fernandez Adil
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Bugatti 1987
+Conducteur: Kim Ava
+Parking: (470, 0)
+Prix initial: 29.16
+Prix après négociation: 29.16
+Négociation réussie: Oui
+------------------------
+Voiture: Smart 2004
+Conducteur: Nguyen Kai
+Parking: (0, 370)
+Prix initial: 29.16
+Prix après négociation: 29.16
+Négociation réussie: Oui
+------------------------
+Voiture: Seat 1987
+Conducteur: Gonzalez Naomi
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Dodge 2001
+Conducteur: Kowalski Lucia
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Lancia 1985
+Conducteur: Patel Ava
+Parking: (0, 370)
+Prix initial: 29.16
+Prix après négociation: 29.16
+Négociation réussie: Oui
+------------------------
+Voiture: Nissan 1976
+Conducteur: Santos Maya
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: RAM 1988
+Conducteur: Bianchi Mia
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Non
+------------------------
+Voiture: Infiniti 1990
+Conducteur: Bianchi Rania
+Parking: (470, 0)
+Prix initial: 29.16
+Prix après négociation: 29.16
+Négociation réussie: Oui
+------------------------
+Voiture: Bentley 1984
+Conducteur: Berg Zoe
+Parking: (470, 0)
+Prix initial: 26.244
+Prix après négociation: 26.244
+Négociation réussie: Non
+------------------------
+Voiture: Nissan 2002
+Conducteur: Kim Ibrahim
+Parking: (470, 0)
+Prix initial: 26.244
+Prix après négociation: 26.244
+Négociation réussie: Oui
+------------------------
+Voiture: Lancia 2020
+Conducteur: Rahimi Naomi
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Nissan 1966
+Conducteur: Rahimi Alex
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Non
+------------------------
+Voiture: Honda 2021
+Conducteur: Lee Abel
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: RAM 1982
+Conducteur: Berg Fatima
+Parking: (470, 0)
+Prix initial: 26.244
+Prix après négociation: 26.244
+Négociation réussie: Non
+------------------------
+Voiture: Smart 1991
+Conducteur: Petrov Mohamed
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Oui
+------------------------
+Voiture: Volvo 1971
+Conducteur: Lee Selma
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Non
+------------------------
+Voiture: Bugatti 1976
+Conducteur: Singh Ibrahim
+Parking: (470, 0)
+Prix initial: 26.244
+Prix après négociation: 26.244
+Négociation réussie: Oui
+------------------------
+Voiture: Honda 2022
+Conducteur: Ivanov Kilian
+Parking: (470, 0)
+Prix initial: 26.244
+Prix après négociation: 26.244
+Négociation réussie: Oui
+------------------------
+Voiture: Tesla 1990
+Conducteur: Bakr Amara
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Oui
+------------------------
+Voiture: Ferrari 2021
+Conducteur: Fischer Milo
+Parking: (470, 0)
+Prix initial: 26.244
+Prix après négociation: 26.244
+Négociation réussie: Oui
+------------------------
+Voiture: Ferrari 1965
+Conducteur: Tanaka Kilian
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Oui
+------------------------
+Voiture: Cadillac 1997
+Conducteur: Rossi Ivan
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Oui
+------------------------
+Voiture: Kia 1999
+Conducteur: Nakamura Omar
+Parking: (470, 0)
+Prix initial: 26.244
+Prix après négociation: 26.244
+Négociation réussie: Oui
+------------------------
+Voiture: Audi 1973
+Conducteur: Haddad Ravi
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Non
+------------------------
+Voiture: RAM 1980
+Conducteur: Fischer Jade
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Non
+------------------------
+Voiture: Suzuki 2013
+Conducteur: Diallo Aria
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Oui
+------------------------
+Voiture: Volvo 1967
+Conducteur: Singh Sasha
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Aston Martin 2005
+Conducteur: Castro Anya
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Non
+------------------------
+Voiture: BMW 2025
+Conducteur: Fernandez Imane
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Lotus 1975
+Conducteur: Silva Lucia
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Non
+------------------------
+Voiture: Acura 1995
+Conducteur: Lefevre Fatima
+Parking: (470, 0)
+Prix initial: 26.244
+Prix après négociation: 26.244
+Négociation réussie: Oui
+------------------------
+Voiture: Volkswagen 1986
+Conducteur: Leblanc Alex
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Oui
+------------------------
+Voiture: Kia 2012
+Conducteur: Williams Rania
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Oui
+------------------------
+Voiture: GMC 1962
+Conducteur: Morin Aya
+Parking: (470, 0)
+Prix initial: 26.244
+Prix après négociation: 26.244
+Négociation réussie: Oui
+------------------------
+Voiture: Fiat 1963
+Conducteur: Zhang Ibrahim
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Oui
+------------------------
+Voiture: Audi 2008
+Conducteur: Jansen Giulia
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: SsangYong 1966
+Conducteur: Gonzalez Yara
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Oui
+------------------------
+Voiture: Citroën 1974
+Conducteur: Nowak Fatima
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Oui
+------------------------
+Voiture: Lamborghini 2022
+Conducteur: Carvalho Mia
+Parking: (470, 0)
+Prix initial: 26.244
+Prix après négociation: 26.244
+Négociation réussie: Oui
+------------------------
+Voiture: Mercedes-Benz 1981
+Conducteur: Ahmed Malik
+Parking: (0, 0)
+Prix initial: 19.683
+Prix après négociation: 19.683
+Négociation réussie: Oui
+------------------------
+Voiture: Mitsubishi 2017
+Conducteur: Bianchi Aria
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
+Négociation réussie: Non
+------------------------
+Voiture: Saab 1991
+Conducteur: Zhang Hana
+Parking: (0, 370)
+Prix initial: 22.5
+Prix après négociation: 22.5
 Négociation réussie: Non
 ------------------------
