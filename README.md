@@ -1,6 +1,6 @@
 # Gestion Intelligente De Parkings
 
-```lat
+```python
 test = a^{2} + b^{2}
 ```
 
