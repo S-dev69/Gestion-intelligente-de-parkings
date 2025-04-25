@@ -131,7 +131,7 @@ il faut donc, t'en aller, et ce sans hésiter \
 car quiconque le fait, pourra donc subsister \
 et trouvera, sur sa route, plusieurs facilités. \
 C'est ici, que mon rappel va s'arrêter, \
-alors prends-le ou bien laisse le de côté, \
+alors prends-le ou bien laisse-le de côté, \
 et choisis ce qui te semble le mieux ajusté \
 à la vérité et vis, jusque cesser.
 
