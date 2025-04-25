@@ -1,6 +1,6 @@
 # Gestion Intelligente De Parkings
 
-```latex
+```lat
 test = a^{2} + b^{2}
 ```
 
