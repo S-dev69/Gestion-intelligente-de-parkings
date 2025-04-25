@@ -120,8 +120,8 @@ car qui pourrait, d'une pourriture, manger, \
 et donc d'un délice, d'un repas se priverait ? \
 C'est pourquoi ta vie, il ne faut pas la gâcher \
 par des passions, des choses qui vont se faner, \
-alors que la vérité, tu ne fais que la délaisser /
-en oubliant que ton sort, est par ça décidé. /
+alors que la vérité, tu ne fais que la délaisser \
+en oubliant que ton sort, est par ça décidé. \
 Ne suis donc pas les personnes égarées, \
 ou partiellement, qui ont refusé et nié, \
 mais plutôt suis ceux qui veulent la vérité, \
