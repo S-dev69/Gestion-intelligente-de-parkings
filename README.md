@@ -123,7 +123,7 @@ par des passions, des choses qui vont se faner, \
 alors que la vérité, tu ne fais que la délaisser \
 en oubliant que ton sort, est par cela décidé. \
 Ne suis donc pas les personnes égarées, \
-ou partiellement, qui ont refusé et nié, \
+même partiellement, qui ont refusé et nié, \
 mais plutôt suis ceux qui veulent la vérité, \
 la recherche, et œuvrent pour la concrétiser. \
 Si alors, tu trouves des difficultés \
