@@ -135,4 +135,4 @@ alors prends-le ou bien laisse le de côté, \
 et choisis ce qui te semble le mieux ajusté \
 à la vérité et vis, jusque cesser.
 
-ناهل قانة
+ناهل بن نبيل بن محمد قانة
