@@ -1,10 +1,12 @@
 # Gestion Intelligente De Parkings
 
-```sh
-def test() :
-    test = a^{2} + b^{2}
-    return test
-```
+$$\lfloor x \rfloor = n \Rightarrow
+\left\lfloor \frac x 3 \right\rfloor =
+\left\{\begin{array}{ll}
+\frac n 3 & \text{si $3 \mid n$} \\
+\frac{n-1}3 & \text{si $n \equiv 1 \pmod 3$} \\
+\frac{n-2}3 & \text{si $n \equiv 2 \pmod 3$}
+\end{array}\right.$$
 
 ## Getting started
 
