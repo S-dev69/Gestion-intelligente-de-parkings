@@ -1,6 +1,6 @@
 # Gestion Intelligente De Parkings
 
-```python
+```sh
 def test() :
     test = a^{2} + b^{2}
     return test
