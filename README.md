@@ -1,6 +1,6 @@
 # Gestion Intelligente De Parkings
 
-$\huge{voir = fin = de = page}$
+$\huge{voir = note = fin = de = page}$
 
 ## Getting started
 
