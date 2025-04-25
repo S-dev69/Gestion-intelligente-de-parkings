@@ -125,7 +125,7 @@ en oubliant que ton sort, est par cela décidé. \
 Ne suis donc pas les personnes égarées, \
 même partiellement, qui ont refusé et nié, \
 mais plutôt suis ceux qui veulent la vérité, \
-la recherche, et œuvrent pour la concrétiser. \
+la recherchent, et œuvrent pour la concrétiser. \
 Si alors, tu trouves des difficultés \
 il faut donc, t'en aller, et ce sans hésiter \
 car quiconque le fait, pourra donc subsister \
