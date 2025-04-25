@@ -1,6 +1,8 @@
 # Gestion Intelligente De Parkings
 
-$test = a^{2} + b^{2}$
+```tex
+test = a^{2} + b^{2}
+```
 
 ## Getting started
 
