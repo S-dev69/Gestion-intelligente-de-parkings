@@ -1,7 +1,9 @@
 # Gestion Intelligente De Parkings
 
-```python
-test = a^{2} + b^{2}
+```
+def test() :
+    test = a^{2} + b^{2}
+    return test
 ```
 
 ## Getting started
