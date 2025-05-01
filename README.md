@@ -1,6 +1,6 @@
 # Gestion Intelligente De Parkings
 
-
+$\huge{voir = note = fin = de = page}$
 
 ## Getting started
 
@@ -91,3 +91,48 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+### $\large{\text{Fin de page :}}$
+
+Le temps passe la fin de l'année \
+approche à grands pas, il faut vite terminer \
+ce projet et bien le finaliser \
+pour obtenir de grandes vacances à apprécier. \
+Travailler, s'épuiser, à quoi bon s'efforcer, \
+s'exténuer, pour au final juste s'écrouler \
+sous la fatigue, le mental en a bien bavé ; \
+mais c'est fini, cette année est enfin clôturée. \
+Du temps à perdre ? Tu peux donc profiter \
+de tout ce qui t'a été accordé \
+comme bienfaits, comme faveurs, tu peux donc remercier \
+Celui qui te les a, par Sa grâce, octroyés. \
+Profite donc, car tu peux Le glorifier, \
+Le louer, et Sa grandeur, La proclamer. \
+Profite donc, pour faire ce qu'Il agrée \
+et de Ses interdits, il faut s'en écarter. \
+Consacre un temps, comme l'est recommandé, \
+à chaque chose, pour bien les savourer. \
+Mais n'oublie pas que ta vie est comptée \
+et que vers Lui, tu vas donc retourner. \
+Alors, tes affaires, il faut les préparer, \
+des provisions, des choses non-prohibées ; \
+car qui pourrait, d'une pourriture, manger, \
+et donc d'un délice, d'un repas se priverait ? \
+C'est pourquoi ta vie, il ne faut pas la gâcher \
+par des passions, des choses qui vont se faner, \
+alors que la vérité, tu ne fais que la délaisser \
+en oubliant que ton sort, est par cela décidé. \
+Ne suis donc pas les personnes égarées, \
+même partiellement, qui ont refusé et nié, \
+mais plutôt suis ceux qui veulent la vérité, \
+la recherchent, et œuvrent pour la concrétiser. \
+Si alors, tu trouves des difficultés \
+il faut donc, t'en aller, et ce sans hésiter \
+car quiconque le fait, pourra donc subsister \
+et trouvera, sur sa route, plusieurs facilités. \
+C'est ici, que mon rappel va s'arrêter, \
+alors prends-le ou bien laisse-le de côté, \
+et choisis ce qui te semble le mieux ajusté \
+à la vérité et vis, jusque cesser.
+
+ناهل بن نبيل بن محمد قانة

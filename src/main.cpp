@@ -12,23 +12,23 @@
 #include <fstream>
 #include <iostream>
 #include <string.h>
+using namespace std;
 
 int main() {
     srand(time(0));
-
-    ofstream logFile("/home/soufiane/Gestion-Intelligente-de-Parkings/data/negociation_log.txt", std::ios::trunc);
+    ofstream logFile("data/negociation_log.txt", std::ios::trunc);
     if (logFile.is_open()) {
         logFile << "Journal des négociations\n";
         logFile << "=======================\n";
         logFile.close();
     } else {
-        cerr << "Erreur : Impossible de créer ou vider le fichier " << "/home/soufiane/Gestion-Intelligente-de-Parkings/data/negociation_log.txt" << endl;
+        cerr << "Erreur : Impossible de créer ou vider le fichier " << "data/negociation_log.txt" << endl;
     }
 
     sf::RenderWindow window(sf::VideoMode(900, 700), "Simulation Parking");
     window.setFramerateLimit(60);
     
-    // Routes (40 pixels de large, comme dans les modifications précédentes)
+    // Routes (40 pixels de large)
     Route route1(Position(0, 330), 900, 40, 'e'); // Route horizontale
     Route route2(Position(430, 0), 40, 700, 's'); // Route verticale
 
@@ -36,11 +36,16 @@ int main() {
     // Parking 1 (haut gauche)
     Parking parking1;
     parking1.set_Position(Position(0, 0));
-    parking1.set_dimX(430); // Ajusté pour la route verticale (900 - 40) / 2
-    parking1.set_dimY(330); // Ajusté pour la route horizontale (700 - 40) / 2
-    parking1.affecter_tableau(24); // 24 places (6x4)
+    parking1.set_dimX(430);
+    parking1.set_dimY(330);
+    parking1.affecter_tableau(24);
     parking1.set_entrance(Position(430, 165));
-    parking1.set_Prix(30.0f); // Prix du parking 1
+    parking1.set_exit(Position(430, 165));
+    parking1.set_Prix(30.0f);
+    parking1.add_internalRoad(Route(Position(0, 60), 430, 40, 'e'));
+    parking1.add_internalRoad(Route(Position(0, 142), 430, 40, 'e'));
+    parking1.add_internalRoad(Route(Position(0, 222), 430, 40, 'e'));
+    parking1.add_internalRoad(Route(Position(0, 305), 430, 40, 'e'));
     parkings.push_back(parking1);
 
     // Parking 2 (haut droite)
@@ -50,7 +55,12 @@ int main() {
     parking2.set_dimY(330);
     parking2.affecter_tableau(24);
     parking2.set_entrance(Position(470, 165));
-    parking2.set_Prix(40.0f); // Prix du parking 2
+    parking2.set_exit(Position(470, 165));
+    parking2.set_Prix(40.0f);
+    parking2.add_internalRoad(Route(Position(470, 60), 430, 40, 'e'));
+    parking2.add_internalRoad(Route(Position(470, 142), 430, 40, 'e'));
+    parking2.add_internalRoad(Route(Position(470, 222), 430, 40, 'e'));
+    parking2.add_internalRoad(Route(Position(470, 305), 430, 40, 'e'));
     parkings.push_back(parking2);
 
     // Parking 3 (bas gauche)
@@ -59,8 +69,13 @@ int main() {
     parking3.set_dimX(430);
     parking3.set_dimY(330);
     parking3.affecter_tableau(24);
-    parking3.set_entrance(Position(430, 535)); // Ajusté pour correspondre à la flèche
-    parking3.set_Prix(25.0f); // Prix du parking 3
+    parking3.set_entrance(Position(430, 535));
+    parking3.set_exit(Position(430, 535));
+    parking3.set_Prix(25.0f);
+    parking3.add_internalRoad(Route(Position(0, 370 + 60), 430, 40, 'e'));
+    parking3.add_internalRoad(Route(Position(0, 370 + 142), 430, 40, 'e'));
+    parking3.add_internalRoad(Route(Position(0, 370 + 222), 430, 40, 'e'));
+    parking3.add_internalRoad(Route(Position(0, 370 + 305), 430, 40, 'e'));
     parkings.push_back(parking3);
 
     // Parking 4 (bas droite)
@@ -69,24 +84,39 @@ int main() {
     parking4.set_dimX(430);
     parking4.set_dimY(330);
     parking4.affecter_tableau(24);
-    parking4.set_entrance(Position(470, 535)); // Ajusté pour correspondre à la flèche
-    parking4.set_Prix(35.0f); // Prix du parking 4
+    parking4.set_entrance(Position(470, 535));
+    parking4.set_exit(Position(470, 535));
+    parking4.set_Prix(35.0f);
+    parking4.add_internalRoad(Route(Position(470, 370 + 60), 430, 40, 'e'));
+    parking4.add_internalRoad(Route(Position(470, 370 + 142), 430, 40, 'e'));
+    parking4.add_internalRoad(Route(Position(470, 370 + 222), 430, 40, 'e'));
+    parking4.add_internalRoad(Route(Position(470, 370 + 305), 430, 40, 'e'));
     parkings.push_back(parking4);
 
     std::vector<Place> places;
     for (auto& parking : parkings) {
-        // Disposition en grille 6x4 (24 places par parking), avec des places plus petites
+        float baseX = parking.get_Position().get_pX() + 70;
+        float baseY = parking.get_Position().get_pY();
         for (int i = 0; i < 24; ++i) {
-            Place place(Position(parking.get_Position().get_pX() + 5 + (i % 6) * 70,  // 6 colonnes (ajusté pour 430 pixels)
-                               parking.get_Position().get_pY() + 5 + (i / 6) * 80),   // 4 lignes (ajusté pour 330 pixels)
-                        35, 35, true);  // Places plus petites (35x35 au lieu de 50x50)
+            float x = baseX + (i % 6) * 50;
+            float y;
+            if (i < 6) {
+                y = baseY + 30 - 10;
+            } else if (i < 12) {
+                y = baseY + 121 - 10;
+            } else if (i < 18) {
+                y = baseY + 202 - 10;
+            } else {
+                y = baseY + 283.5 - 10;
+            }
+            Place place(Position(x, y), 40, 20, true);
             places.push_back(place);
         }
     }
 
     std::vector<Voiture> voitures;
     int spawnTimer = 0;
-    const int spawnInterval = 60;
+    const int spawnInterval = 240;
 
     while (window.isOpen()) {
         sf::Event event;
@@ -99,30 +129,17 @@ int main() {
             Voiture voiture;
             int spawnPoint = rand() % 4;
             switch (spawnPoint) {
-                case 0: voiture.set_position_voiture(Position(0, 350)); break;
-                case 1: voiture.set_position_voiture(Position(900 - 40, 350)); break;
-                case 2: voiture.set_position_voiture(Position(450, 0)); break;
-                case 3: voiture.set_position_voiture(Position(450, 700 - 20)); break;
+                case 0: voiture.set_position_voiture(Position(0, 350)); voiture.set_initialDirection('E'); break;
+                case 1: voiture.set_position_voiture(Position(900 - 30, 350)); voiture.set_initialDirection('W'); break;
+                case 2: voiture.set_position_voiture(Position(450, 0)); voiture.set_initialDirection('S'); break;
+                case 3: voiture.set_position_voiture(Position(450, 700 - 15)); voiture.set_initialDirection('N'); break;
             }
-
             bool parkingAssigned = false;
             int attempts = 0;
-            while (!parkingAssigned && attempts < 4) { // Tentatives sur les 4 parkings
+            while (!parkingAssigned && attempts < 4) {
                 int parkIndex = rand() % parkings.size();
-                int availableSpots = 0;
-                for (const auto& place : places) {
-                    if (place.dispo && 
-                        place.pos_place.get_pX() >= parkings[parkIndex].get_Position().get_pX() &&
-                        place.pos_place.get_pX() < parkings[parkIndex].get_Position().get_pX() + parkings[parkIndex].get_dimX() &&
-                        place.pos_place.get_pY() >= parkings[parkIndex].get_Position().get_pY() &&
-                        place.pos_place.get_pY() < parkings[parkIndex].get_Position().get_pY() + parkings[parkIndex].get_dimY()) {
-                        availableSpots++;
-                    }
-                }
-                if (availableSpots > 0) {
+                if (parkings[parkIndex].get_NbPlaceLibre() > 0) {
                     voiture.set_targetParking(&parkings[parkIndex]);
-                    voiture.get_marque();
-                    voiture.get_modele();
                     voitures.push_back(voiture);
                     parkingAssigned = true;
                 }
@@ -132,10 +149,30 @@ int main() {
         }
 
         for (auto it = voitures.begin(); it != voitures.end();) {
-            it->deplacerVoiture(route1, parkings, places);
-            if (it->get_state() == LEAVING && 
-                it->get_position_voiture().get_pX() == it->get_targetParking()->get_entrance().get_pX() && 
-                it->get_position_voiture().get_pY() == it->get_targetParking()->get_entrance().get_pY()) {
+            it->deplacerVoiture(route1, parkings, places, voitures); // Pass voitures list
+            Position pos = it->get_position_voiture();
+            bool shouldRemove = false;
+
+            if (it->get_state() == LEAVING) {
+                if (it->get_targetParking()) {
+                    Position exit = it->get_targetParking()->get_exit();
+                    if (std::abs(pos.get_pX() - exit.get_pX()) < 2 && 
+                        std::abs(pos.get_pY() - exit.get_pY()) < 2) {
+                        shouldRemove = true;
+                    }
+                }
+                if (std::abs(pos.get_pX() - 0) < 2 && pos.get_pY() == 350) {
+                    shouldRemove = true;
+                } else if (std::abs(pos.get_pX() - 900) < 2 && pos.get_pY() == 350) {
+                    shouldRemove = true;
+                } else if (std::abs(pos.get_pY() - 0) < 2 && pos.get_pX() == 450) {
+                    shouldRemove = true;
+                } else if (std::abs(pos.get_pY() - 700) < 2 && pos.get_pX() == 450) {
+                    shouldRemove = true;
+                }
+            }
+
+            if (shouldRemove) {
                 it = voitures.erase(it);
             } else {
                 ++it;
@@ -143,7 +180,20 @@ int main() {
         }
 
         window.clear(sf::Color::Black);
-        // Dessiner les routes
+        for (auto& parking : parkings) {
+            sf::RectangleShape parkingShape(sf::Vector2f(parking.get_dimX(), parking.get_dimY()));
+            parkingShape.setFillColor(sf::Color(50, 50, 50));
+            parkingShape.setPosition(parking.get_Position().get_pX(), parking.get_Position().get_pY());
+            window.draw(parkingShape);
+
+            for (const auto& road : parking.get_internalRoads()) {
+                sf::RectangleShape roadShape(sf::Vector2f(road.longueur, road.largeur));
+                roadShape.setFillColor(sf::Color(100, 100, 100));
+                roadShape.setPosition(road.route.get_pX(), road.route.get_pY());
+                window.draw(roadShape);
+            }
+        }
+
         sf::RectangleShape roadHorizontal(sf::Vector2f(route1.longueur, route1.largeur));
         roadHorizontal.setFillColor(sf::Color(169, 169, 169));
         roadHorizontal.setPosition(route1.route.get_pX(), route1.route.get_pY());
@@ -164,60 +214,46 @@ int main() {
         lineVertical.setPosition(route2.route.get_pX() + route2.longueur / 2 - 1, route2.route.get_pY());
         window.draw(lineVertical);
 
-        for (auto& parking : parkings) {
-            sf::RectangleShape parkingShape(sf::Vector2f(parking.get_dimX(), parking.get_dimY()));
-            parkingShape.setFillColor(sf::Color(50, 50, 50));
-            parkingShape.setPosition(parking.get_Position().get_pX(), parking.get_Position().get_pY());
-            window.draw(parkingShape);
-        }
+        sf::CircleShape roundabout(40);
+        roundabout.setFillColor(sf::Color(169, 169, 169));
+        roundabout.setPosition(450 - 40, 350 - 40);
+        window.draw(roundabout);
 
-        // Dessiner les flèches pour indiquer les entrées
-        // Entrée P1 (haut gauche)
-        sf::ConvexShape p1Arrow(3);
-        p1Arrow.setPoint(0, sf::Vector2f(420, 145));
-        p1Arrow.setPoint(1, sf::Vector2f(420, 165));
-        p1Arrow.setPoint(2, sf::Vector2f(440, 155));
-        p1Arrow.setFillColor(sf::Color::White);
-        window.draw(p1Arrow);
-
-        // Entrée P2 (haut droite)
-        sf::ConvexShape p2Arrow(3);
-        p2Arrow.setPoint(0, sf::Vector2f(480, 145));
-        p2Arrow.setPoint(1, sf::Vector2f(480, 165));
-        p2Arrow.setPoint(2, sf::Vector2f(460, 155));
-        p2Arrow.setFillColor(sf::Color::White);
-        window.draw(p2Arrow);
-
-        // Entrée P3 (bas gauche)
-        sf::ConvexShape p3Arrow(3);
-        p3Arrow.setPoint(0, sf::Vector2f(420, 530));
-        p3Arrow.setPoint(1, sf::Vector2f(420, 550));
-        p3Arrow.setPoint(2, sf::Vector2f(440, 540));
-        p3Arrow.setFillColor(sf::Color::White);
-        window.draw(p3Arrow);
-
-        // Entrée P4 (bas droite)
-        sf::ConvexShape p4Arrow(3);
-        p4Arrow.setPoint(0, sf::Vector2f(480, 530));
-        p4Arrow.setPoint(1, sf::Vector2f(480, 550));
-        p4Arrow.setPoint(2, sf::Vector2f(460, 540));
-        p4Arrow.setFillColor(sf::Color::White);
-        window.draw(p4Arrow);
+        sf::CircleShape greenSpace(15);
+        greenSpace.setFillColor(sf::Color(0, 128, 0));
+        greenSpace.setPosition(450 - 15, 350 - 15);
+        window.draw(greenSpace);
 
         for (auto& place : places) {
             sf::RectangleShape placeShape(sf::Vector2f(place.longueur, place.largeur));
             placeShape.setFillColor(place.dispo ? sf::Color(200, 200, 200) : sf::Color(100, 100, 100));
             placeShape.setOutlineColor(sf::Color::White);
             placeShape.setOutlineThickness(1);
-            placeShape.setPosition(place.pos_place.get_pX() + 5, place.pos_place.get_pY() + 5);
+            placeShape.setPosition(place.pos_place.get_pX(), place.pos_place.get_pY());
             window.draw(placeShape);
         }
 
         for (auto& voiture : voitures) {
-            sf::RectangleShape carShape(sf::Vector2f(40.f, 20.f));
-            carShape.setFillColor(voiture.get_color());
+            sf::RectangleShape carShape;
+            float angle = voiture.get_angle();
             Position pos = voiture.get_position_voiture();
+
+            // Force vertical orientation for cars on the vertical road (x ≈ 450) or moving vertically
+            if (std::abs(pos.get_pX() - 450) < 5 || // On the vertical road
+                (voiture.get_state() == MOVING_TO_ROAD && (voiture.get_initialDirection() == 'N' || voiture.get_initialDirection() == 'S')) || // Approaching from N/S
+                (voiture.get_state() == MOVING_TO_ENTRANCE && (voiture.get_targetParking()->get_entrance().get_pY() < 350 || voiture.get_targetParking()->get_entrance().get_pY() > 350)) || // Moving to top/bottom parking
+                (voiture.get_state() == LEAVING && (voiture.get_initialDirection() == 'N' || voiture.get_initialDirection() == 'S'))) { // Leaving to N/S
+                carShape.setSize(sf::Vector2f(15.f, 30.f));
+                voiture.set_orientation(VERTICAL);
+            } else if (voiture.get_orientation() == HORIZONTAL) {
+                carShape.setSize(sf::Vector2f(30.f, 15.f));
+            } else {
+                carShape.setSize(sf::Vector2f(15.f, 30.f));
+            }
+
+            carShape.setFillColor(voiture.get_color());
             carShape.setPosition(pos.get_pX(), pos.get_pY());
+            carShape.setRotation(angle * 180 / M_PI);
             window.draw(carShape);
         }
 
