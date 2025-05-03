@@ -3,13 +3,16 @@ all: bin/main
 		cp -r data bin/
 
 # Lien de l'exécutable final avec SFML
-bin/main: obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o
-		g++ -g obj/main.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o -o bin/main -lsfml-graphics -lsfml-window -lsfml-system
+bin/main: obj/main.o obj/Affichage.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o
+		g++ -g obj/main.o obj/Affichage.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o -o bin/main -lsfml-graphics -lsfml-window -lsfml-system
 
 # Compilation de main.o
-
-obj/main.o: src/main.cpp src/Voiture.h src/Parking.h src/Route.h src/Place.h src/Position.h src/Date.h
+obj/main.o: src/main.cpp src/Affichage.h
 		g++ -g -Wall -c src/main.cpp -o obj/main.o
+
+# Compilation de Affichage.o
+obj/Affichage.o: src/Affichage.h src/Affichage.cpp src/Voiture.h src/Parking.h src/Route.h src/Place.h src/Position.h
+		g++ -g -Wall -c src/Affichage.cpp -o obj/Affichage.o
 
 # Compilation de Voiture.o
 obj/Voiture.o: src/Voiture.h src/Voiture.cpp src/Parking.h src/Route.h src/Place.h src/Position.h src/Date.h
@@ -35,7 +38,6 @@ obj/Position.o: src/Position.h src/Position.cpp
 obj/Date.o: src/Date.h src/Date.cpp
 		g++ -g -Wall -c src/Date.cpp -o obj/Date.o
 
-
 doc: doc/doxyfile
 		cd doc ; doxygen doxyfile
 
@@ -47,4 +49,3 @@ clean:
 veryclean: clean
 		rm -f bin/main
 		rm -rf obj/* doc/html
-
