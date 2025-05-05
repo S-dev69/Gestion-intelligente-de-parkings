@@ -42,6 +42,8 @@
           * @post Libère les ressources utilisées par la classe Date (aucune ici).
           */
          ~Date();
+
+         void test_regression();
  };
  
  #endif // _Date

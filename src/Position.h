@@ -5,18 +5,19 @@ class Position {
         // Constructeur par défaut
         Position();
     
-        // Constructeur avec paramètres pour initialiser pX et pY
+        // Constructeur avec paramètres pour initialiser px et py
         Position(int x, int y);
     
         ~Position();
     	bool operator!=(const Position& other) const ;
-        int get_pX() const ;
-        void set_pX(int x);
-        int get_pY() const ;
-        void set_pY(int y);
+        int get_px() const ;
+        void set_px(int x);
+        int get_py() const ;
+        void set_py(int y);
+        void test_regression();
     
     private:
-        int pX, pY;
+        int px, py;
     };
     
 #endif

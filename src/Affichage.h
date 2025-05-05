@@ -16,16 +16,16 @@ private:
     std::vector<Voiture> voitures;
     Route route1; // Route horizontale
     Route route2; // Route verticale
-    int spawnTimer;
-    const int spawnInterval;
+    int spawn_timer;
+    const int spawn_interval;
 
-    void initializeLogFile();
-    void initializeRoutes();
-    void initializeParkings();
-    void initializePlaces();
-    void handleEvents();
-    void spawnVoiture();
-    void updateVoitures();
+    void initialize_log_file();
+    void initialize_routes();
+    void initialize_parkings();
+    void initialize_places();
+    void handle_events();
+    void spawn_voiture();
+    void update_voitures();
     void render();
 
 public:

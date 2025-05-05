@@ -18,8 +18,8 @@ Une largeur de 20
 Un sens par défaut à 'e' (est / droite)
 */
 Route::Route() {
-	route.set_pX(0);
-	route.set_pY(190);
+	route.set_px(0);
+	route.set_py(190);
 	longueur = 500;
 	largeur = 20;
 	sens = 'e';
@@ -32,13 +32,11 @@ Permet d'initialiser une route avec les valeurs spécifiées.
 @param lo Longueur de la route.
 @param la Largeur de la route.
 @param s Sens de la route ('o' = gauche, 'e' = droite, 'n' = haut, 's' = bas).
-@note Une erreur s'est glissée dans le code d'origine : l'assertion assert(s != 'o' && s != 'e' && s != 's' && s != 'n')
-empêche l'utilisation de toute valeur valide pour s. Cela devrait être corrigé en utilisant assert(s == 'o' || s == 'e' || s == 's' || s == 'n').
 */
 Route::Route(Position r, int lo, int la, char s) {
 	assert(s == 'o' || s == 'e' || s == 's' || s == 'n');
-	route.set_pX(r.get_pX());
-	route.set_pY(r.get_pY());
+	route.set_px(r.get_px());
+	route.set_py(r.get_py());
 	longueur = lo;
 	largeur = la;
 	sens = s;
@@ -52,8 +50,8 @@ Longueur et largeur à 0
 Sens par défaut à 's' (sud / bas)
 */
 Route::~Route() {
-	route.set_pX(0);
-	route.set_pY(0);
+	route.set_px(0);
+	route.set_py(0);
 	longueur = 0;
 	largeur = 0;
 	sens = 's';

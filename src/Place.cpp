@@ -16,8 +16,8 @@ Une largeur de 1
 Une disponibilité à true (disponible)
 */
 Place::Place() {
-	pos_place.set_pX(0);
-	pos_place.set_pY(0);
+	pos_place.set_px(0);
+	pos_place.set_py(0);
 	longueur = 1;
 	largeur = 1;
 	dispo = true;
@@ -32,8 +32,8 @@ Permet d'initialiser une place avec les valeurs spécifiées.
 @param da Disponibilité de la place (true pour disponible, false pour occupée).
 */
 Place::Place(Position p, int lo, int la, bool da) {
-	pos_place.set_pX(p.get_pX());
-	pos_place.set_pY(p.get_pY());
+	pos_place.set_px(p.get_px());
+	pos_place.set_py(p.get_py());
 	longueur = lo;
 	largeur = la;
 	dispo = da;
@@ -47,8 +47,8 @@ Longueur et largeur à 0
 Disponibilité à false (indisponible)
 */
 Place::~Place() {
-	pos_place.set_pX(0);
-	pos_place.set_pY(0);
+	pos_place.set_px(0);
+	pos_place.set_py(0);
 	longueur = 0;
 	largeur = 0;
 	dispo = false;

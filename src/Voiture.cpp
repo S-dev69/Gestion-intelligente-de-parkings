@@ -13,399 +13,19 @@ using namespace std;
 #include "Route.h"
 #include "Place.h"
 
-void logNegociation(const Voiture& voiture, const Parking* parking, float prixInitial, float prixFinal, bool succes) {
-    std::ofstream logFile("data/negociation_log.txt", std::ios::app);
-    if (logFile.is_open()) {
-        logFile << "Voiture: " << voiture.get_marque() << " " << voiture.get_modele() << "\n";
-        logFile << "Conducteur: " << voiture.get_nom() << " " << voiture.get_prenom() << "\n";
-        logFile << "Parking: (" << parking->get_Position().get_pX() << ", " << parking->get_Position().get_pY() << ")\n";
-        logFile << "Prix initial: " << prixInitial << "\n";
-        logFile << "Prix après négociation: " << prixFinal << "\n";
-        logFile << "Négociation réussie: " << (succes ? "Oui" : "Non") << "\n";
-        logFile << "------------------------\n";
-        logFile.close();
+void log_negociation(const Voiture& voiture, const Parking* parking, float prix_initial, float prix_final, bool succes) {
+    std::ofstream log_file("data/negociation_log.txt", std::ios::app);
+    if (log_file.is_open()) {
+        log_file << "Voiture: " << voiture.get_marque() << " " << voiture.get_modele() << "\n";
+        log_file << "Conducteur: " << voiture.get_nom() << " " << voiture.get_prenom() << "\n";
+        log_file << "Parking: (" << parking->get_position().get_px() << ", " << parking->get_position().get_py() << ")\n";
+        log_file << "Prix initial: " << prix_initial << "\n";
+        log_file << "Prix après négociation: " << prix_final << "\n";
+        log_file << "Négociation réussie: " << (succes ? "Oui" : "Non") << "\n";
+        log_file << "------------------------\n";
+        log_file.close();
     } else {
         std::cerr << "Erreur : Impossible d'ouvrir le fichier negociation_log.txt" << std::endl;
-    }
-}
-
-bool Voiture::negocierAvecParking(Parking* parking, std::vector<Parking>& parkings, std::vector<Place>& places) {
-    bool succes;
-    float prixInitial = parking->get_Prix();
-    float prixFinal = prixInitial;
-    
-    if (!parking) {
-        succes = false;
-    } else {
-        float prixParking = parking->get_Prix();
-        if (conducteur_voiture.prix_max_reservation >= prixParking) {
-            cout << "Voiture accepte le prix de " << prixParking << " pour le parking." << endl;
-            succes = true;
-        } else {
-            cout << "Voiture trouve le prix de " << prixParking << " trop élevé (max: " << conducteur_voiture.prix_max_reservation << ")." << endl;
-            float nouveauPrix = prixParking * 0.9;
-            if (conducteur_voiture.prix_max_reservation >= nouveauPrix) {
-                parking->set_Prix(nouveauPrix);
-                cout << "Négociation réussie ! Le parking réduit son prix à " << nouveauPrix << "." << endl;
-                succes = true;
-                prixFinal = nouveauPrix;
-            } else {
-                cout << "Négociation échouée. La voiture continuera à chercher un parking." << endl;
-                succes = false;
-            }
-        }
-    }
-    
-    logNegociation(*this, parking, prixInitial, prixFinal, succes);
-    return succes;
-}
-
-float Voiture::findNearestRoadY(float placeY, Parking* parking) {
-    float minDistance = std::numeric_limits<float>::max();
-    float nearestY = parking->get_internalRoads()[0].route.get_pY() + parking->get_internalRoads()[0].largeur / 2;
-    for (const auto& road : parking->get_internalRoads()) {
-        float roadY = road.route.get_pY() + road.largeur / 2;
-        float distance = std::abs(placeY - roadY);
-        if (distance < minDistance) {
-            minDistance = distance;
-            nearestY = roadY;
-        }
-    }
-    return nearestY;
-}
-
-void Voiture::deplacerVoiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places, std::vector<Voiture>& voitures) {
-    srand((unsigned int)time(NULL));
-    Position currentPos = get_position_voiture();
-    const float centerX = 450;
-    const float centerY = 350;
-    const float radius = 40;
-    const float approachDistance = 60;
-
-    // Traffic Rule: Priority to the right in the roundabout
-    // Cars in the roundabout have priority; approaching cars must yield
-    bool canEnterRoundabout = true;
-    for (auto& otherCar : voitures) {
-        if (&otherCar != this && otherCar.get_state() == CIRCULATING_IN_ROUNDABOUT) {
-            float otherAngle = otherCar.get_roundaboutAngle();
-            float angleDiff = fmod(otherAngle - roundaboutAngle + 2 * M_PI, 2 * M_PI);
-            if (angleDiff < M_PI / 2 && angleDiff > 0) { // Car approaching from the right
-                canEnterRoundabout = false;
-                break;
-            }
-        }
-    }
-
-    if (get_state() == MOVING_TO_ROAD) {
-        float distanceToCenter = sqrt(pow(currentPos.get_pX() - centerX, 2) + pow(currentPos.get_pY() - centerY, 2));
-        if (distanceToCenter <= approachDistance) {
-            if (canEnterRoundabout) {
-                set_state(APPROACHING_ROUNDABOUT);
-                switch (initialDirection) {
-                    case 'E': roundaboutAngle = M_PI; break;
-                    case 'W': roundaboutAngle = 0; break;
-                    case 'S': roundaboutAngle = 3 * M_PI / 2; break;
-                    case 'N': roundaboutAngle = M_PI / 2; break;
-                }
-            } else {
-                // Yield: Slow down
-                set_vitesse(get_vitesse() * 0.5);
-            }
-        } else {
-            float speed = 1.0f;
-            if (initialDirection == 'N' || initialDirection == 'S') {
-                set_orientation(VERTICAL);
-                if (initialDirection == 'N') {
-                    set_position_voiture(Position(currentPos.get_pX(), currentPos.get_pY() - speed));
-                    set_angle(3 * M_PI / 2);
-                } else {
-                    set_position_voiture(Position(currentPos.get_pX(), currentPos.get_pY() + speed));
-                    set_angle(M_PI / 2);
-                }
-            } else {
-                set_orientation(HORIZONTAL);
-                if (initialDirection == 'E') {
-                    set_position_voiture(Position(currentPos.get_pX() + speed, 350));
-                    set_angle(0);
-                } else {
-                    set_position_voiture(Position(currentPos.get_pX() - speed, 350));
-                    set_angle(M_PI);
-                }
-            }
-        }
-        return;
-    }
-
-    if (get_state() == APPROACHING_ROUNDABOUT) {
-        float distanceToCenter = sqrt(pow(currentPos.get_pX() - centerX, 2) + pow(currentPos.get_pY() - centerY, 2));
-        if (distanceToCenter <= radius + 2) {
-            set_state(CIRCULATING_IN_ROUNDABOUT);
-        } else {
-            float targetX = centerX + radius * cos(roundaboutAngle);
-            float targetY = centerY + radius * sin(roundaboutAngle);
-            float deltaX = targetX - currentPos.get_pX();
-            float deltaY = targetY - currentPos.get_pY();
-            float distance = sqrt(deltaX * deltaX + deltaY * deltaY);
-            float speed = 1.0f;
-            float deplacement_x = (deltaX / distance) * speed;
-            float deplacement_y = (deltaY / distance) * speed;
-            set_position_voiture(Position(currentPos.get_pX() + deplacement_x, currentPos.get_pY() + deplacement_y));
-            set_angle(atan2(deltaY, deltaX));
-        }
-        return;
-    }
-
-    if (get_state() == CIRCULATING_IN_ROUNDABOUT) {
-        const float angularSpeed = 0.02f;
-
-        roundaboutAngle -= angularSpeed; // Clockwise
-        if (roundaboutAngle < 0) roundaboutAngle += 2 * M_PI;
-
-        float x = centerX + radius * cos(roundaboutAngle);
-        float y = centerY + radius * sin(roundaboutAngle);
-        set_position_voiture(Position(x, y));
-        set_angle(roundaboutAngle + M_PI / 2);
-
-        if (targetParking) {
-            Position entrance = targetParking->get_entrance();
-            if (entrance.get_pY() < 350) {
-                exitAngle = 3 * M_PI / 2; // Exit to top
-            } else {
-                exitAngle = M_PI / 2; // Exit to bottom
-            }
-        } else {
-            exitAngle = initialDirection == 'E' ? 0 : (initialDirection == 'W' ? M_PI : (initialDirection == 'S' ? M_PI / 2 : 3 * M_PI / 2));
-        }
-
-        if (std::abs(roundaboutAngle - exitAngle) < angularSpeed) {
-            if (targetParking && targetParking->get_NbPlaceLibre() > 0) {
-                if (negocierAvecParking(targetParking, parkings, places)) {
-                    set_state(MOVING_TO_ENTRANCE);
-                    float exitX = centerX + radius * cos(exitAngle);
-                    float exitY = centerY + radius * sin(exitAngle);
-                    set_position_voiture(Position(exitX, exitY));
-                    if (exitAngle == 3 * M_PI / 2 || exitAngle == M_PI / 2) {
-                        set_orientation(VERTICAL);
-                        set_angle(exitAngle == 3 * M_PI / 2 ? 3 * M_PI / 2 : M_PI / 2);
-                    } else {
-                        set_orientation(HORIZONTAL);
-                        set_angle(exitAngle == 0 ? 0 : M_PI);
-                    }
-                } else {
-                    // Negotiation failed, continue circling
-                    set_targetParking(nullptr); // Clear target to keep circling
-                }
-            } else {
-                set_state(LEAVING);
-                float exitX = centerX + radius * cos(exitAngle);
-                float exitY = centerY + radius * sin(exitAngle);
-                set_position_voiture(Position(exitX, exitY));
-                if (exitAngle == 3 * M_PI / 2 || exitAngle == M_PI / 2) {
-                    set_orientation(VERTICAL);
-                    set_angle(exitAngle == 3 * M_PI / 2 ? 3 * M_PI / 2 : M_PI / 2);
-                } else {
-                    set_orientation(HORIZONTAL);
-                    set_angle(exitAngle == 0 ? 0 : M_PI);
-                }
-            }
-        }
-        return;
-    }
-
-    if (get_state() == MOVING_TO_ENTRANCE) {
-        Position entrancePos = targetParking->get_entrance();
-        float deltaX = entrancePos.get_pX() - currentPos.get_pX();
-        float deltaY = entrancePos.get_pY() - currentPos.get_pY();
-        float distance = std::sqrt(deltaX * deltaX + deltaY * deltaY);
-
-        if (distance > 1) {
-            float speed = 1.0f;
-            float deplacement_x = (deltaX / distance) * speed;
-            float deplacement_y = (deltaY / distance) * speed;
-            if (std::abs(deltaX) > std::abs(deltaY)) {
-                set_orientation(HORIZONTAL);
-            } else {
-                set_orientation(VERTICAL);
-            }
-            set_position_voiture(Position(currentPos.get_pX() + deplacement_x, currentPos.get_pY() + deplacement_y));
-            set_angle(atan2(deltaY, deltaX));
-        } else {
-            set_position_voiture(entrancePos);
-            if (conducteur_voiture.solde >= targetParking->get_Prix()) {
-                payer(*targetParking);
-                cout << "Voiture paye " << targetParking->get_Prix() << ". Solde restant: " << conducteur_voiture.solde << endl;
-                set_state(MOVING_TO_SPOT);
-                movementStep = 0;
-            } else {
-                cout << "Solde insuffisant. La voiture quitte." << endl;
-                set_state(LEAVING);
-            }
-        }
-        return;
-    }
-
-    if (get_state() == MOVING_TO_SPOT) {
-        if (!targetPlace) {
-            std::vector<Place*> availablePlaces;
-            for (auto& place : places) {
-                if (place.dispo &&
-                    place.pos_place.get_pX() >= targetParking->get_Position().get_pX() &&
-                    place.pos_place.get_pX() <= targetParking->get_Position().get_pX() + targetParking->get_dimX() &&
-                    place.pos_place.get_pY() >= targetParking->get_Position().get_pY() &&
-                    place.pos_place.get_pY() <= targetParking->get_Position().get_pY() + targetParking->get_dimY()) {
-                    availablePlaces.push_back(&place);
-                }
-            }
-            if (!availablePlaces.empty()) {
-                int randomIndex = rand() % availablePlaces.size();
-                set_targetPlace(availablePlaces[randomIndex]);
-            } else {
-                set_state(LEAVING);
-            }
-        }
-
-        if (targetPlace) {
-            if (movementStep == 0) {
-                float targetY = findNearestRoadY(targetPlace->pos_place.get_pY(), targetParking);
-                if (std::abs(currentPos.get_pY() - targetY) > 1) {
-                    set_orientation(VERTICAL);
-                    float deltaY = targetY - currentPos.get_pY();
-                    float deplacement_y = (deltaY > 0 ? 1 : -1) * 1.0f;
-                    set_position_voiture(Position(currentPos.get_pX(), currentPos.get_pY() + deplacement_y));
-                    set_angle(deltaY > 0 ? M_PI / 2 : 3 * M_PI / 2);
-                } else {
-                    movementStep = 1;
-                }
-            } else if (movementStep == 1) {
-                float targetX = targetPlace->pos_place.get_pX();
-                if (std::abs(currentPos.get_pX() - targetX) > 1) {
-                    set_orientation(HORIZONTAL);
-                    float deltaX = targetX - currentPos.get_pX();
-                    float deplacement_x = (deltaX > 0 ? 1 : -1) * 1.0f;
-                    set_position_voiture(Position(currentPos.get_pX() + deplacement_x, currentPos.get_pY()));
-                    set_angle(deltaX > 0 ? 0 : M_PI);
-                } else {
-                    movementStep = 2;
-                }
-            } else if (movementStep == 2) {
-                float targetY = targetPlace->pos_place.get_pY();
-                if (std::abs(currentPos.get_pY() - targetY) > 1) {
-                    set_orientation(VERTICAL);
-                    float deltaY = targetY - currentPos.get_pY();
-                    float deplacement_y = (deltaY > 0 ? 1 : -1) * 1.0f;
-                    set_position_voiture(Position(currentPos.get_pX(), currentPos.get_pY() + deplacement_y));
-                    set_angle(deltaY > 0 ? M_PI / 2 : 3 * M_PI / 2);
-                } else {
-                    if (targetPlace->dispo) {
-                        set_position_voiture(targetPlace->pos_place);
-                        targetPlace->dispo = false;
-                        targetParking->set_NbPlaceLibre(targetParking->get_NbPlaceLibre() - 1);
-                        set_state(PARKED);
-                        set_orientation(HORIZONTAL);
-                        set_angle(0);
-                        reset_parkedTimer();
-                    } else {
-                        targetPlace = nullptr;
-                        bool foundNewPlace = false;
-                        for (auto& place : places) {
-                            if (place.dispo &&
-                                place.pos_place.get_pX() >= targetParking->get_Position().get_pX() &&
-                                place.pos_place.get_pX() <= targetParking->get_Position().get_pX() + targetParking->get_dimX() &&
-                                place.pos_place.get_pY() >= targetParking->get_Position().get_pY() &&
-                                place.pos_place.get_pY() <= targetParking->get_Position().get_pY() + targetParking->get_dimY()) {
-                                set_targetPlace(&place);
-                                movementStep = 0;
-                                foundNewPlace = true;
-                                break;
-                            }
-                        }
-                        if (!foundNewPlace) {
-                            set_state(LEAVING);
-                        }
-                    }
-                }
-            }
-        } else {
-            set_state(LEAVING);
-        }
-        return;
-    }
-
-    if (get_state() == PARKED) {
-        increment_parkedTimer();
-        if (get_parkedTimer() >= rand() % 200001) {
-            quitterParking(*targetParking, *targetPlace);
-            set_state(LEAVING);
-        }
-        return;
-    }
-
-    if (get_state() == LEAVING) {
-        Position targetPos;
-        if (targetParking) {
-            targetPos = targetParking->get_exit();
-            float deltaX = targetPos.get_pX() - currentPos.get_pX();
-            float deltaY = targetPos.get_pY() - currentPos.get_pY();
-            float distance = std::sqrt(deltaX * deltaX + deltaY * deltaY);
-
-            if (distance > 1) {
-                float speed = 1.0f;
-                float deplacement_x = (deltaX / distance) * speed;
-                float deplacement_y = (deltaY / distance) * speed;
-                if (std::abs(deltaX) > std::abs(deltaY)) {
-                    set_orientation(HORIZONTAL);
-                } else {
-                    set_orientation(VERTICAL);
-                }
-                set_position_voiture(Position(currentPos.get_pX() + deplacement_x, currentPos.get_pY() + deplacement_y));
-                set_angle(atan2(deltaY, deltaX));
-                return;
-            } else {
-                set_position_voiture(targetPos);
-                targetParking = nullptr; // Clear targetParking to move to the next phase
-            }
-        }
-
-        // After exiting parking, move to the edge of the simulation
-        switch (initialDirection) {
-            case 'E': targetPos = Position(900, 350); break;
-            case 'W': targetPos = Position(0, 350); break;
-            case 'S': targetPos = Position(450, 700); break;
-            case 'N': targetPos = Position(450, 0); break;
-            default: targetPos = Position(900, 350); break;
-        }
-
-        float deltaX = targetPos.get_pX() - currentPos.get_pX();
-        float deltaY = targetPos.get_pY() - currentPos.get_pY();
-        float distance = std::sqrt(deltaX * deltaX + deltaY * deltaY);
-
-        if (distance > 1) {
-            float speed = 1.0f;
-            float deplacement_x = (deltaX / distance) * speed;
-            float deplacement_y = (deltaY / distance) * speed;
-            if (std::abs(deltaX) > std::abs(deltaY)) {
-                set_orientation(HORIZONTAL);
-            } else {
-                set_orientation(VERTICAL);
-            }
-            set_position_voiture(Position(currentPos.get_pX() + deplacement_x, currentPos.get_pY() + deplacement_y));
-            set_angle(atan2(deltaY, deltaX));
-        } else {
-            set_position_voiture(targetPos);
-            // After reaching the edge, try to find another parking
-            Parking* newParking = nullptr;
-            for (auto& p : parkings) {
-                if (p.get_NbPlaceLibre() > 0) {
-                    newParking = &p;
-                    break;
-                }
-            }
-            if (newParking && negocierAvecParking(newParking, parkings, places)) {
-                set_targetParking(newParking);
-                set_state(MOVING_TO_ROAD);
-            }
-        }
-        return;
     }
 }
 
@@ -422,17 +42,17 @@ Voiture::Voiture() {
     static const std::string modeles_voitures[] = {"1962", "1963", "1964", "1965", "1966", "1967", "1968", "1969", "1970", "1971", "1972", "1973", "1974", "1975", "1976", "1977", "1978", "1979", "1980", "1981", "1982", "1983", "1984", "1985", "1986", "1987", "1988", "1989", "1990", "1991", "1992", "1993", "1994", "1995", "1996", "1997", "1998", "1999", "2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"};
     modele = modeles_voitures[rand() % 64];
     state = MOVING_TO_ROAD;
-    targetParking = nullptr;
-    targetPlace = nullptr;
-    parkedTimer = 0;
+    target_parking = nullptr;
+    target_place = nullptr;
+    parked_timer = 0;
     static sf::Color colors[] = {sf::Color::Red, sf::Color::Blue, sf::Color::Yellow, sf::Color::Green};
-    int colorIndex = rand() % 4;
-    color = colors[colorIndex];
+    int color_index = rand() % 4;
+    color = colors[color_index];
     orientation = HORIZONTAL;
-    roundaboutAngle = 0;
-    exitAngle = 0;
-    movementStep = 0;
-    initialDirection = 'E';
+    round_about_angle = 0;
+    exit_angle = 0;
+    movement_step = 0;
+    initial_direction = 'E';
     angle = 0;
 }
 
@@ -446,9 +66,389 @@ Voiture::~Voiture() {
     modele = "";
 }
 
+bool Voiture::negocier_avec_parking(Parking* parking, std::vector<Parking>& parkings, std::vector<Place>& places) {
+    bool succes;
+    float prix_initial = parking->get_prix();
+    float prix_final = prix_initial;
+    
+    if (!parking) {
+        succes = false;
+    } else {
+        float prix_parking = parking->get_prix();
+        if (conducteur_voiture.prix_max_reservation >= prix_parking) {
+            cout << "Voiture accepte le prix de " << prix_parking << " pour le parking." << endl;
+            succes = true;
+        } else {
+            cout << "Voiture trouve le prix de " << prix_parking << " trop élevé (max: " << conducteur_voiture.prix_max_reservation << ")." << endl;
+            float nouveau_prix = prix_parking * 0.9;
+            if (conducteur_voiture.prix_max_reservation >= nouveau_prix) {
+                parking->set_prix(nouveau_prix);
+                cout << "Négociation réussie ! Le parking réduit son prix à " << nouveau_prix << "." << endl;
+                succes = true;
+                prix_final = nouveau_prix;
+            } else {
+                cout << "Négociation échouée. La voiture continuera à chercher un parking." << endl;
+                succes = false;
+            }
+        }
+    }
+    
+    log_negociation(*this, parking, prix_initial, prix_final, succes);
+    return succes;
+}
+
+float Voiture::find_nearest_roady(float placey, Parking* parking) {
+    float min_distance = std::numeric_limits<float>::max();
+    float nearesty = parking->get_internal_roads()[0].route.get_py() + parking->get_internal_roads()[0].largeur / 2;
+    for (const auto& road : parking->get_internal_roads()) {
+        float roady = road.route.get_py() + road.largeur / 2;
+        float distance = std::abs(placey - roady);
+        if (distance < min_distance) {
+            min_distance = distance;
+            nearesty = roady;
+        }
+    }
+    return nearesty;
+}
+
+void Voiture::deplacer_voiture(const Route& route, std::vector<Parking>& parkings, std::vector<Place>& places, std::vector<Voiture>& voitures) {
+    srand((unsigned int)time(NULL));
+    Position current_pos = get_position_voiture();
+    const float centerx = 450;
+    const float centery = 350;
+    const float radius = 40;
+    const float approach_distance = 60;
+
+    // Traffic Rule: Priority to the right in the roundabout
+    // Cars in the roundabout have priority; approaching cars must yield
+    bool can_enter_roundabout = true;
+    for (auto& other_car : voitures) {
+        if (&other_car != this && other_car.get_state() == CIRCULATING_IN_ROUNDABOUT) {
+            float other_angle = other_car.get_round_about_angle();
+            float angle_diff = fmod(other_angle - round_about_angle + 2 * M_PI, 2 * M_PI);
+            if (angle_diff < M_PI / 2 && angle_diff > 0) { // Car approaching from the right
+                can_enter_roundabout = false;
+                break;
+            }
+        }
+    }
+
+    if (get_state() == MOVING_TO_ROAD) {
+        float distance_to_center = sqrt(pow(current_pos.get_px() - centerx, 2) + pow(current_pos.get_py() - centery, 2));
+        if (distance_to_center <= approach_distance) {
+            if (can_enter_roundabout) {
+                set_state(APPROACHING_ROUNDABOUT);
+                switch (initial_direction) {
+                    case 'E': round_about_angle = M_PI; break;
+                    case 'W': round_about_angle = 0; break;
+                    case 'S': round_about_angle = 3 * M_PI / 2; break;
+                    case 'N': round_about_angle = M_PI / 2; break;
+                }
+            } else {
+                // Yield: Slow down
+                set_vitesse(get_vitesse() * 0.5);
+            }
+        } else {
+            float speed = 1.0f;
+            if (initial_direction == 'N' || initial_direction == 'S') {
+                set_orientation(VERTICAL);
+                if (initial_direction == 'N') {
+                    set_position_voiture(Position(current_pos.get_px(), current_pos.get_py() - speed));
+                    set_angle(3 * M_PI / 2);
+                } else {
+                    set_position_voiture(Position(current_pos.get_px(), current_pos.get_py() + speed));
+                    set_angle(M_PI / 2);
+                }
+            } else {
+                set_orientation(HORIZONTAL);
+                if (initial_direction == 'E') {
+                    set_position_voiture(Position(current_pos.get_px() + speed, 350));
+                    set_angle(0);
+                } else {
+                    set_position_voiture(Position(current_pos.get_px() - speed, 350));
+                    set_angle(M_PI);
+                }
+            }
+        }
+        return;
+    }
+
+    if (get_state() == APPROACHING_ROUNDABOUT) {
+        float distance_to_center = sqrt(pow(current_pos.get_px() - centerx, 2) + pow(current_pos.get_py() - centery, 2));
+        if (distance_to_center <= radius + 2) {
+            set_state(CIRCULATING_IN_ROUNDABOUT);
+        } else {
+            float targetx = centerx + radius * cos(round_about_angle);
+            float targety = centery + radius * sin(round_about_angle);
+            float deltax = targetx - current_pos.get_px();
+            float deltay = targety - current_pos.get_py();
+            float distance = sqrt(deltax * deltax + deltay * deltay);
+            float speed = 1.0f;
+            float deplacementx = (deltax / distance) * speed;
+            float deplacementy = (deltay / distance) * speed;
+            set_position_voiture(Position(current_pos.get_px() + deplacementx, current_pos.get_py() + deplacementy));
+            set_angle(atan2(deltay, deltax));
+        }
+        return;
+    }
+
+    if (get_state() == CIRCULATING_IN_ROUNDABOUT) {
+        const float angular_speed = 0.02f;
+
+        round_about_angle -= angular_speed; // Clockwise
+        if (round_about_angle < 0) round_about_angle += 2 * M_PI;
+
+        float x = centerx + radius * cos(round_about_angle);
+        float y = centery + radius * sin(round_about_angle);
+        set_position_voiture(Position(x, y));
+        set_angle(round_about_angle + M_PI / 2);
+
+        if (target_parking) {
+            Position entrance = target_parking->get_entrance();
+            if (entrance.get_py() < 350) {
+                exit_angle = 3 * M_PI / 2; // Exit to top
+            } else {
+                exit_angle = M_PI / 2; // Exit to bottom
+            }
+        } else {
+            exit_angle = initial_direction == 'E' ? 0 : (initial_direction == 'W' ? M_PI : (initial_direction == 'S' ? M_PI / 2 : 3 * M_PI / 2));
+        }
+
+        if (std::abs(round_about_angle - exit_angle) < angular_speed) {
+            if (target_parking && target_parking->get_nb_place_libre() > 0) {
+                if (negocier_avec_parking(target_parking, parkings, places)) {
+                    set_state(MOVING_TO_ENTRANCE);
+                    float exitx = centerx + radius * cos(exit_angle);
+                    float exity = centery + radius * sin(exit_angle);
+                    set_position_voiture(Position(exitx, exity));
+                    if (exit_angle == 3 * M_PI / 2 || exit_angle == M_PI / 2) {
+                        set_orientation(VERTICAL);
+                        set_angle(exit_angle == 3 * M_PI / 2 ? 3 * M_PI / 2 : M_PI / 2);
+                    } else {
+                        set_orientation(HORIZONTAL);
+                        set_angle(exit_angle == 0 ? 0 : M_PI);
+                    }
+                } else {
+                    // Negotiation failed, continue circling
+                    set_target_parking(nullptr); // Clear target to keep circling
+                }
+            } else {
+                set_state(LEAVING);
+                float exitx = centerx + radius * cos(exit_angle);
+                float exity = centery + radius * sin(exit_angle);
+                set_position_voiture(Position(exitx, exity));
+                if (exit_angle == 3 * M_PI / 2 || exit_angle == M_PI / 2) {
+                    set_orientation(VERTICAL);
+                    set_angle(exit_angle == 3 * M_PI / 2 ? 3 * M_PI / 2 : M_PI / 2);
+                } else {
+                    set_orientation(HORIZONTAL);
+                    set_angle(exit_angle == 0 ? 0 : M_PI);
+                }
+            }
+        }
+        return;
+    }
+
+    if (get_state() == MOVING_TO_ENTRANCE) {
+        Position entrance_pos = target_parking->get_entrance();
+        float deltax = entrance_pos.get_px() - current_pos.get_px();
+        float deltay = entrance_pos.get_py() - current_pos.get_py();
+        float distance = std::sqrt(deltax * deltax + deltay * deltay);
+
+        if (distance > 1) {
+            float speed = 1.0f;
+            float deplacementx = (deltax / distance) * speed;
+            float deplacementy = (deltay / distance) * speed;
+            if (std::abs(deltax) > std::abs(deltay)) {
+                set_orientation(HORIZONTAL);
+            } else {
+                set_orientation(VERTICAL);
+            }
+            set_position_voiture(Position(current_pos.get_px() + deplacementx, current_pos.get_py() + deplacementy));
+            set_angle(atan2(deltay, deltax));
+        } else {
+            set_position_voiture(entrance_pos);
+            if (conducteur_voiture.solde >= target_parking->get_prix()) {
+                payer(*target_parking);
+                cout << "Voiture paye " << target_parking->get_prix() << ". Solde restant: " << conducteur_voiture.solde << endl;
+                set_state(MOVING_TO_SPOT);
+                movement_step = 0;
+            } else {
+                cout << "Solde insuffisant. La voiture quitte." << endl;
+                set_state(LEAVING);
+            }
+        }
+        return;
+    }
+
+    if (get_state() == MOVING_TO_SPOT) {
+        if (!target_place) {
+            std::vector<Place*> available_places;
+            for (auto& place : places) {
+                if (place.dispo &&
+                    place.pos_place.get_px() >= target_parking->get_position().get_px() &&
+                    place.pos_place.get_px() <= target_parking->get_position().get_px() + target_parking->get_dimx() &&
+                    place.pos_place.get_py() >= target_parking->get_position().get_py() &&
+                    place.pos_place.get_py() <= target_parking->get_position().get_py() + target_parking->get_dimy()) {
+                    available_places.push_back(&place);
+                }
+            }
+            if (!available_places.empty()) {
+                int random_index = rand() % available_places.size();
+                set_target_place(available_places[random_index]);
+            } else {
+                set_state(LEAVING);
+            }
+        }
+
+        if (target_place) {
+            if (movement_step == 0) {
+                float targety = find_nearest_roady(target_place->pos_place.get_py(), target_parking);
+                if (std::abs(current_pos.get_py() - targety) > 1) {
+                    set_orientation(VERTICAL);
+                    float deltay = targety - current_pos.get_py();
+                    float deplacementy = (deltay > 0 ? 1 : -1) * 1.0f;
+                    set_position_voiture(Position(current_pos.get_px(), current_pos.get_py() + deplacementy));
+                    set_angle(deltay > 0 ? M_PI / 2 : 3 * M_PI / 2);
+                } else {
+                    movement_step = 1;
+                }
+            } else if (movement_step == 1) {
+                float targetx = target_place->pos_place.get_px();
+                if (std::abs(current_pos.get_px() - targetx) > 1) {
+                    set_orientation(HORIZONTAL);
+                    float deltax = targetx - current_pos.get_px();
+                    float deplacementx = (deltax > 0 ? 1 : -1) * 1.0f;
+                    set_position_voiture(Position(current_pos.get_px() + deplacementx, current_pos.get_py()));
+                    set_angle(deltax > 0 ? 0 : M_PI);
+                } else {
+                    movement_step = 2;
+                }
+            } else if (movement_step == 2) {
+                float targety = target_place->pos_place.get_py();
+                if (std::abs(current_pos.get_py() - targety) > 1) {
+                    set_orientation(VERTICAL);
+                    float deltay = targety - current_pos.get_py();
+                    float deplacementy = (deltay > 0 ? 1 : -1) * 1.0f;
+                    set_position_voiture(Position(current_pos.get_px(), current_pos.get_py() + deplacementy));
+                    set_angle(deltay > 0 ? M_PI / 2 : 3 * M_PI / 2);
+                } else {
+                    if (target_place->dispo) {
+                        set_position_voiture(target_place->pos_place);
+                        target_place->dispo = false;
+                        target_parking->set_nb_place_libre(target_parking->get_nb_place_libre() - 1);
+                        set_state(PARKED);
+                        set_orientation(HORIZONTAL);
+                        set_angle(0);
+                        reset_parked_timer();
+                    } else {
+                        target_place = nullptr;
+                        bool found_new_place = false;
+                        for (auto& place : places) {
+                            if (place.dispo &&
+                                place.pos_place.get_px() >= target_parking->get_position().get_px() &&
+                                place.pos_place.get_px() <= target_parking->get_position().get_px() + target_parking->get_dimx() &&
+                                place.pos_place.get_py() >= target_parking->get_position().get_py() &&
+                                place.pos_place.get_py() <= target_parking->get_position().get_py() + target_parking->get_dimy()) {
+                                set_target_place(&place);
+                                movement_step = 0;
+                                found_new_place = true;
+                                break;
+                            }
+                        }
+                        if (!found_new_place) {
+                            set_state(LEAVING);
+                        }
+                    }
+                }
+            }
+        } else {
+            set_state(LEAVING);
+        }
+        return;
+    }
+
+    if (get_state() == PARKED) {
+        increment_parked_timer();
+        if (get_parked_timer() >= rand() % 200001) {
+            quitter_parking(*target_parking, *target_place);
+            set_state(LEAVING);
+        }
+        return;
+    }
+
+    if (get_state() == LEAVING) {
+        Position target_pos;
+        if (target_parking) {
+            target_pos = target_parking->get_exit();
+            float deltax = target_pos.get_px() - current_pos.get_px();
+            float deltay = target_pos.get_py() - current_pos.get_py();
+            float distance = std::sqrt(deltax * deltax + deltay * deltay);
+
+            if (distance > 1) {
+                float speed = 1.0f;
+                float deplacementx = (deltax / distance) * speed;
+                float deplacementy = (deltay / distance) * speed;
+                if (std::abs(deltax) > std::abs(deltay)) {
+                    set_orientation(HORIZONTAL);
+                } else {
+                    set_orientation(VERTICAL);
+                }
+                set_position_voiture(Position(current_pos.get_px() + deplacementx, current_pos.get_py() + deplacementy));
+                set_angle(atan2(deltay, deltax));
+                return;
+            } else {
+                set_position_voiture(target_pos);
+                target_parking = nullptr; // Clear target_parking to move to the next phase
+            }
+        }
+
+        // After exiting parking, move to the edge of the simulation
+        switch (initial_direction) {
+            case 'E': target_pos = Position(900, 350); break;
+            case 'W': target_pos = Position(0, 350); break;
+            case 'S': target_pos = Position(450, 700); break;
+            case 'N': target_pos = Position(450, 0); break;
+            default: target_pos = Position(900, 350); break;
+        }
+
+        float deltax = target_pos.get_px() - current_pos.get_px();
+        float deltay = target_pos.get_py() - current_pos.get_py();
+        float distance = std::sqrt(deltax * deltax + deltay * deltay);
+
+        if (distance > 1) {
+            float speed = 1.0f;
+            float deplacementx = (deltax / distance) * speed;
+            float deplacementy = (deltay / distance) * speed;
+            if (std::abs(deltax) > std::abs(deltay)) {
+                set_orientation(HORIZONTAL);
+            } else {
+                set_orientation(VERTICAL);
+            }
+            set_position_voiture(Position(current_pos.get_px() + deplacementx, current_pos.get_py() + deplacementy));
+            set_angle(atan2(deltay, deltax));
+        } else {
+            set_position_voiture(target_pos);
+            // After reaching the edge, try to find another parking
+            Parking* new_parking = nullptr;
+            for (auto& p : parkings) {
+                if (p.get_nb_place_libre() > 0) {
+                    new_parking = &p;
+                    break;
+                }
+            }
+            if (new_parking && negocier_avec_parking(new_parking, parkings, places)) {
+                set_target_parking(new_parking);
+                set_state(MOVING_TO_ROAD);
+            }
+        }
+        return;
+    }
+}
+
 void Voiture::payer(Parking &p) {
-    if (conducteur_voiture.solde >= p.get_Prix()) {
-        conducteur_voiture.solde -= p.get_Prix();
+    if (conducteur_voiture.solde >= p.get_prix()) {
+        conducteur_voiture.solde -= p.get_prix();
     }
 }
 
@@ -458,8 +458,8 @@ string Voiture::get_modele() const { return modele; }
 void Voiture::set_modele(string mdl) { modele = mdl; }
 Position Voiture::get_position_voiture() const { return position_voiture; }
 void Voiture::set_position_voiture(Position pv) {
-    position_voiture.set_pX(pv.get_pX());
-    position_voiture.set_pY(pv.get_pY());
+    position_voiture.set_px(pv.get_px());
+    position_voiture.set_py(pv.get_py());
 }
 unsigned int Voiture::get_vitesse() const { return vitesse; }
 void Voiture::set_vitesse(unsigned int v) {
@@ -467,29 +467,33 @@ void Voiture::set_vitesse(unsigned int v) {
         vitesse = v;
     }
 }
-void Voiture::quitterParking(Parking &pi, Place &pli) {
+void Voiture::quitter_parking(Parking &pi, Place &pli) {
     if (!pli.dispo) {
         pli.dispo = true;
-        pi.set_NbPlaceLibre(pi.get_NbPlaceLibre() + 1);
+        pi.set_nb_place_libre(pi.get_nb_place_libre() + 1);
         set_vitesse(50);
         cout << "Voiture quitte le parking." << endl;
     }
 }
-void Voiture::set_targetParking(Parking* p) { targetParking = p; }
-Parking* Voiture::get_targetParking() const { return targetParking; }
+void Voiture::set_target_parking(Parking* p) { target_parking = p; }
+Parking* Voiture::get_target_parking() const { return target_parking; }
 sf::Color Voiture::get_color() const { return color; }
 VoitureState Voiture::get_state() const { return state; }
 void Voiture::set_state(VoitureState s) { state = s; }
-void Voiture::set_targetPlace(Place* p) { targetPlace = p; }
-int Voiture::get_parkedTimer() const { return parkedTimer; }
-void Voiture::increment_parkedTimer() { parkedTimer++; }
-void Voiture::reset_parkedTimer() { parkedTimer = 0; }
+void Voiture::set_target_place(Place* p) { target_place = p; }
+int Voiture::get_parked_timer() const { return parked_timer; }
+void Voiture::increment_parked_timer() { parked_timer++; }
+void Voiture::reset_parked_timer() { parked_timer = 0; }
 string Voiture::get_nom() const { return conducteur_voiture.nom; }
 string Voiture::get_prenom() const { return conducteur_voiture.prenom; }
 Orientation Voiture::get_orientation() const { return orientation; }
 void Voiture::set_orientation(Orientation o) { orientation = o; }
-void Voiture::set_initialDirection(char dir) { initialDirection = dir; }
-char Voiture::get_initialDirection() const { return initialDirection; }
+void Voiture::set_initial_direction(char dir) { initial_direction = dir; }
+char Voiture::get_initial_direction() const { return initial_direction; }
 float Voiture::get_angle() const { return angle; }
 void Voiture::set_angle(float a) { angle = a; }
-float Voiture::get_roundaboutAngle() const { return roundaboutAngle; }
+float Voiture::get_round_about_angle() const { return round_about_angle; }
+
+void Voiture::test_regression() {
+    // A compléter
+}

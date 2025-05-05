@@ -25,3 +25,7 @@ void Date::saisir() {
 void Date::afficher() const {
     cout << jour << "/" << mois << "/" << annee;
 }
+
+void Date::test_regression() {
+    // A compléter
+}

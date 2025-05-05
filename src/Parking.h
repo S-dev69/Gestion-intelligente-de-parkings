@@ -8,15 +8,15 @@
 
 class Parking {
 private:
-    int dimX, dimY;
-    float PrixPark;
-    int idPark;
+    int dimx, dimy;
+    float prix_park;
+    int id_park;
     Place* tab;
-    bool Est_Plein;
-    int NbPlaceLibre;
+    bool est_plein;
+    int nb_place_libre;
     Route route_park;
-    Position Position_Originale;
-    std::vector<Route> internalRoads;
+    Position position_originale;
+    std::vector<Route> internal_roads;
     Position entrance;
     Position exit;
 
@@ -34,30 +34,31 @@ public:
     Parking& operator=(Parking&& other) noexcept;
 
     void affecter_tableau(int taille);
-    void set_NbPlaceLibre(int nbPlace);
-    const std::vector<Route>& get_internalRoads() const;
-    void add_internalRoad(const Route& road);
-    void set_exit(Position e);
+    const std::vector<Route>& get_internal_roads() const;
+    void add_internal_road(const Route& road);
     Position get_exit() const;
-    int get_dimX() const;
-    void set_dimX(int x);
-    int get_dimY() const;
-    void set_dimY(int y);
-    Position get_Position() const;
-    void set_Position(Position p);
-    float get_Prix() const;
-    void set_Prix(float PrixProposer);
-    int get_idPark() const;
-    void set_idPark(int identif);
+    void set_exit(Position e);
+    int get_dimx() const;
+    void set_dimx(int x);
+    int get_dimy() const;
+    void set_dimy(int y);
+    Position get_position() const;
+    void set_position(Position p);
+    float get_prix() const;
+    void set_prix(float prix_propose);
+    int get_id_park() const;
+    void set_id_park(int identif);
     Place get_Place(int x) const;
     void set_Place(int x, Place p);
-    bool get_EstPlein() const;
-    void set_EstPlein(bool libre);
-    int get_NbPlaceLibre() const;
+    bool get_est_plein() const;
+    void set_est_plein(bool libre);
+    int get_nb_place_libre() const;
+    void set_nb_place_libre(int nb_place);
     Route get_route_park() const;
     void set_route_park(Route r);
     void set_entrance(Position e);
     Position get_entrance() const;
+    void test_regression();
 };
 
 #endif
