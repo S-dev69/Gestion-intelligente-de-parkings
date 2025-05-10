@@ -4,6 +4,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <vector>
+#include <cassert>
 #include <cmath>
 #include <fstream>
 using namespace std;
@@ -495,5 +496,34 @@ void Voiture::set_angle(float a) { angle = a; }
 float Voiture::get_round_about_angle() const { return round_about_angle; }
 
 void Voiture::test_regression() {
-    // A compléter
+    // Test du constructeur par défaut
+    Voiture v1;
+    assert(v1.get_marque() != "");
+    assert(v1.get_modele() != "");
+    assert(v1.get_nom() != "");
+    assert(v1.get_prenom() != "");
+    assert(v1.get_position_voiture().get_px() == 0);
+    assert(v1.get_position_voiture().get_py() == 0);
+    assert(v1.get_vitesse() == 0);
+    assert(v1.get_state() == MOVING_TO_ROAD);
+    assert(v1.get_target_parking() == nullptr);
+    assert(v1.get_parked_timer() == 0);
+
+    // Test des setters et getters
+    v1.set_marque("Toyota");
+    v1.set_modele("Corolla");
+    v1.set_vitesse(60);
+    v1.set_position_voiture(Position(100, 200));
+    v1.set_state(PARKED);
+    v1.set_initial_direction('N');
+    v1.set_angle(1.57f);
+
+    assert(v1.get_marque() == "Toyota");
+    assert(v1.get_modele() == "Corolla");
+    assert(v1.get_vitesse() == 60);
+    assert(v1.get_position_voiture().get_px() == 100);
+    assert(v1.get_position_voiture().get_py() == 200);
+    assert(v1.get_state() == PARKED);
+    assert(v1.get_initial_direction() == 'N');
+    assert(v1.get_angle() == 1.57f);
 }

@@ -1,2 +1,51 @@
 Journal des négociations
 =======================
+Voiture: Nissan 1988
+Conducteur: Rodriguez Sophia
+Parking: (470, 370)
+Prix initial: 35
+Prix après négociation: 35
+Négociation réussie: Oui
+------------------------
+Voiture: Smart 1990
+Conducteur: Nakamura Lucas
+Parking: (470, 370)
+Prix initial: 35
+Prix après négociation: 35
+Négociation réussie: Non
+------------------------
+Voiture: Infiniti 1975
+Conducteur: Silva Rania
+Parking: (470, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Oui
+------------------------
+Voiture: Lotus 1988
+Conducteur: Nguyen Sofia
+Parking: (0, 370)
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+------------------------
+Voiture: Dodge 1998
+Conducteur: Zhang Amir
+Parking: (470, 370)
+Prix initial: 35
+Prix après négociation: 35
+Négociation réussie: Non
+------------------------
+Voiture: BMW 2002
+Conducteur: Diallo Soren
+Parking: (470, 0)
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Non
+------------------------
+Voiture: Mercedes-Benz 2020
+Conducteur: Ali Chloe
+Parking: (470, 370)
+Prix initial: 35
+Prix après négociation: 35
+Négociation réussie: Oui
+------------------------

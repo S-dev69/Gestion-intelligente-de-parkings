@@ -1,4 +1,5 @@
 #include "Parking.h"
+#include <cassert>
 #include <iostream>
 
 Parking::Parking() 
@@ -146,5 +147,45 @@ void Parking::set_entrance(Position e) { entrance = e; }
 Position Parking::get_entrance() const { return entrance; }
 
 void Parking::test_regression() {
-    // A compléter
+    // Test du constructeur par défaut
+    Parking p1;
+    assert(p1.get_dimx() == 0);
+    assert(p1.get_dimy() == 0);
+    assert(p1.get_prix() == 0.0f);
+    assert(p1.get_id_park() == 0);
+    assert(p1.get_est_plein() == true);
+    assert(p1.get_nb_place_libre() == 0);
+    assert(p1.get_position().get_px() == 0);
+    assert(p1.get_position().get_py() == 0);
+    assert(p1.get_entrance().get_px() == 0);
+    assert(p1.get_entrance().get_py() == 0);
+    assert(p1.get_exit().get_px() == 0);
+    assert(p1.get_exit().get_py() == 0);
+
+    // Test des setters et getters
+    p1.set_dimx(100);
+    p1.set_dimy(200);
+    p1.set_prix(10.0f);
+    p1.set_id_park(1);
+    p1.set_nb_place_libre(5);
+    p1.set_position(Position(50, 60));
+    p1.set_entrance(Position(10, 20));
+    p1.set_exit(Position(30, 40));
+
+    assert(p1.get_dimx() == 100);
+    assert(p1.get_dimy() == 200);
+    assert(p1.get_prix() == 10.0f);
+    assert(p1.get_id_park() == 1);
+    assert(p1.get_nb_place_libre() == 5);
+    assert(p1.get_est_plein() == false); // Car nb_place_libre > 0
+    assert(p1.get_position().get_px() == 50);
+    assert(p1.get_position().get_py() == 60);
+    assert(p1.get_entrance().get_px() == 10);
+    assert(p1.get_entrance().get_py() == 20);
+    assert(p1.get_exit().get_px() == 30);
+    assert(p1.get_exit().get_py() == 40);
+
+    // Test de l'allocation du tableau
+    p1.affecter_tableau(3);
+    assert(p1.get_nb_place_libre() == 3);
 }
