@@ -1,5 +1,5 @@
 # Cibles par défaut
-all: bin/Main bin/MainTest
+all: bin/Main bin/MainTest bin/MainResultats  # Ajout de MainResultats comme cible
 		cp -r data bin/
 
 # Lien de l'exécutable final avec SFML
@@ -10,6 +10,10 @@ bin/Main: obj/Main.o obj/Affichage.o obj/Voiture.o obj/Parking.o obj/Route.o obj
 bin/MainTest: obj/MainTest.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o
 		g++ -g obj/MainTest.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o -o bin/MainTest -lsfml-graphics -lsfml-window -lsfml-system
 
+# Nouvelle cible pour MainResultats (Ajout)
+bin/MainResultats: obj/MainResultats.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o
+		g++ -g obj/MainResultats.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o -o bin/MainResultats -lsfml-graphics -lsfml-window -lsfml-system
+
 # Compilation de Main.o
 obj/Main.o: src/Main.cpp src/Affichage.h
 		g++ -g -Wall -c src/Main.cpp -o obj/Main.o
@@ -17,6 +21,10 @@ obj/Main.o: src/Main.cpp src/Affichage.h
 # Compilation de MainTest.o
 obj/MainTest.o: src/MainTest.cpp src/Voiture.h src/Parking.h src/Route.h src/Place.h src/Position.h
 		g++ -g -Wall -c src/MainTest.cpp -o obj/MainTest.o
+
+# Compilation de MainResultats.o 
+obj/MainResultats.o: src/MainResultats.cpp src/Voiture.h src/Parking.h src/Route.h src/Place.h src/Position.h
+		g++ -g -Wall -c src/MainResultats.cpp -o obj/MainResultats.o
 
 # Compilation de Affichage.o
 obj/Affichage.o: src/Affichage.h src/Affichage.cpp src/Voiture.h src/Parking.h src/Route.h src/Place.h src/Position.h
@@ -55,5 +63,5 @@ clean:
 
 # Nettoyage complet : suppression des fichiers objets et de l'exécutable
 veryclean: clean
-		rm -f bin/Main bin/MainTest
+		rm -f bin/Main bin/MainTest bin/MainResultats  # Ajout de MainResultats dans le nettoyage
 		rm -rf obj/* doc/html
