@@ -494,7 +494,6 @@ char Voiture::get_initial_direction() const { return initial_direction; }
 float Voiture::get_angle() const { return angle; }
 void Voiture::set_angle(float a) { angle = a; }
 float Voiture::get_round_about_angle() const { return round_about_angle; }
-
 void Voiture::test_regression() {
     // Test du constructeur par défaut
     Voiture v1;
