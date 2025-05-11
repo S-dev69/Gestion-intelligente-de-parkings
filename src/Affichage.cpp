@@ -22,6 +22,12 @@ Affichage::Affichage()
     initialize_parkings();
     // Initialisation des places de parking
     initialize_places();
+    // Log pour déboguer la configuration des parkings
+    for (auto& p : parkings) {
+        Position entrance = p.get_entrance();
+        std::cout << "Parking ID: " << p.get_id_park() << ", Entrée: (" << entrance.get_px() << ", " << entrance.get_py() 
+                  << "), Places libres: " << p.get_nb_place_libre() << ", Prix: " << p.get_prix() << std::endl;
+    }
 }
 
 // Destructeur de la classe Affichage
@@ -270,9 +276,15 @@ void Affichage::render() {
         float angle = voiture.get_angle();
         Position pos = voiture.get_position_voiture();
 
+        // Forcer les voitures garées à être droites (rotation = 0)
+        if (voiture.get_state() == PARKED) {
+            car_shape.setSize(sf::Vector2f(40.f, 20.f)); // Taille correspondant aux places
+            car_shape.setRotation(0); // Forcer la rotation à 0 pour garer droit
+            voiture.set_orientation(HORIZONTAL); // Assurer une orientation horizontale
+        }
         // Forcer l'orientation horizontale sur la route verticale (x ≈ 450)
-        if (std::abs(pos.get_px() - 450) < 5 || 
-            (voiture.get_state() == MOVING_TO_ROAD && (voiture.get_initial_direction() == 'N' || voiture.get_initial_direction() == 'S'))) {
+        else if (std::abs(pos.get_px() - 450) < 5 || 
+                 (voiture.get_state() == MOVING_TO_ROAD && (voiture.get_initial_direction() == 'N' || voiture.get_initial_direction() == 'S'))) {
             car_shape.setSize(sf::Vector2f(30.f, 15.f));
             voiture.set_orientation(HORIZONTAL);
             // Ajuster l'angle selon la direction (N ou S)
@@ -304,7 +316,9 @@ void Affichage::render() {
 
         car_shape.setFillColor(voiture.get_color());
         car_shape.setPosition(pos.get_px(), pos.get_py());
-        car_shape.setRotation(angle * 180 / M_PI);
+        if (voiture.get_state() != PARKED) {
+            car_shape.setRotation(angle * 180 / M_PI); // Appliquer la rotation sauf pour PARKED
+        }
         window.draw(car_shape);
     }
 

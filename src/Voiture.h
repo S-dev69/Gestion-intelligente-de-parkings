@@ -63,6 +63,7 @@ private:
     int movement_step;              /**< Étape du mouvement de la voiture */
     char initial_direction;         /**< Direction initiale de la voiture */
     float angle;                    /**< Angle actuel de la voiture */
+    float total_angle_traveled;
 
 public:
     /**
