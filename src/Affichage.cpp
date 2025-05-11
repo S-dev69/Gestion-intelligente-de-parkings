@@ -58,6 +58,7 @@ void Affichage::initialize_parkings() {
     parking1.set_entrance(Position(430, 165));
     parking1.set_exit(Position(430, 165));
     parking1.set_prix(30.0f);
+    parking1.set_id_park(1); 
     parking1.add_internal_road(Route(Position(0, 60), 430, 40, 'e'));
     parking1.add_internal_road(Route(Position(0, 142), 430, 40, 'e'));
     parking1.add_internal_road(Route(Position(0, 222), 430, 40, 'e'));
@@ -73,6 +74,7 @@ void Affichage::initialize_parkings() {
     parking2.set_entrance(Position(470, 165));
     parking2.set_exit(Position(470, 165));
     parking2.set_prix(40.0f);
+    parking2.set_id_park(2); 
     parking2.add_internal_road(Route(Position(470, 60), 430, 40, 'e'));
     parking2.add_internal_road(Route(Position(470, 142), 430, 40, 'e'));
     parking2.add_internal_road(Route(Position(470, 222), 430, 40, 'e'));
@@ -88,6 +90,7 @@ void Affichage::initialize_parkings() {
     parking3.set_entrance(Position(430, 535));
     parking3.set_exit(Position(430, 535));
     parking3.set_prix(25.0f);
+    parking3.set_id_park(3); 
     parking3.add_internal_road(Route(Position(0, 370 + 60), 430, 40, 'e'));
     parking3.add_internal_road(Route(Position(0, 370 + 142), 430, 40, 'e'));
     parking3.add_internal_road(Route(Position(0, 370 + 222), 430, 40, 'e'));
@@ -103,6 +106,7 @@ void Affichage::initialize_parkings() {
     parking4.set_entrance(Position(470, 535));
     parking4.set_exit(Position(470, 535));
     parking4.set_prix(35.0f);
+    parking4.set_id_park(4); 
     parking4.add_internal_road(Route(Position(470, 370 + 60), 430, 40, 'e'));
     parking4.add_internal_road(Route(Position(470, 370 + 142), 430, 40, 'e'));
     parking4.add_internal_road(Route(Position(470, 370 + 222), 430, 40, 'e'));

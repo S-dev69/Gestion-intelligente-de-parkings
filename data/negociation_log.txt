@@ -1,102 +1,187 @@
 Journal des négociations
 =======================
-Voiture: BMW 1990
-Conducteur: Fischer Kilian
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Non
-------------------------
-Voiture: Acura 1982
-Conducteur: Kim Olivia
-Parking: (470, 370)
-Prix initial: 35
-Prix après négociation: 31.5
-Négociation réussie: Oui
-Heure d'entrée: 2025-05-11 13:43:01
-------------------------
-Voiture: Kia 2005
-Conducteur: Nguyen Tao
-Parking: (0, 0)
-Prix initial: 30
-Prix après négociation: 30
-Négociation réussie: Oui
-Heure d'entrée: 2025-05-11 13:43:08
-------------------------
-Voiture: MG 1967
-Conducteur: Haddad Maya
-Parking: (470, 0)
-Prix initial: 40
-Prix après négociation: 40
-Négociation réussie: Non
-------------------------
-Voiture: Aston Martin 2016
-Conducteur: Carvalho Lea
-Parking: (470, 0)
-Prix initial: 40
-Prix après négociation: 40
-Négociation réussie: Oui
-Heure d'entrée: 2025-05-11 13:43:14
-------------------------
-Voiture: Hyundai 2011
-Conducteur: Andersson Adil
-Parking: (0, 370)
+Voiture: Infiniti 1991
+Conducteur: Lopez Isabella
+Parking ID: 3
 Prix initial: 25
-Prix après négociation: 22.5
+Prix après négociation: 25
 Négociation réussie: Oui
-Heure d'entrée: 2025-05-11 13:43:21
+Heure d'entrée: 2025-05-11 15:21:44
 ------------------------
-Voiture: Buick 2007
-Conducteur: Haddad Owen
-Parking: (470, 370)
-Prix initial: 31.5
-Prix après négociation: 31.5
+Voiture: MG 2013
+Conducteur: Morin Giulia
+Parking ID: 4
+Prix initial: 35
+Prix après négociation: 35
 Négociation réussie: Oui
-Heure d'entrée: 2025-05-11 13:43:23
+Heure d'entrée: 2025-05-11 15:21:48
 ------------------------
-Voiture: Nissan 1997
-Conducteur: Tan Mia
-Parking: (470, 0)
-Prix initial: 40
-Prix après négociation: 40
-Négociation réussie: Oui
-Heure d'entrée: 2025-05-11 13:43:27
-------------------------
-Voiture: Daewoo 1980
-Conducteur: Kim Ava
-Parking: (470, 0)
-Prix initial: 40
-Prix après négociation: 40
-Négociation réussie: Oui
-Heure d'entrée: 2025-05-11 13:43:31
-------------------------
-Voiture: Acura 1973
-Conducteur: Ribeiro Zoe
-Parking: (470, 0)
-Prix initial: 40
-Prix après négociation: 40
-Négociation réussie: Oui
-Heure d'entrée: 2025-05-11 13:43:39
-------------------------
-Voiture: Lamborghini 1984
-Conducteur: Kim Owen
-Parking: (0, 370)
-Prix initial: 22.5
-Prix après négociation: 22.5
-Négociation réussie: Oui
-Heure d'entrée: 2025-05-11 13:43:40
-------------------------
-Voiture: Lincoln 1968
-Conducteur: Morales Aisha
-Parking: (0, 0)
+Voiture: Mazda 2002
+Conducteur: Ivanov Leo
+Parking ID: 1
 Prix initial: 30
 Prix après négociation: 30
+Négociation réussie: Oui
+Heure d'entrée: 2025-05-11 15:21:49
+------------------------
+Voiture: Subaru 1977
+Conducteur: Nguyen Kai
+Parking ID: 3
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+Heure d'entrée: 2025-05-11 15:21:58
+------------------------
+Voiture: Lexus 1999
+Conducteur: Morin Elsa
+Parking ID: 4
+Prix initial: 35
+Prix après négociation: 35
 Négociation réussie: Non
 ------------------------
-Voiture: McLaren 1987
-Conducteur: Andersson Noah
-Parking: (0, 0)
+Voiture: Lexus 1999
+Conducteur: Morin Elsa
+Parking ID: 1
 Prix initial: 30
-Prix après négociation: 30
+Prix après négociation: 27
+Négociation réussie: Oui
+Heure d'entrée: 2025-05-11 15:22:01
+------------------------
+Voiture: Škoda 2025
+Conducteur: Tan Rania
+Parking ID: 3
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+Heure d'entrée: 2025-05-11 15:22:06
+------------------------
+Voiture: Peugeot 1986
+Conducteur: Fischer Maya
+Parking ID: 2
+Prix initial: 40
+Prix après négociation: 40
 Négociation réussie: Non
+------------------------
+Voiture: Peugeot 1986
+Conducteur: Fischer Maya
+Parking ID: 1
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Oui
+Heure d'entrée: 2025-05-11 15:22:13
+------------------------
+Voiture: Jeep 1978
+Conducteur: Diallo Adil
+Parking ID: 1
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Jeep 1978
+Conducteur: Diallo Adil
+Parking ID: 1
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Jeep 1978
+Conducteur: Diallo Adil
+Parking ID: 1
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Jeep 1978
+Conducteur: Diallo Adil
+Parking ID: 1
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Lexus 2014
+Conducteur: Ali Olivia
+Parking ID: 3
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Oui
+Heure d'entrée: 2025-05-11 15:22:21
+------------------------
+Voiture: Ferrari 1991
+Conducteur: Castro Mohamed
+Parking ID: 3
+Prix initial: 25
+Prix après négociation: 25
+Négociation réussie: Non
+------------------------
+Voiture: Ferrari 1991
+Conducteur: Castro Mohamed
+Parking ID: 1
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Ferrari 1991
+Conducteur: Castro Mohamed
+Parking ID: 1
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Jeep 1978
+Conducteur: Diallo Adil
+Parking ID: 1
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Jeep 1978
+Conducteur: Diallo Adil
+Parking ID: 1
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Mini 1967
+Conducteur: Ahmed Anya
+Parking ID: 2
+Prix initial: 40
+Prix après négociation: 40
+Négociation réussie: Oui
+Heure d'entrée: 2025-05-11 15:22:28
+------------------------
+Voiture: Ferrari 1991
+Conducteur: Castro Mohamed
+Parking ID: 1
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Ferrari 1991
+Conducteur: Castro Mohamed
+Parking ID: 1
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Jeep 1978
+Conducteur: Diallo Adil
+Parking ID: 1
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Jeep 1978
+Conducteur: Diallo Adil
+Parking ID: 1
+Prix initial: 27
+Prix après négociation: 27
+Négociation réussie: Non
+------------------------
+Voiture: Chevrolet 1965
+Conducteur: Zhang Aria
+Parking ID: 4
+Prix initial: 35
+Prix après négociation: 35
+Négociation réussie: Oui
+Heure d'entrée: 2025-05-11 15:22:32
 ------------------------

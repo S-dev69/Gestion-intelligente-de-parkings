@@ -23,7 +23,7 @@ void log_negociation(const Voiture& voiture, const Parking* parking, float prix_
     if (log_file.is_open()) {
         log_file << "Voiture: " << voiture.get_marque() << " " << voiture.get_modele() << "\n";
         log_file << "Conducteur: " << voiture.get_nom() << " " << voiture.get_prenom() << "\n";
-        log_file << "Parking: (" << parking->get_position().get_px() << ", " << parking->get_position().get_py() << ")\n";
+        log_file << "Parking ID: " << parking->get_id_park() << "\n";
         log_file << "Prix initial: " << prix_initial << "\n";
         log_file << "Prix après négociation: " << prix_final << "\n";
         log_file << "Négociation réussie: " << (succes ? "Oui" : "Non") << "\n";
@@ -48,9 +48,25 @@ Voiture::Voiture() {
     conducteur_voiture.solde = 100.0f;
     vitesse = 0;
     // Initialisation des marques et modèles de voitures
-    static const std::string marques_voitures[] = {"Abarth", "Acura", "Alfa Romeo", "Alpine", "Aston Martin", "Audi", "Bentley", "BMW", "Bugatti", "Buick", "Cadillac", "Chevrolet", "Chrysler", "Citroën", "Cupra", "Dacia", "Daewoo", "Daihatsu", "Dodge", "DS Automobiles", "Ferrari", "Fiat", "Ford", "Genesis", "GMC", "Honda", "Hyundai", "Infiniti", "Isuzu", "Jaguar", "Jeep", "Kia", "Lamborghini", "Lancia", "Land Rover", "Lexus", "Lincoln", "Lotus", "Maserati", "Mazda", "McLaren", "Mercedes-Benz", "MG", "Mini", "Mitsubishi", "Nissan", "Opel", "Peugeot", "Polestar", "Porsche", "RAM", "Renault", "Rolls-Royce", "Saab", "Seat", "Škoda", "Smart", "SsangYong", "Subaru", "Suzuki", "Tesla", "Toyota", "Volkswagen", "Volvo"};
+    static const std::string marques_voitures[] = {
+        "Abarth", "Acura", "Alfa Romeo", "Alpine", "Aston Martin", "Audi", "Bentley", "BMW", "Bugatti", "Buick",
+        "Cadillac", "Chevrolet", "Chrysler", "Citroën", "Cupra", "Dacia", "Daewoo", "Daihatsu", "Dodge", "DS Automobiles",
+        "Ferrari", "Fiat", "Ford", "Genesis", "GMC", "Honda", "Hyundai", "Infiniti", "Isuzu", "Jaguar",
+        "Jeep", "Kia", "Lamborghini", "Lancia", "Land Rover", "Lexus", "Lincoln", "Lotus", "Maserati", "Mazda",
+        "McLaren", "Mercedes-Benz", "MG", "Mini", "Mitsubishi", "Nissan", "Opel", "Peugeot", "Polestar", "Porsche",
+        "RAM", "Renault", "Rolls-Royce", "Saab", "Seat", "Škoda", "Smart", "SsangYong", "Subaru", "Suzuki",
+        "Tesla", "Toyota", "Volkswagen", "Volvo"
+    };
     marque = marques_voitures[rand() % 64];
-    static const std::string modeles_voitures[] = {"1962", "1963", "1964", "1965", "1966", "1967", "1968", "1969", "1970", "1971", "1972", "1973", "1974", "1975", "1976", "1977", "1978", "1979", "1980", "1981", "1982", "1983", "1984", "1985", "1986", "1987", "1988", "1989", "1990", "1991", "1992", "1993", "1994", "1995", "1996", "1997", "1998", "1999", "2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"};
+    static const std::string modeles_voitures[] = {
+        "1962", "1963", "1964", "1965", "1966", "1967", "1968", "1969", "1970", "1971",
+        "1972", "1973", "1974", "1975", "1976", "1977", "1978", "1979", "1980", "1981",
+        "1982", "1983", "1984", "1985", "1986", "1987", "1988", "1989", "1990", "1991",
+        "1992", "1993", "1994", "1995", "1996", "1997", "1998", "1999", "2000", "2001",
+        "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011",
+        "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021",
+        "2022", "2023", "2024", "2025"
+    };
     modele = modeles_voitures[rand() % 64];
     state = MOVING_TO_ROAD;
     target_parking = nullptr;
@@ -240,6 +256,16 @@ void Voiture::deplacer_voiture(const Route& route, std::vector<Parking>& parking
         set_position_voiture(Position(x, y));
         set_angle(round_about_angle + M_PI / 2);
 
+        // Si aucun parking cible n'est défini, en choisir un nouveau
+        if (!target_parking) {
+            for (auto& p : parkings) {
+                if (p.get_nb_place_libre() > 0) {
+                    set_target_parking(&p);
+                    break;
+                }
+            }
+        }
+
         // Définition de l'angle de sortie selon la destination
         if (target_parking) {
             Position entrance = target_parking->get_entrance();
@@ -268,7 +294,29 @@ void Voiture::deplacer_voiture(const Route& route, std::vector<Parking>& parking
                         set_angle(exit_angle == 0 ? 0 : M_PI);
                     }
                 } else {
-                    set_target_parking(nullptr); 
+                    // Si la négociation échoue, choisir un nouveau parking
+                    set_target_parking(nullptr);
+                    for (auto& p : parkings) {
+                        if (p.get_nb_place_libre() > 0 && &p != target_parking) {
+                            set_target_parking(&p);
+                            break;
+                        }
+                    }
+                    // Rester dans le rond-point et continuer à rouler
+                    if (!target_parking) {
+                        // Si aucun parking n'est disponible, sortir dans la direction initiale
+                        set_state(LEAVING);
+                        float exitx = centerx + radius * cos(exit_angle);
+                        float exity = centery + radius * sin(exit_angle);
+                        set_position_voiture(Position(exitx, exity));
+                        if (exit_angle == 3 * M_PI / 2 || exit_angle == M_PI / 2) {
+                            set_orientation(VERTICAL);
+                            set_angle(exit_angle == 3 * M_PI / 2 ? 3 * M_PI / 2 : M_PI / 2);
+                        } else {
+                            set_orientation(HORIZONTAL);
+                            set_angle(exit_angle == 0 ? 0 : M_PI);
+                        }
+                    }
                 }
             } else {
                 set_state(LEAVING);
