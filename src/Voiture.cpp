@@ -248,6 +248,7 @@ void Voiture::deplacer_voiture(const Route& route, std::vector<Parking>& parking
     if (get_state() == CIRCULATING_IN_ROUNDABOUT) {
         const float angular_speed = 0.02f;
 
+        // Mise à jour de la position dans le rond-point
         round_about_angle -= angular_speed; 
         if (round_about_angle < 0) round_about_angle += 2 * M_PI;
 
@@ -278,10 +279,11 @@ void Voiture::deplacer_voiture(const Route& route, std::vector<Parking>& parking
             exit_angle = initial_direction == 'E' ? 0 : (initial_direction == 'W' ? M_PI : (initial_direction == 'S' ? M_PI / 2 : 3 * M_PI / 2));
         }
 
-        // Vérification si la voiture doit sortir du rond-point
-        if (std::abs(round_about_angle - exit_angle) < angular_speed) {
-            if (target_parking && target_parking->get_nb_place_libre() > 0) {
+        // Vérification si la voiture doit tenter une négociation
+        if (target_parking && std::abs(round_about_angle - exit_angle) < angular_speed) {
+            if (target_parking->get_nb_place_libre() > 0) {
                 if (negocier_avec_parking(target_parking, parkings, places)) {
+                    // Négociation réussie : aller vers l'entrée du parking
                     set_state(MOVING_TO_ENTRANCE);
                     float exitx = centerx + radius * cos(exit_angle);
                     float exity = centery + radius * sin(exit_angle);
@@ -294,17 +296,17 @@ void Voiture::deplacer_voiture(const Route& route, std::vector<Parking>& parking
                         set_angle(exit_angle == 0 ? 0 : M_PI);
                     }
                 } else {
-                    // Si la négociation échoue, choisir un nouveau parking
+                    // Négociation échouée : choisir un nouveau parking et continuer à rouler
+                    Parking* previous_parking = target_parking;
                     set_target_parking(nullptr);
                     for (auto& p : parkings) {
-                        if (p.get_nb_place_libre() > 0 && &p != target_parking) {
+                        if (p.get_nb_place_libre() > 0 && &p != previous_parking) {
                             set_target_parking(&p);
                             break;
                         }
                     }
-                    // Rester dans le rond-point et continuer à rouler
+                    // Si aucun parking n'est disponible, quitter
                     if (!target_parking) {
-                        // Si aucun parking n'est disponible, sortir dans la direction initiale
                         set_state(LEAVING);
                         float exitx = centerx + radius * cos(exit_angle);
                         float exity = centery + radius * sin(exit_angle);
@@ -317,18 +319,31 @@ void Voiture::deplacer_voiture(const Route& route, std::vector<Parking>& parking
                             set_angle(exit_angle == 0 ? 0 : M_PI);
                         }
                     }
+                    // Rester dans CIRCULATING_IN_ROUNDABOUT si un nouveau parking est trouvé
                 }
             } else {
-                set_state(LEAVING);
-                float exitx = centerx + radius * cos(exit_angle);
-                float exity = centery + radius * sin(exit_angle);
-                set_position_voiture(Position(exitx, exity));
-                if (exit_angle == 3 * M_PI / 2 || exit_angle == M_PI / 2) {
-                    set_orientation(VERTICAL);
-                    set_angle(exit_angle == 3 * M_PI / 2 ? 3 * M_PI / 2 : M_PI / 2);
-                } else {
-                    set_orientation(HORIZONTAL);
-                    set_angle(exit_angle == 0 ? 0 : M_PI);
+                // Aucun place libre dans le parking cible : choisir un nouveau parking
+                Parking* previous_parking = target_parking;
+                set_target_parking(nullptr);
+                for (auto& p : parkings) {
+                    if (p.get_nb_place_libre() > 0 && &p != previous_parking) {
+                        set_target_parking(&p);
+                        break;
+                    }
+                }
+                // Si aucun parking n'est disponible, quitter
+                if (!target_parking) {
+                    set_state(LEAVING);
+                    float exitx = centerx + radius * cos(exit_angle);
+                    float exity = centery + radius * sin(exit_angle);
+                    set_position_voiture(Position(exitx, exity));
+                    if (exit_angle == 3 * M_PI / 2 || exit_angle == M_PI / 2) {
+                        set_orientation(VERTICAL);
+                        set_angle(exit_angle == 3 * M_PI / 2 ? 3 * M_PI / 2 : M_PI / 2);
+                    } else {
+                        set_orientation(HORIZONTAL);
+                        set_angle(exit_angle == 0 ? 0 : M_PI);
+                    }
                 }
             }
         }
