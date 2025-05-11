@@ -6,19 +6,28 @@
 #include <cmath>
 using namespace std;
 
+// Constructeur par défaut de la classe Affichage
 Affichage::Affichage() 
     : window(sf::VideoMode(900, 700), "Simulation Parking"), 
       spawn_timer(0), spawn_interval(240) {
+    // Configuration de la limite de fréquence d'images
     window.setFramerateLimit(60);
+    // Initialisation du générateur de nombres aléatoires
     srand(time(0));
+    // Initialisation du fichier de log
     initialize_log_file();
+    // Initialisation des routes principales
     initialize_routes();
+    // Initialisation des parkings
     initialize_parkings();
+    // Initialisation des places de parking
     initialize_places();
 }
 
+// Destructeur de la classe Affichage
 Affichage::~Affichage() {}
 
+// Fonction pour initialiser le fichier de log des négociations
 void Affichage::initialize_log_file() {
     ofstream log_file("data/negociation_log.txt", ios::trunc);
     if (log_file.is_open()) {
@@ -30,11 +39,15 @@ void Affichage::initialize_log_file() {
     }
 }
 
+// Fonction pour initialiser les routes principales
 void Affichage::initialize_routes() {
-    route1 = Route(Position(0, 330), 900, 40, 'e'); // Route horizontale
-    route2 = Route(Position(430, 0), 40, 700, 's'); // Route verticale
+    // Route horizontale
+    route1 = Route(Position(0, 330), 900, 40, 'e');
+    // Route verticale
+    route2 = Route(Position(430, 0), 40, 700, 's');
 }
 
+// Fonction pour initialiser les parkings
 void Affichage::initialize_parkings() {
     // Parking 1 (haut gauche)
     Parking parking1;
@@ -97,6 +110,7 @@ void Affichage::initialize_parkings() {
     parkings.push_back(parking4);
 }
 
+// Fonction pour initialiser les places de parking
 void Affichage::initialize_places() {
     for (auto& parking : parkings) {
         float basex = parking.get_position().get_px() + 70;
@@ -114,6 +128,7 @@ void Affichage::initialize_places() {
     }
 }
 
+// Fonction pour gérer les événements de la fenêtre
 void Affichage::handle_events() {
     sf::Event event;
     while (window.pollEvent(event)) {
@@ -123,10 +138,12 @@ void Affichage::handle_events() {
     }
 }
 
+// Fonction pour générer une nouvelle voiture
 void Affichage::spawn_voiture() {
     spawn_timer++;
     if (spawn_timer >= spawn_interval) {
         Voiture voiture;
+        // Sélection aléatoire d'un point d'apparition
         int spawn_point = rand() % 4;
         switch (spawn_point) {
             case 0: voiture.set_position_voiture(Position(0, 350)); voiture.set_initial_direction('E'); break;
@@ -136,6 +153,7 @@ void Affichage::spawn_voiture() {
         }
         bool parking_assigned = false;
         int attempts = 0;
+        // Tentative d'assignation d'un parking avec des places libres
         while (!parking_assigned && attempts < 4) {
             int park_index = rand() % parkings.size();
             if (parkings[park_index].get_nb_place_libre() > 0) {
@@ -149,12 +167,14 @@ void Affichage::spawn_voiture() {
     }
 }
 
+// Fonction pour mettre à jour la position des voitures
 void Affichage::update_voitures() {
     for (auto it = voitures.begin(); it != voitures.end();) {
         it->deplacer_voiture(route1, parkings, places, voitures);
         Position pos = it->get_position_voiture();
         bool should_remove = false;
 
+        // Vérification si la voiture doit être supprimée
         if (it->get_state() == LEAVING) {
             if (it->get_target_parking()) {
                 Position exit = it->get_target_parking()->get_exit();
@@ -179,6 +199,7 @@ void Affichage::update_voitures() {
     }
 }
 
+// Fonction pour rendre les éléments graphiques
 void Affichage::render() {
     window.clear(sf::Color::Black);
 
@@ -286,6 +307,7 @@ void Affichage::render() {
     window.display();
 }
 
+// Fonction principale pour exécuter la simulation
 void Affichage::run() {
     while (window.isOpen()) {
         handle_events();

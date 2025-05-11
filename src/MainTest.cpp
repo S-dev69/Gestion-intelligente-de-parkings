@@ -1,4 +1,3 @@
-#include "Date.h"
 #include "Position.h"
 #include "Place.h"
 #include "Route.h"
@@ -8,8 +7,6 @@
 using namespace std;
 
 int main(void) {
-    Date d;
-    d.test_regression();
     Position po ;
     po.test_regression();
     Parking pk ;

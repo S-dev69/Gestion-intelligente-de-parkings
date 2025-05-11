@@ -2,32 +2,71 @@
 \hypertarget{classPosition}{}\label{classPosition}\index{Position@{Position}}
 
 
+Classe représentant une position dans un espace 2D.  
+
+
+
+
 {\ttfamily \#include $<$Position.\+h$>$}
 
 \doxysubsubsection*{Fonctions membres publiques}
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{classPosition_a369a577425f8ba02e8750d04b6a088db}{Position}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em Constructeur par défaut de la classe \doxylink{classPosition}{Position}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classPosition_a6e36cf0fee251e74cfedb86f4e99558d}{Position}} (int x, int y)
+\begin{DoxyCompactList}\small\item\em Constructeur paramétré de la classe \doxylink{classPosition}{Position}. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classPosition_abe83df4cab7af756636b4e39e4378f4a}{\texorpdfstring{$\sim$}{\string~}\+Position}} ()
-\item 
-int \mbox{\hyperlink{classPosition_a90c81a171aa176178757e458159c1cd3}{get\+\_\+pX}} ()
-\item 
-void \mbox{\hyperlink{classPosition_a0d2ff4b6e539a6f367b68eebd048a675}{set\+\_\+pX}} (int x)
-\item 
-int \mbox{\hyperlink{classPosition_a5dc4420457249eb6eccf5e04aef6b566}{get\+\_\+pY}} ()
-\item 
-void \mbox{\hyperlink{classPosition_a6f1fd7f688ac8df2a8c868862131ecf1}{set\+\_\+pY}} (int y)
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Destructeur de la classe \doxylink{classPosition}{Position}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classPosition_ae4d491be71bc11896f864835187e860d}{operator!=}} (const \mbox{\hyperlink{classPosition}{Position}} \&other) const
+\begin{DoxyCompactList}\small\item\em Opérateur de comparaison pour vérifier si deux positions sont différentes. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classPosition_a0ac05b2dedca8949594eaf2494fe2c3b}{get\+\_\+px}} () const
+\begin{DoxyCompactList}\small\item\em Récupère la coordonnée X de la position. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPosition_a922277c3e9af17dc2ebb10f938c6964e}{set\+\_\+px}} (int x)
+\begin{DoxyCompactList}\small\item\em Modifie la coordonnée X de la position. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classPosition_a001b597bb08a599d009096de87069e38}{get\+\_\+py}} () const
+\begin{DoxyCompactList}\small\item\em Récupère la coordonnée Y de la position. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPosition_a05b67a34c1d3b3ddad153eb579ccc49d}{set\+\_\+py}} (int y)
+\begin{DoxyCompactList}\small\item\em Modifie la coordonnée Y de la position. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPosition_ae7f5d0f29e6f9d2bd22d4538f374d5f6}{test\+\_\+regression}} ()
+\begin{DoxyCompactList}\small\item\em Méthode de test de régression pour la classe \doxylink{classPosition}{Position}. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Description détaillée}
+Classe représentant une position dans un espace 2D. 
+
+La classe \doxylink{classPosition}{Position} permet de définir une position par deux entiers, {\ttfamily px} pour l\textquotesingle{}abscisse et {\ttfamily py} pour l\textquotesingle{}ordonnée. Elle offre des méthodes pour obtenir, définir et comparer ces coordonnées. 
 
 \doxysubsection{Documentation des constructeurs et destructeur}
 \Hypertarget{classPosition_a369a577425f8ba02e8750d04b6a088db}\label{classPosition_a369a577425f8ba02e8750d04b6a088db} 
 \index{Position@{Position}!Position@{Position}}
 \index{Position@{Position}!Position@{Position}}
-\doxysubsubsection{\texorpdfstring{Position()}{Position()}}
+\doxysubsubsection{\texorpdfstring{Position()}{Position()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
 {\footnotesize\ttfamily Position\+::\+Position (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
 
+
+
+Constructeur par défaut de la classe \doxylink{classPosition}{Position}. 
+
+Ce constructeur initialise la position à (0, 0) par défaut. \Hypertarget{classPosition_a6e36cf0fee251e74cfedb86f4e99558d}\label{classPosition_a6e36cf0fee251e74cfedb86f4e99558d} 
+\index{Position@{Position}!Position@{Position}}
+\index{Position@{Position}!Position@{Position}}
+\doxysubsubsection{\texorpdfstring{Position()}{Position()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Position\+::\+Position (\begin{DoxyParamCaption}\item[{int}]{x,  }\item[{int}]{y }\end{DoxyParamCaption})}
+
+
+
+Constructeur paramétré de la classe \doxylink{classPosition}{Position}. 
+
+Ce constructeur permet de spécifier directement les coordonnées x et y de la position.
+
+
+\begin{DoxyParams}{Paramètres}
+{\em x} & Coordonnée X (abscisse) de la position. \\
+\hline
+{\em y} & Coordonnée Y (ordonnée) de la position. \\
+\hline
+\end{DoxyParams}
 \Hypertarget{classPosition_abe83df4cab7af756636b4e39e4378f4a}\label{classPosition_abe83df4cab7af756636b4e39e4378f4a} 
 \index{Position@{Position}!````~Position@{\texorpdfstring{$\sim$}{\string~}Position}}
 \index{````~Position@{\texorpdfstring{$\sim$}{\string~}Position}!Position@{Position}}
@@ -36,32 +75,106 @@ void \mbox{\hyperlink{classPosition_a6f1fd7f688ac8df2a8c868862131ecf1}{set\+\_\+
 
 
 
+Destructeur de la classe \doxylink{classPosition}{Position}. 
+
+Le destructeur est utilisé pour libérer les ressources associées à l\textquotesingle{}objet \doxylink{classPosition}{Position} si nécessaire. 
+
 \doxysubsection{Documentation des fonctions membres}
-\Hypertarget{classPosition_a90c81a171aa176178757e458159c1cd3}\label{classPosition_a90c81a171aa176178757e458159c1cd3} 
-\index{Position@{Position}!get\_pX@{get\_pX}}
-\index{get\_pX@{get\_pX}!Position@{Position}}
-\doxysubsubsection{\texorpdfstring{get\_pX()}{get\_pX()}}
-{\footnotesize\ttfamily int Position\+::get\+\_\+pX (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
-
-\Hypertarget{classPosition_a5dc4420457249eb6eccf5e04aef6b566}\label{classPosition_a5dc4420457249eb6eccf5e04aef6b566} 
-\index{Position@{Position}!get\_pY@{get\_pY}}
-\index{get\_pY@{get\_pY}!Position@{Position}}
-\doxysubsubsection{\texorpdfstring{get\_pY()}{get\_pY()}}
-{\footnotesize\ttfamily int Position\+::get\+\_\+pY (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
-
-\Hypertarget{classPosition_a0d2ff4b6e539a6f367b68eebd048a675}\label{classPosition_a0d2ff4b6e539a6f367b68eebd048a675} 
-\index{Position@{Position}!set\_pX@{set\_pX}}
-\index{set\_pX@{set\_pX}!Position@{Position}}
-\doxysubsubsection{\texorpdfstring{set\_pX()}{set\_pX()}}
-{\footnotesize\ttfamily void Position\+::set\+\_\+pX (\begin{DoxyParamCaption}\item[{int}]{x }\end{DoxyParamCaption})}
-
-\Hypertarget{classPosition_a6f1fd7f688ac8df2a8c868862131ecf1}\label{classPosition_a6f1fd7f688ac8df2a8c868862131ecf1} 
-\index{Position@{Position}!set\_pY@{set\_pY}}
-\index{set\_pY@{set\_pY}!Position@{Position}}
-\doxysubsubsection{\texorpdfstring{set\_pY()}{set\_pY()}}
-{\footnotesize\ttfamily void Position\+::set\+\_\+pY (\begin{DoxyParamCaption}\item[{int}]{y }\end{DoxyParamCaption})}
+\Hypertarget{classPosition_a0ac05b2dedca8949594eaf2494fe2c3b}\label{classPosition_a0ac05b2dedca8949594eaf2494fe2c3b} 
+\index{Position@{Position}!get\_px@{get\_px}}
+\index{get\_px@{get\_px}!Position@{Position}}
+\doxysubsubsection{\texorpdfstring{get\_px()}{get\_px()}}
+{\footnotesize\ttfamily int Position\+::get\+\_\+px (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
 
 
+
+Récupère la coordonnée X de la position. 
+
+Cette méthode retourne la valeur de la coordonnée {\ttfamily px} de la position.
+
+\begin{DoxyReturn}{Renvoie}
+La coordonnée X (abscisse). 
+\end{DoxyReturn}
+\Hypertarget{classPosition_a001b597bb08a599d009096de87069e38}\label{classPosition_a001b597bb08a599d009096de87069e38} 
+\index{Position@{Position}!get\_py@{get\_py}}
+\index{get\_py@{get\_py}!Position@{Position}}
+\doxysubsubsection{\texorpdfstring{get\_py()}{get\_py()}}
+{\footnotesize\ttfamily int Position\+::get\+\_\+py (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère la coordonnée Y de la position. 
+
+Cette méthode retourne la valeur de la coordonnée {\ttfamily py} de la position.
+
+\begin{DoxyReturn}{Renvoie}
+La coordonnée Y (ordonnée). 
+\end{DoxyReturn}
+\Hypertarget{classPosition_ae4d491be71bc11896f864835187e860d}\label{classPosition_ae4d491be71bc11896f864835187e860d} 
+\index{Position@{Position}!operator"!=@{operator"!=}}
+\index{operator"!=@{operator"!=}!Position@{Position}}
+\doxysubsubsection{\texorpdfstring{operator"!=()}{operator!=()}}
+{\footnotesize\ttfamily bool Position\+::operator!= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPosition}{Position}} \&}]{other }\end{DoxyParamCaption}) const}
+
+
+
+Opérateur de comparaison pour vérifier si deux positions sont différentes. 
+
+Cette méthode permet de comparer deux objets \doxylink{classPosition}{Position}. Elle retourne true si les positions sont différentes, sinon false.
+
+
+\begin{DoxyParams}{Paramètres}
+{\em other} & L\textquotesingle{}autre objet \doxylink{classPosition}{Position} avec lequel la comparaison est effectuée. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+true si les positions sont différentes, false sinon. 
+\end{DoxyReturn}
+\Hypertarget{classPosition_a922277c3e9af17dc2ebb10f938c6964e}\label{classPosition_a922277c3e9af17dc2ebb10f938c6964e} 
+\index{Position@{Position}!set\_px@{set\_px}}
+\index{set\_px@{set\_px}!Position@{Position}}
+\doxysubsubsection{\texorpdfstring{set\_px()}{set\_px()}}
+{\footnotesize\ttfamily void Position\+::set\+\_\+px (\begin{DoxyParamCaption}\item[{int}]{x }\end{DoxyParamCaption})}
+
+
+
+Modifie la coordonnée X de la position. 
+
+Cette méthode permet de définir la valeur de la coordonnée {\ttfamily px} (abscisse) de la position.
+
+
+\begin{DoxyParams}{Paramètres}
+{\em x} & La nouvelle valeur pour la coordonnée X. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classPosition_a05b67a34c1d3b3ddad153eb579ccc49d}\label{classPosition_a05b67a34c1d3b3ddad153eb579ccc49d} 
+\index{Position@{Position}!set\_py@{set\_py}}
+\index{set\_py@{set\_py}!Position@{Position}}
+\doxysubsubsection{\texorpdfstring{set\_py()}{set\_py()}}
+{\footnotesize\ttfamily void Position\+::set\+\_\+py (\begin{DoxyParamCaption}\item[{int}]{y }\end{DoxyParamCaption})}
+
+
+
+Modifie la coordonnée Y de la position. 
+
+Cette méthode permet de définir la valeur de la coordonnée {\ttfamily py} (ordonnée) de la position.
+
+
+\begin{DoxyParams}{Paramètres}
+{\em y} & La nouvelle valeur pour la coordonnée Y. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classPosition_ae7f5d0f29e6f9d2bd22d4538f374d5f6}\label{classPosition_ae7f5d0f29e6f9d2bd22d4538f374d5f6} 
+\index{Position@{Position}!test\_regression@{test\_regression}}
+\index{test\_regression@{test\_regression}!Position@{Position}}
+\doxysubsubsection{\texorpdfstring{test\_regression()}{test\_regression()}}
+{\footnotesize\ttfamily void Position\+::test\+\_\+regression (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Méthode de test de régression pour la classe \doxylink{classPosition}{Position}. 
+
+Cette méthode est utilisée pour effectuer des tests de régression sur les fonctionnalités de la classe \doxylink{classPosition}{Position}. 
 
 La documentation de cette classe a été générée à partir des fichiers suivants \+:\begin{DoxyCompactItemize}
 \item 

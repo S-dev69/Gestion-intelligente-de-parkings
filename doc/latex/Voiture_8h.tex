@@ -1,9 +1,10 @@
 \doxysection{Référence du fichier src/\+Voiture.h}
 \hypertarget{Voiture_8h}{}\label{Voiture_8h}\index{src/Voiture.h@{src/Voiture.h}}
-{\ttfamily \#include $<$string.\+h$>$}\newline
-{\ttfamily \#include "{}Date.\+h"{}}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$SFML/\+Graphics.\+hpp$>$}\newline
 {\ttfamily \#include "{}Position.\+h"{}}\newline
 {\ttfamily \#include "{}Parking.\+h"{}}\newline
+{\ttfamily \#include "{}Place.\+h"{}}\newline
 Graphe des dépendances par inclusion de Voiture.\+h\+:
 % FIG 0
 Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier \+:
@@ -12,6 +13,87 @@ Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{structConducteur}{Conducteur}}
-\item 
+\begin{DoxyCompactList}\small\item\em Structure représentant un conducteur. \end{DoxyCompactList}\item 
 class \mbox{\hyperlink{classVoiture}{Voiture}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Classe représentant une voiture dans un système de gestion de parking et de circulation. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Énumérations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331}{Voiture\+State}} \{ \newline
+\mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331a131d66c15c072425e73d8fd5bccb322b}{MOVING\+\_\+\+TO\+\_\+\+ROAD}}
+, \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331a9c3b78f3c9a378326abcbf9e1706d695}{APPROACHING\+\_\+\+ROUNDABOUT}}
+, \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331a2f5b44697313161feebbb3aa7803862d}{CIRCULATING\+\_\+\+IN\+\_\+\+ROUNDABOUT}}
+, \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331af05f537d791bf4de00331863e9cea8a7}{MOVING\+\_\+\+TO\+\_\+\+ENTRANCE}}
+, \newline
+\mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331ab46ed9a8762e1ec1369b2ac4332f828f}{MOVING\+\_\+\+TO\+\_\+\+SPOT}}
+, \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331a02d01239fe51a796bd16763ffd9b4b1f}{PARKED}}
+, \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331aa577b6ae24fb703fe74e7ad7363b052a}{LEAVING}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumération des différents états d\textquotesingle{}une voiture. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{Voiture_8h_a871118a09520247c78a71ecd7b0abd58}{Orientation}} \{ \mbox{\hyperlink{Voiture_8h_a871118a09520247c78a71ecd7b0abd58a4dd51ad73508d6fc83a502966779e48e}{HORIZONTAL}}
+, \mbox{\hyperlink{Voiture_8h_a871118a09520247c78a71ecd7b0abd58a1a88641fcd39f2ed3e58a18526e97138}{VERTICAL}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumération des orientations possibles pour la voiture. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Documentation du type de l\textquotesingle{}énumération}
+\Hypertarget{Voiture_8h_a871118a09520247c78a71ecd7b0abd58}\label{Voiture_8h_a871118a09520247c78a71ecd7b0abd58} 
+\index{Voiture.h@{Voiture.h}!Orientation@{Orientation}}
+\index{Orientation@{Orientation}!Voiture.h@{Voiture.h}}
+\doxysubsubsection{\texorpdfstring{Orientation}{Orientation}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{Voiture_8h_a871118a09520247c78a71ecd7b0abd58}{Orientation}}}
+
+
+
+Enumération des orientations possibles pour la voiture. 
+
+\begin{DoxyEnumFields}{Valeurs énumérées}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HORIZONTAL@{HORIZONTAL}!Voiture.h@{Voiture.h}}\index{Voiture.h@{Voiture.h}!HORIZONTAL@{HORIZONTAL}}}\Hypertarget{Voiture_8h_a871118a09520247c78a71ecd7b0abd58a4dd51ad73508d6fc83a502966779e48e}\label{Voiture_8h_a871118a09520247c78a71ecd7b0abd58a4dd51ad73508d6fc83a502966779e48e} 
+HORIZONTAL&Orientation horizontale \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{VERTICAL@{VERTICAL}!Voiture.h@{Voiture.h}}\index{Voiture.h@{Voiture.h}!VERTICAL@{VERTICAL}}}\Hypertarget{Voiture_8h_a871118a09520247c78a71ecd7b0abd58a1a88641fcd39f2ed3e58a18526e97138}\label{Voiture_8h_a871118a09520247c78a71ecd7b0abd58a1a88641fcd39f2ed3e58a18526e97138} 
+VERTICAL&Orientation verticale \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{Voiture_8h_a044c7fa954a08e03ac63f789df693331}\label{Voiture_8h_a044c7fa954a08e03ac63f789df693331} 
+\index{Voiture.h@{Voiture.h}!VoitureState@{VoitureState}}
+\index{VoitureState@{VoitureState}!Voiture.h@{Voiture.h}}
+\doxysubsubsection{\texorpdfstring{VoitureState}{VoitureState}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331}{Voiture\+State}}}
+
+
+
+Enumération des différents états d\textquotesingle{}une voiture. 
+
+\begin{DoxyEnumFields}{Valeurs énumérées}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOVING\_TO\_ROAD@{MOVING\_TO\_ROAD}!Voiture.h@{Voiture.h}}\index{Voiture.h@{Voiture.h}!MOVING\_TO\_ROAD@{MOVING\_TO\_ROAD}}}\Hypertarget{Voiture_8h_a044c7fa954a08e03ac63f789df693331a131d66c15c072425e73d8fd5bccb322b}\label{Voiture_8h_a044c7fa954a08e03ac63f789df693331a131d66c15c072425e73d8fd5bccb322b} 
+MOVING\+\_\+\+TO\+\_\+\+ROAD&La voiture se déplace vers la route \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{APPROACHING\_ROUNDABOUT@{APPROACHING\_ROUNDABOUT}!Voiture.h@{Voiture.h}}\index{Voiture.h@{Voiture.h}!APPROACHING\_ROUNDABOUT@{APPROACHING\_ROUNDABOUT}}}\Hypertarget{Voiture_8h_a044c7fa954a08e03ac63f789df693331a9c3b78f3c9a378326abcbf9e1706d695}\label{Voiture_8h_a044c7fa954a08e03ac63f789df693331a9c3b78f3c9a378326abcbf9e1706d695} 
+APPROACHING\+\_\+\+ROUNDABOUT&La voiture approche d\textquotesingle{}un rond-\/point \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CIRCULATING\_IN\_ROUNDABOUT@{CIRCULATING\_IN\_ROUNDABOUT}!Voiture.h@{Voiture.h}}\index{Voiture.h@{Voiture.h}!CIRCULATING\_IN\_ROUNDABOUT@{CIRCULATING\_IN\_ROUNDABOUT}}}\Hypertarget{Voiture_8h_a044c7fa954a08e03ac63f789df693331a2f5b44697313161feebbb3aa7803862d}\label{Voiture_8h_a044c7fa954a08e03ac63f789df693331a2f5b44697313161feebbb3aa7803862d} 
+CIRCULATING\+\_\+\+IN\+\_\+\+ROUNDABOUT&La voiture circule dans le rond-\/point \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOVING\_TO\_ENTRANCE@{MOVING\_TO\_ENTRANCE}!Voiture.h@{Voiture.h}}\index{Voiture.h@{Voiture.h}!MOVING\_TO\_ENTRANCE@{MOVING\_TO\_ENTRANCE}}}\Hypertarget{Voiture_8h_a044c7fa954a08e03ac63f789df693331af05f537d791bf4de00331863e9cea8a7}\label{Voiture_8h_a044c7fa954a08e03ac63f789df693331af05f537d791bf4de00331863e9cea8a7} 
+MOVING\+\_\+\+TO\+\_\+\+ENTRANCE&La voiture se déplace vers l\textquotesingle{}entrée d\textquotesingle{}un parking \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOVING\_TO\_SPOT@{MOVING\_TO\_SPOT}!Voiture.h@{Voiture.h}}\index{Voiture.h@{Voiture.h}!MOVING\_TO\_SPOT@{MOVING\_TO\_SPOT}}}\Hypertarget{Voiture_8h_a044c7fa954a08e03ac63f789df693331ab46ed9a8762e1ec1369b2ac4332f828f}\label{Voiture_8h_a044c7fa954a08e03ac63f789df693331ab46ed9a8762e1ec1369b2ac4332f828f} 
+MOVING\+\_\+\+TO\+\_\+\+SPOT&La voiture se déplace vers une place de parking \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PARKED@{PARKED}!Voiture.h@{Voiture.h}}\index{Voiture.h@{Voiture.h}!PARKED@{PARKED}}}\Hypertarget{Voiture_8h_a044c7fa954a08e03ac63f789df693331a02d01239fe51a796bd16763ffd9b4b1f}\label{Voiture_8h_a044c7fa954a08e03ac63f789df693331a02d01239fe51a796bd16763ffd9b4b1f} 
+PARKED&La voiture est stationnée \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LEAVING@{LEAVING}!Voiture.h@{Voiture.h}}\index{Voiture.h@{Voiture.h}!LEAVING@{LEAVING}}}\Hypertarget{Voiture_8h_a044c7fa954a08e03ac63f789df693331aa577b6ae24fb703fe74e7ad7363b052a}\label{Voiture_8h_a044c7fa954a08e03ac63f789df693331aa577b6ae24fb703fe74e7ad7363b052a} 
+LEAVING&La voiture quitte le parking \\
+\hline
+
+\end{DoxyEnumFields}

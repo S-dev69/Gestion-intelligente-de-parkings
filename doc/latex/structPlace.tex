@@ -2,6 +2,11 @@
 \hypertarget{structPlace}{}\label{structPlace}\index{Place@{Place}}
 
 
+Structure représentant une place avec ses caractéristiques.  
+
+
+
+
 {\ttfamily \#include $<$Place.\+h$>$}
 
 
@@ -12,23 +17,28 @@ Graphe de collaboration de Place\+:
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{structPlace_ab5ae86c31e3a4c91800fb396d38e7a2b}{Place}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em Constructeur par défaut de la structure \doxylink{structPlace}{Place}. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{structPlace_adda15a9a0130fe795f4c35e392217329}{Place}} (\mbox{\hyperlink{classPosition}{Position}} p, int lo, int la, bool da)
-\item 
+\begin{DoxyCompactList}\small\item\em Constructeur paramétré de la structure \doxylink{structPlace}{Place}. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{structPlace_a190a59c6249d3b30d7ecfa8babe411ff}{\texorpdfstring{$\sim$}{\string~}\+Place}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Destructeur de la structure \doxylink{structPlace}{Place}. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Attributs publics}
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{classPosition}{Position}} \mbox{\hyperlink{structPlace_a15c1e07707632af95bfccfb955fef716}{pos\+\_\+place}}
-\item 
+\begin{DoxyCompactList}\small\item\em \doxylink{classPosition}{Position} de la place. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{structPlace_afafa1bfbd73a6fd9efacdfcdb955b663}{longueur}}
-\item 
+\begin{DoxyCompactList}\small\item\em Longueur de la place (abscisse). \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{structPlace_a652e2569d6a4c4fab89ab6ce6b179050}{largeur}}
-\item 
+\begin{DoxyCompactList}\small\item\em Largeur de la place (ordonnée). \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{structPlace_ad4b75579bf7e68aeeddc501247063fdd}{dispo}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Indique si la place est disponible (true) ou occupée (false). \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Description détaillée}
+Structure représentant une place avec ses caractéristiques. 
+
+La structure \doxylink{structPlace}{Place} permet de stocker les informations relatives à une place, y compris sa position, ses dimensions (longueur et largeur) et son état de disponibilité. Elle permet de savoir si la place est occupée ou disponible. 
 
 \doxysubsection{Documentation des constructeurs et destructeur}
 \Hypertarget{structPlace_ab5ae86c31e3a4c91800fb396d38e7a2b}\label{structPlace_ab5ae86c31e3a4c91800fb396d38e7a2b} 
@@ -37,12 +47,38 @@ bool \mbox{\hyperlink{structPlace_ad4b75579bf7e68aeeddc501247063fdd}{dispo}}
 \doxysubsubsection{\texorpdfstring{Place()}{Place()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
 {\footnotesize\ttfamily Place\+::\+Place (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
 
-\Hypertarget{structPlace_adda15a9a0130fe795f4c35e392217329}\label{structPlace_adda15a9a0130fe795f4c35e392217329} 
+
+
+Constructeur par défaut de la structure \doxylink{structPlace}{Place}. 
+
+Ce constructeur initialise une place avec des valeurs par défaut \+:
+\begin{DoxyItemize}
+\item \doxylink{classPosition}{Position} initialisée à l\textquotesingle{}origine (selon la structure \doxylink{classPosition}{Position})
+\item Longueur et largeur à 0
+\item Disponibilité à false (place non disponible par défaut) 
+\end{DoxyItemize}\Hypertarget{structPlace_adda15a9a0130fe795f4c35e392217329}\label{structPlace_adda15a9a0130fe795f4c35e392217329} 
 \index{Place@{Place}!Place@{Place}}
 \index{Place@{Place}!Place@{Place}}
 \doxysubsubsection{\texorpdfstring{Place()}{Place()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
 {\footnotesize\ttfamily Place\+::\+Place (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPosition}{Position}}}]{p,  }\item[{int}]{lo,  }\item[{int}]{la,  }\item[{bool}]{da }\end{DoxyParamCaption})}
 
+
+
+Constructeur paramétré de la structure \doxylink{structPlace}{Place}. 
+
+Ce constructeur permet de créer une place en spécifiant sa position, ses dimensions et son état de disponibilité.
+
+
+\begin{DoxyParams}{Paramètres}
+{\em p} & \doxylink{classPosition}{Position} de la place, définie selon la structure \doxylink{classPosition}{Position}. \\
+\hline
+{\em lo} & Longueur de la place (abscisse). \\
+\hline
+{\em la} & Largeur de la place (ordonnée). \\
+\hline
+{\em da} & Disponibilité de la place (true si la place est disponible, false si elle est occupée). \\
+\hline
+\end{DoxyParams}
 \Hypertarget{structPlace_a190a59c6249d3b30d7ecfa8babe411ff}\label{structPlace_a190a59c6249d3b30d7ecfa8babe411ff} 
 \index{Place@{Place}!````~Place@{\texorpdfstring{$\sim$}{\string~}Place}}
 \index{````~Place@{\texorpdfstring{$\sim$}{\string~}Place}!Place@{Place}}
@@ -51,6 +87,10 @@ bool \mbox{\hyperlink{structPlace_ad4b75579bf7e68aeeddc501247063fdd}{dispo}}
 
 
 
+Destructeur de la structure \doxylink{structPlace}{Place}. 
+
+Le destructeur est utilisé pour détruire une instance de \doxylink{structPlace}{Place} et libérer les ressources associées si nécessaire. 
+
 \doxysubsection{Documentation des données membres}
 \Hypertarget{structPlace_ad4b75579bf7e68aeeddc501247063fdd}\label{structPlace_ad4b75579bf7e68aeeddc501247063fdd} 
 \index{Place@{Place}!dispo@{dispo}}
@@ -58,11 +98,19 @@ bool \mbox{\hyperlink{structPlace_ad4b75579bf7e68aeeddc501247063fdd}{dispo}}
 \doxysubsubsection{\texorpdfstring{dispo}{dispo}}
 {\footnotesize\ttfamily bool Place\+::dispo}
 
+
+
+Indique si la place est disponible (true) ou occupée (false). 
+
 \Hypertarget{structPlace_a652e2569d6a4c4fab89ab6ce6b179050}\label{structPlace_a652e2569d6a4c4fab89ab6ce6b179050} 
 \index{Place@{Place}!largeur@{largeur}}
 \index{largeur@{largeur}!Place@{Place}}
 \doxysubsubsection{\texorpdfstring{largeur}{largeur}}
 {\footnotesize\ttfamily int Place\+::largeur}
+
+
+
+Largeur de la place (ordonnée). 
 
 \Hypertarget{structPlace_afafa1bfbd73a6fd9efacdfcdb955b663}\label{structPlace_afafa1bfbd73a6fd9efacdfcdb955b663} 
 \index{Place@{Place}!longueur@{longueur}}
@@ -70,11 +118,19 @@ bool \mbox{\hyperlink{structPlace_ad4b75579bf7e68aeeddc501247063fdd}{dispo}}
 \doxysubsubsection{\texorpdfstring{longueur}{longueur}}
 {\footnotesize\ttfamily int Place\+::longueur}
 
+
+
+Longueur de la place (abscisse). 
+
 \Hypertarget{structPlace_a15c1e07707632af95bfccfb955fef716}\label{structPlace_a15c1e07707632af95bfccfb955fef716} 
 \index{Place@{Place}!pos\_place@{pos\_place}}
 \index{pos\_place@{pos\_place}!Place@{Place}}
 \doxysubsubsection{\texorpdfstring{pos\_place}{pos\_place}}
 {\footnotesize\ttfamily \mbox{\hyperlink{classPosition}{Position}} Place\+::pos\+\_\+place}
+
+
+
+\doxylink{classPosition}{Position} de la place. 
 
 
 

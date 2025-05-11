@@ -1,35 +1,45 @@
-// Position.cpp
 #include "Position.h"
 #include <iostream>
 #include <cassert>
 using namespace std;
 
-Position::Position() : px(0), py(0) {}
+Position::Position() : px(0), py(0) {
+    // Constructeur par défaut : initialise la position à (0, 0)
+}
 
-Position::Position(int x, int y) : px(x), py(y) {}  // Nouveau constructeur avec paramètres
+Position::Position(int x, int y) : px(x), py(y) {
+    // Constructeur avec paramètres : initialise la position avec les coordonnées spécifiées (x, y)
+}
 
 Position::~Position() {
+    // Destructeur : réinitialise les coordonnées px et py à 0
     px = 0;
     py = 0;
 }
 
 int Position::get_px() const {
+    // Accesseur pour la coordonnée x
     return px;
 }
 
 void Position::set_px(int x) {
+    // Mutateur pour définir la coordonnée x
     px = x;
 }
 
 int Position::get_py() const {
+    // Accesseur pour la coordonnée y
     return py;
 }
 
 void Position::set_py(int y) {
+    // Mutateur pour définir la coordonnée y
     py = y;
 }
 
 bool Position::operator!=(const Position& other) const {
+    // Surcharge de l'opérateur != pour comparer deux objets Position
+    // Retourne vrai si les coordonnées x ou y sont différentes
     return px != other.px || py != other.py;
 }
 

@@ -2,82 +2,125 @@
 \hypertarget{Voiture_8h_source}{}\label{Voiture_8h_source}\index{src/Voiture.h@{src/Voiture.h}}
 \mbox{\hyperlink{Voiture_8h}{Aller à la documentation de ce fichier.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ \_VOITURE}}
-\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ \_VOITURE}}
-\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <string.h>}}
-\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Date_8h}{Date.h}}"{}}}
-\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Position_8h}{Position.h}}"{}}}
-\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Parking_8h}{Parking.h}}"{}}}
-\DoxyCodeLine{00007\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structConducteur}{Conducteur}}\ \{}
-\DoxyCodeLine{00008\ }
-\DoxyCodeLine{00009\ \ \ \ \ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00010\ }
-\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{structConducteur_a252c7fc68f5d127d85a8e3229a825f54}{nom}};}
-\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{structConducteur_a72972043ae0ca3e5b15087611949a35b}{prenom}};}
-\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classDate}{Date}}\ \mbox{\hyperlink{structConducteur_ada6ce5d0b7e57b7261b7cddaa4c24919}{date\_naissance}};}
-\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structConducteur_a0e5b3c223e8519a70eddf047f422ebb6}{prix\_max\_reservation}};}
-\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structConducteur_ae4330c3676c3489f72c4f545ba4793c7}{solde}};}
-\DoxyCodeLine{00016\ }
-\DoxyCodeLine{00017\ \ \ \ \ private\ :}
-\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00020\ }
-\DoxyCodeLine{00021\ \};}
-\DoxyCodeLine{00022\ }
-\DoxyCodeLine{00023\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classVoiture}{Voiture}}\ \{}
-\DoxyCodeLine{00024\ }
-\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00026\ }
-\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_a0e0e08bef790db91206e23024ae0fe01}{deplacer}}(\mbox{\hyperlink{structRoute}{Route}}\ \&\ r,\ \mbox{\hyperlink{classParking}{Parking}}\ \&\ pi,\ \mbox{\hyperlink{structPlace}{Place}}\ \&\ pli);}
-\DoxyCodeLine{00028\ \ \ \ \ \textcolor{comment}{/*Precondition\ :\ aucune*/}}
-\DoxyCodeLine{00029\ \ \ \ \ \textcolor{comment}{/*Postcondition\ :\ la\ voiture\ peut\ se\ deplacer*/}}
-\DoxyCodeLine{00030\ }
-\DoxyCodeLine{00031\ \ \ \ \ \mbox{\hyperlink{classVoiture_a5bcf57fecc474ac7dba49ca67529e31b}{Voiture}}();}
-\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{/*Postcondition\ :\ constructeur\ de\ la\ voiture*/}}
-\DoxyCodeLine{00033\ }
-\DoxyCodeLine{00034\ \ \ \ \ \mbox{\hyperlink{classVoiture_afe85820a993b6908d0fdb524245e5133}{\string~Voiture}}();}
-\DoxyCodeLine{00035\ \ \ \ \ \textcolor{comment}{/*Postcondition\ :\ destructeur\ de\ la\ voiture*/}}
-\DoxyCodeLine{00036\ }
-\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_aa62de2a6b622fc7f8531de62719a30e1}{payer}}(\mbox{\hyperlink{classParking}{Parking}}\ \&p);}
-\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{/*Postcondition\ :\ payer\ le\ prix\ du\ parking*/}}
-\DoxyCodeLine{00039\ }
-\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classVoiture_ace07b1014e2fcffd25c8ec397ef707e2}{get\_marque}}();}
-\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{/*Postcondition:\ recuperer\ la\ marque*/}}
-\DoxyCodeLine{00042\ }
-\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_ab3e41c74c74d400cdb97020a3b808ff8}{set\_marque}}(\textcolor{keywordtype}{string}\ marque);}
-\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{/*Postcondition:\ saisir\ la\ marque*/}}
-\DoxyCodeLine{00045\ }
-\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classVoiture_a4e36b0780d50d8cbccba59bf92c14db5}{get\_modele}}();}
-\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{/*Postcondition:\ recuperer\ le\ modele*/}}
-\DoxyCodeLine{00048\ }
-\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_a8445168a06cea739861a1af1de816218}{set\_modele}}(\textcolor{keywordtype}{string}\ modele);}
-\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{/*Postcondition:\ saisir\ le\ modele*/}}
-\DoxyCodeLine{00051\ }
-\DoxyCodeLine{00052\ \ \ \ \ \mbox{\hyperlink{classPosition}{Position}}\ \mbox{\hyperlink{classVoiture_aebfb526c935f27cf232ce723e86727fb}{get\_position\_voiture}}();}
-\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{/*Postcondition:\ recuperer\ la\ position\_voiture*/}}
-\DoxyCodeLine{00054\ }
-\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_ab87d4d6380af7fd0fef9a4b0e611d25b}{set\_position\_voiture}}(\mbox{\hyperlink{classPosition}{Position}}\ position\_voiture);}
-\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{/*Postcondition:\ saisir\ la\ position\_voiture*/}}
-\DoxyCodeLine{00057\ }
-\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classVoiture_a5f6662dfced0c8c21c29725bdce03587}{get\_vitesse}}();}
-\DoxyCodeLine{00059\ \ \ \ \ \textcolor{comment}{/*Postcondition:\ recuperer\ \ la\ vitesse*/}}
-\DoxyCodeLine{00060\ }
-\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_a5777f888c03ab50f920745a3aec2d6f2}{set\_vitesse}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ vitesse);}
-\DoxyCodeLine{00062\ \ \ \ \ \textcolor{comment}{/*Postcondition:\ saisir\ la\ vitesse*/}}
-\DoxyCodeLine{00063\ }
-\DoxyCodeLine{00064\ }
-\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00066\ }
-\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structConducteur}{Conducteur}}\ conducteur\_voiture\ ;}
-\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ marque;}
-\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ modele;}
-\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classPosition}{Position}}\ position\_voiture;}
-\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ vitesse\ ;}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ VOITURE\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ VOITURE\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <SFML/Graphics.hpp>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Position_8h}{Position.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Parking_8h}{Parking.h}}"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Place_8h}{Place.h}}"{}}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331}{VoitureState}}\ \{}
+\DoxyCodeLine{00015\ \ \ \ \ \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331a131d66c15c072425e73d8fd5bccb322b}{MOVING\_TO\_ROAD}},\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331a9c3b78f3c9a378326abcbf9e1706d695}{APPROACHING\_ROUNDABOUT}},\ \ \ \ }
+\DoxyCodeLine{00017\ \ \ \ \ \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331a2f5b44697313161feebbb3aa7803862d}{CIRCULATING\_IN\_ROUNDABOUT}},\ }
+\DoxyCodeLine{00018\ \ \ \ \ \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331af05f537d791bf4de00331863e9cea8a7}{MOVING\_TO\_ENTRANCE}},\ \ \ \ \ \ \ }
+\DoxyCodeLine{00019\ \ \ \ \ \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331ab46ed9a8762e1ec1369b2ac4332f828f}{MOVING\_TO\_SPOT}},\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00020\ \ \ \ \ \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331a02d01239fe51a796bd16763ffd9b4b1f}{PARKED}},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00021\ \ \ \ \ \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331aa577b6ae24fb703fe74e7ad7363b052a}{LEAVING}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00022\ \};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{Voiture_8h_a871118a09520247c78a71ecd7b0abd58}{Orientation}}\ \{}
+\DoxyCodeLine{00029\ \ \ \ \ \mbox{\hyperlink{Voiture_8h_a871118a09520247c78a71ecd7b0abd58a4dd51ad73508d6fc83a502966779e48e}{HORIZONTAL}},\ }
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{Voiture_8h_a871118a09520247c78a71ecd7b0abd58a1a88641fcd39f2ed3e58a18526e97138}{VERTICAL}}\ \ \ \ }
+\DoxyCodeLine{00031\ \};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00037\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structConducteur}{Conducteur}}\ \{}
+\DoxyCodeLine{00038\ \ \ \ \ std::string\ \mbox{\hyperlink{structConducteur_a411987af047dab55f763969fb21f6000}{nom}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00039\ \ \ \ \ std::string\ \mbox{\hyperlink{structConducteur_aa17e75b7edb914b94bfbfddc0c980689}{prenom}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structConducteur_a0e5b3c223e8519a70eddf047f422ebb6}{prix\_max\_reservation}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structConducteur_ae4330c3676c3489f72c4f545ba4793c7}{solde}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00042\ \};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00048\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classVoiture}{Voiture}}\ \{}
+\DoxyCodeLine{00049\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00050\ \ \ \ \ \mbox{\hyperlink{structConducteur}{Conducteur}}\ conducteur\_voiture;\ \ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ vitesse;\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00052\ \ \ \ \ std::string\ marque;\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00053\ \ \ \ \ std::string\ modele;\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00054\ \ \ \ \ \mbox{\hyperlink{classPosition}{Position}}\ position\_voiture;\ \ \ \ \ \ }
+\DoxyCodeLine{00055\ \ \ \ \ \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331}{VoitureState}}\ state;\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00056\ \ \ \ \ \mbox{\hyperlink{classParking}{Parking}}*\ target\_parking;\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00057\ \ \ \ \ \mbox{\hyperlink{structPlace}{Place}}*\ target\_place;\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{int}\ parked\_timer;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00059\ \ \ \ \ sf::Color\ color;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00060\ \ \ \ \ \mbox{\hyperlink{Voiture_8h_a871118a09520247c78a71ecd7b0abd58}{Orientation}}\ orientation;\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{float}\ round\_about\_angle;\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{float}\ exit\_angle;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{int}\ movement\_step;\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{char}\ initial\_direction;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{float}\ angle;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00067\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00071\ \ \ \ \ \mbox{\hyperlink{classVoiture_a5bcf57fecc474ac7dba49ca67529e31b}{Voiture}}();}
 \DoxyCodeLine{00072\ }
-\DoxyCodeLine{00073\ }
-\DoxyCodeLine{00074\ }
-\DoxyCodeLine{00075\ \};}
-\DoxyCodeLine{00076\ }
-\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00076\ \ \ \ \ \mbox{\hyperlink{classVoiture_afe85820a993b6908d0fdb524245e5133}{\string~Voiture}}();}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_a744277455b77e8c5b5b1ccfdee960508}{deplacer\_voiture}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structRoute}{Route}}\&\ route,\ std::vector<Parking>\&\ parkings,\ std::vector<Place>\&\ places,\ std::vector<Voiture>\&\ voitures);}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classVoiture_adc8f3387e0104cec941287d647b6f72f}{negocier\_avec\_parking}}(\mbox{\hyperlink{classParking}{Parking}}*\ parking,\ std::vector<Parking>\&\ parkings,\ std::vector<Place>\&\ places);}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classVoiture_a07e6e62cb3477b473a681006c10daa21}{find\_nearest\_roady}}(\textcolor{keywordtype}{float}\ placey,\ \mbox{\hyperlink{classParking}{Parking}}*\ parking);}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_aa62de2a6b622fc7f8531de62719a30e1}{payer}}(\mbox{\hyperlink{classParking}{Parking}}\ \&p);}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_aad36614d3705bd19501cbe0b7b07250e}{quitter\_parking}}(\mbox{\hyperlink{classParking}{Parking}}\ \&pi,\ \mbox{\hyperlink{structPlace}{Place}}\ \&pli);}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00127\ \ \ \ \ std::string\ \mbox{\hyperlink{classVoiture_a9676ddafd81828c054688cd56abbcc22}{get\_marque}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_a0b670acf3df26a0612e4617bdc3ceeda}{set\_marque}}(std::string\ m);}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00141\ \ \ \ \ std::string\ \mbox{\hyperlink{classVoiture_aa2b99e9b6396bb0652d81eaf49de9129}{get\_modele}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_af3da965ea6e836bcb5e991420090bdbd}{set\_modele}}(std::string\ mdl);}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00155\ \ \ \ \ \mbox{\hyperlink{classPosition}{Position}}\ \mbox{\hyperlink{classVoiture_a1072733e76427bd820a492faf4b45e51}{get\_position\_voiture}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00156\ }
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_aa0b1f483c070fe3361e1c24d01efb138}{set\_position\_voiture}}(\mbox{\hyperlink{classPosition}{Position}}\ pv);}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classVoiture_a240899333e147049be36e12c8a9437b5}{get\_vitesse}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_afddafe1b720825cc8416c6f8bedacd02}{set\_vitesse}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ v);}
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_a06d8bb4601c5eeccfb81a77831d11c01}{set\_target\_parking}}(\mbox{\hyperlink{classParking}{Parking}}*\ p);}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00190\ \ \ \ \ \mbox{\hyperlink{classParking}{Parking}}*\ \mbox{\hyperlink{classVoiture_ae97bd82860932ec54d45ea34973c81a5}{get\_target\_parking}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00197\ \ \ \ \ sf::Color\ \mbox{\hyperlink{classVoiture_ac40b6b0ef2013e763048ad6e84fb20fb}{get\_color}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00204\ \ \ \ \ \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331}{VoitureState}}\ \mbox{\hyperlink{classVoiture_a80e30653e17a37046ee0c3241694172e}{get\_state}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00211\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_a6ec899146dcf46339e27c8315e01dc77}{set\_state}}(\mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331}{VoitureState}}\ s);}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00218\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_a65ecf8258c80414a608bf377a71886bd}{set\_target\_place}}(\mbox{\hyperlink{structPlace}{Place}}*\ p);}
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00225\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classVoiture_a485576d92c080f34f2e67109ba0453ca}{get\_parked\_timer}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00226\ }
+\DoxyCodeLine{00230\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_a13a937bba0c08026ceaaf9f6b474e1f2}{increment\_parked\_timer}}();}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00235\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_ab9d29a7ed507f5873859b1c61596072c}{reset\_parked\_timer}}();}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00242\ \ \ \ \ std::string\ \mbox{\hyperlink{classVoiture_aecb4b80a019e990a4e09c4c3e365569e}{get\_nom}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00243\ }
+\DoxyCodeLine{00249\ \ \ \ \ std::string\ \mbox{\hyperlink{classVoiture_ac2f98b297bc30aede391fd0404d2d7ba}{get\_prenom}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00250\ }
+\DoxyCodeLine{00256\ \ \ \ \ \mbox{\hyperlink{Voiture_8h_a871118a09520247c78a71ecd7b0abd58}{Orientation}}\ \mbox{\hyperlink{classVoiture_a0f78c157108f3a14de9e70fdb33ae5dd}{get\_orientation}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00257\ }
+\DoxyCodeLine{00263\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_a2f0e9b33826692a5628be0ae4e17f9bd}{set\_orientation}}(\mbox{\hyperlink{Voiture_8h_a871118a09520247c78a71ecd7b0abd58}{Orientation}}\ o);}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_aa3f09dc7acdb82c83df8b3eb5888a2fb}{set\_initial\_direction}}(\textcolor{keywordtype}{char}\ dir);}
+\DoxyCodeLine{00271\ }
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{classVoiture_a83dfce167d616ca4bdbe1bc650f78deb}{get\_initial\_direction}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00278\ }
+\DoxyCodeLine{00284\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classVoiture_ae6b06eca82b7bef12fa315abc42359af}{get\_angle}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00291\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_a1fd7510bccaa393faa53eaab71178030}{set\_angle}}(\textcolor{keywordtype}{float}\ a);}
+\DoxyCodeLine{00292\ }
+\DoxyCodeLine{00298\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classVoiture_a6465be01002dbe0723b851a63b2b32b1}{get\_round\_about\_angle}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00303\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classVoiture_ae3ab60cebdba060e9c63ccf0ed4bb7c5}{test\_regression}}();}
+\DoxyCodeLine{00304\ \};}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00306\ \textcolor{preprocessor}{\#endif}}
 
 \end{DoxyCode}

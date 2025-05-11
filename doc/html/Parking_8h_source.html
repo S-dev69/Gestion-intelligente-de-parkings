@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Intelligente De Parkings:  Fichier source de src/Parking.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Intelligente De Parkings<span id="projectnumber">&#160;12304025_12306697_12308245</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">Parking.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="Parking_8h.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef PARKING_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define PARKING_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="Place_8h.html">Place.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="Position_8h.html">Position.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="Route_8h.html">Route.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="foldopen" id="foldopen00013" data-start="{" data-end="};">
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="classParking.html">   13</a></span><span class="keyword">class </span><a class="code hl_class" href="classParking.html">Parking</a> {</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keywordtype">int</span> dimx, dimy; </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keywordtype">float</span> prix_park; </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keywordtype">int</span> id_park; </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <a class="code hl_struct" href="structPlace.html">Place</a>* tab; </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordtype">bool</span> est_plein; </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordtype">int</span> nb_place_libre; </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <a class="code hl_struct" href="structRoute.html">Route</a> route_park; </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <a class="code hl_class" href="classPosition.html">Position</a> position_originale; </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    std::vector&lt;Route&gt; internal_roads; </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <a class="code hl_class" href="classPosition.html">Position</a> entrance; </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <a class="code hl_class" href="classPosition.html">Position</a> exit; </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <a class="code hl_function" href="classParking.html#ac086edc07a4a5930e29f61f8b97a8875">Parking</a>();</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_function" href="classParking.html#aba04e48c6e34ae0c1eaee8f3d670e8fb">~Parking</a>();</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <a class="code hl_function" href="classParking.html#ac086edc07a4a5930e29f61f8b97a8875">Parking</a>(<span class="keyword">const</span> <a class="code hl_class" href="classParking.html">Parking</a>&amp; other);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_function" href="classParking.html#ac086edc07a4a5930e29f61f8b97a8875">Parking</a>(<a class="code hl_class" href="classParking.html">Parking</a>&amp;&amp; other) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <a class="code hl_class" href="classParking.html">Parking</a>&amp; <a class="code hl_function" href="classParking.html#abef38bbea884140e8d714e6c44b94067">operator=</a>(<span class="keyword">const</span> <a class="code hl_class" href="classParking.html">Parking</a>&amp; other);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <a class="code hl_class" href="classParking.html">Parking</a>&amp; <a class="code hl_function" href="classParking.html#abef38bbea884140e8d714e6c44b94067">operator=</a>(<a class="code hl_class" href="classParking.html">Parking</a>&amp;&amp; other) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classParking.html#ac578ab22f3f2cc3bed0fdb4d5570923a">affecter_tableau</a>(<span class="keywordtype">int</span> taille);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keyword">const</span> std::vector&lt;Route&gt;&amp; <a class="code hl_function" href="classParking.html#afb8a780ec78ecf9c77e6593474ad1a5f">get_internal_roads</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classParking.html#acba51f56df0b87d854d3ae37e641c24d">add_internal_road</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structRoute.html">Route</a>&amp; road);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <a class="code hl_class" href="classPosition.html">Position</a> <a class="code hl_function" href="classParking.html#a4c29ecb5c7f9a0ff3da583ae614d14d5">get_exit</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classParking.html#a66bdd7c4633fd712b4dde48c1f6c9b6d">set_exit</a>(<a class="code hl_class" href="classPosition.html">Position</a> e);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="classParking.html#a4ad2a92817b47041e84b2e9e32e0d8c1">get_dimx</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classParking.html#a1979c7422e6f666c208e8a73acd5b884">set_dimx</a>(<span class="keywordtype">int</span> x);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="classParking.html#a819c4c90931516ba848ad0d13631aff1">get_dimy</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classParking.html#af21e16feaf400b1130d53a023e0bfa3f">set_dimy</a>(<span class="keywordtype">int</span> y);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <a class="code hl_class" href="classPosition.html">Position</a> <a class="code hl_function" href="classParking.html#a8e282e5cce9ba556edf2973d1b8a6350">get_position</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classParking.html#a12727277a348efedf9ff8330929fff0b">set_position</a>(<a class="code hl_class" href="classPosition.html">Position</a> p);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="classParking.html#a0b358df31b9dd1a98fdbfb3a876e348a">get_prix</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classParking.html#a60b6942914746fcb5e846f7b64ce03d2">set_prix</a>(<span class="keywordtype">float</span> prix_propose);</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="classParking.html#aa626867517e06ad0a966d96f5177306a">get_id_park</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classParking.html#a3696a819bcdd824b1f4d357d6e3674f7">set_id_park</a>(<span class="keywordtype">int</span> identif);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <a class="code hl_struct" href="structPlace.html">Place</a> <a class="code hl_function" href="classParking.html#a67da3ac0726285c9c2583ccaccad9701">get_Place</a>(<span class="keywordtype">int</span> x) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classParking.html#a41e0eaf9dc3237e1c5af9cb2ff729a51">set_Place</a>(<span class="keywordtype">int</span> x, <a class="code hl_struct" href="structPlace.html">Place</a> p);</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classParking.html#a09e93df34bc01ca1099234e22c1af355">get_est_plein</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span> </div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classParking.html#a0f00a28a9b2a4ee06abcbfe92ca43926">set_est_plein</a>(<span class="keywordtype">bool</span> libre);</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> </div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="classParking.html#aaa0420c7cbe63a66dcb262b296012f02">get_nb_place_libre</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classParking.html#aa43279dd2a38292d6e601dc2208292be">set_nb_place_libre</a>(<span class="keywordtype">int</span> nb_place);</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span> </div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <a class="code hl_struct" href="structRoute.html">Route</a> <a class="code hl_function" href="classParking.html#ab551478cb3cf1592e833c021994c4210">get_route_park</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> </div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classParking.html#a3bc430b558c29f47d47689aa5f37f11e">set_route_park</a>(<a class="code hl_struct" href="structRoute.html">Route</a> r);</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classParking.html#ad7f7e9fcbcb538065f46c13add6fd287">set_entrance</a>(<a class="code hl_class" href="classPosition.html">Position</a> e);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> </div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    <a class="code hl_class" href="classPosition.html">Position</a> <a class="code hl_function" href="classParking.html#ab729a5e3c49a9759b33c2ca927c8a50d">get_entrance</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classParking.html#a99b2f596a4f1e4b5b89c0a7fc6654942">test_regression</a>();</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>};</div>
+</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span> </div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aPlace_8h_html"><div class="ttname"><a href="Place_8h.html">Place.h</a></div><div class="ttdoc">Définition de la structure Place représentant une place avec une position, des dimensions et une disp...</div></div>
+<div class="ttc" id="aPosition_8h_html"><div class="ttname"><a href="Position_8h.html">Position.h</a></div><div class="ttdoc">Définition de la classe Position représentant une position dans un espace 2D.</div></div>
+<div class="ttc" id="aRoute_8h_html"><div class="ttname"><a href="Route_8h.html">Route.h</a></div><div class="ttdoc">Définition de la structure Route représentant une route avec une position, des dimensions et un sens.</div></div>
+<div class="ttc" id="aclassParking_html"><div class="ttname"><a href="classParking.html">Parking</a></div><div class="ttdoc">Représente un parking, avec ses places, ses routes internes, ses entrées et sorties.</div><div class="ttdef"><b>Definition</b> Parking.h:13</div></div>
+<div class="ttc" id="aclassParking_html_a09e93df34bc01ca1099234e22c1af355"><div class="ttname"><a href="classParking.html#a09e93df34bc01ca1099234e22c1af355">Parking::get_est_plein</a></div><div class="ttdeci">bool get_est_plein() const</div><div class="ttdoc">Vérifie si le parking est plein.</div><div class="ttdef"><b>Definition</b> Parking.cpp:186</div></div>
+<div class="ttc" id="aclassParking_html_a0b358df31b9dd1a98fdbfb3a876e348a"><div class="ttname"><a href="classParking.html#a0b358df31b9dd1a98fdbfb3a876e348a">Parking::get_prix</a></div><div class="ttdeci">float get_prix() const</div><div class="ttdoc">Récupère le prix du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:155</div></div>
+<div class="ttc" id="aclassParking_html_a0f00a28a9b2a4ee06abcbfe92ca43926"><div class="ttname"><a href="classParking.html#a0f00a28a9b2a4ee06abcbfe92ca43926">Parking::set_est_plein</a></div><div class="ttdeci">void set_est_plein(bool libre)</div><div class="ttdoc">Définit si le parking est plein ou non.</div><div class="ttdef"><b>Definition</b> Parking.cpp:189</div></div>
+<div class="ttc" id="aclassParking_html_a12727277a348efedf9ff8330929fff0b"><div class="ttname"><a href="classParking.html#a12727277a348efedf9ff8330929fff0b">Parking::set_position</a></div><div class="ttdeci">void set_position(Position p)</div><div class="ttdoc">Définit la position du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:152</div></div>
+<div class="ttc" id="aclassParking_html_a1979c7422e6f666c208e8a73acd5b884"><div class="ttname"><a href="classParking.html#a1979c7422e6f666c208e8a73acd5b884">Parking::set_dimx</a></div><div class="ttdeci">void set_dimx(int x)</div><div class="ttdoc">Définit la dimension en X (largeur) du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:140</div></div>
+<div class="ttc" id="aclassParking_html_a3696a819bcdd824b1f4d357d6e3674f7"><div class="ttname"><a href="classParking.html#a3696a819bcdd824b1f4d357d6e3674f7">Parking::set_id_park</a></div><div class="ttdeci">void set_id_park(int identif)</div><div class="ttdoc">Définit l'identifiant du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:164</div></div>
+<div class="ttc" id="aclassParking_html_a3bc430b558c29f47d47689aa5f37f11e"><div class="ttname"><a href="classParking.html#a3bc430b558c29f47d47689aa5f37f11e">Parking::set_route_park</a></div><div class="ttdeci">void set_route_park(Route r)</div><div class="ttdoc">Définit la route principale du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:198</div></div>
+<div class="ttc" id="aclassParking_html_a41e0eaf9dc3237e1c5af9cb2ff729a51"><div class="ttname"><a href="classParking.html#a41e0eaf9dc3237e1c5af9cb2ff729a51">Parking::set_Place</a></div><div class="ttdeci">void set_Place(int x, Place p)</div><div class="ttdoc">Définit la place de parking à un indice donné.</div><div class="ttdef"><b>Definition</b> Parking.cpp:178</div></div>
+<div class="ttc" id="aclassParking_html_a4ad2a92817b47041e84b2e9e32e0d8c1"><div class="ttname"><a href="classParking.html#a4ad2a92817b47041e84b2e9e32e0d8c1">Parking::get_dimx</a></div><div class="ttdeci">int get_dimx() const</div><div class="ttdoc">Récupère la dimension en X (largeur) du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:137</div></div>
+<div class="ttc" id="aclassParking_html_a4c29ecb5c7f9a0ff3da583ae614d14d5"><div class="ttname"><a href="classParking.html#a4c29ecb5c7f9a0ff3da583ae614d14d5">Parking::get_exit</a></div><div class="ttdeci">Position get_exit() const</div><div class="ttdoc">Récupère la position de la sortie du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:132</div></div>
+<div class="ttc" id="aclassParking_html_a60b6942914746fcb5e846f7b64ce03d2"><div class="ttname"><a href="classParking.html#a60b6942914746fcb5e846f7b64ce03d2">Parking::set_prix</a></div><div class="ttdeci">void set_prix(float prix_propose)</div><div class="ttdoc">Définit le prix du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:158</div></div>
+<div class="ttc" id="aclassParking_html_a66bdd7c4633fd712b4dde48c1f6c9b6d"><div class="ttname"><a href="classParking.html#a66bdd7c4633fd712b4dde48c1f6c9b6d">Parking::set_exit</a></div><div class="ttdeci">void set_exit(Position e)</div><div class="ttdoc">Définit la position de la sortie du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:127</div></div>
+<div class="ttc" id="aclassParking_html_a67da3ac0726285c9c2583ccaccad9701"><div class="ttname"><a href="classParking.html#a67da3ac0726285c9c2583ccaccad9701">Parking::get_Place</a></div><div class="ttdeci">Place get_Place(int x) const</div><div class="ttdoc">Récupère la place de parking à un indice donné.</div><div class="ttdef"><b>Definition</b> Parking.cpp:169</div></div>
+<div class="ttc" id="aclassParking_html_a819c4c90931516ba848ad0d13631aff1"><div class="ttname"><a href="classParking.html#a819c4c90931516ba848ad0d13631aff1">Parking::get_dimy</a></div><div class="ttdeci">int get_dimy() const</div><div class="ttdoc">Récupère la dimension en Y (hauteur) du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:143</div></div>
+<div class="ttc" id="aclassParking_html_a8e282e5cce9ba556edf2973d1b8a6350"><div class="ttname"><a href="classParking.html#a8e282e5cce9ba556edf2973d1b8a6350">Parking::get_position</a></div><div class="ttdeci">Position get_position() const</div><div class="ttdoc">Récupère la position du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:149</div></div>
+<div class="ttc" id="aclassParking_html_a99b2f596a4f1e4b5b89c0a7fc6654942"><div class="ttname"><a href="classParking.html#a99b2f596a4f1e4b5b89c0a7fc6654942">Parking::test_regression</a></div><div class="ttdeci">void test_regression()</div><div class="ttdoc">Méthode de test pour vérifier le bon fonctionnement du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:207</div></div>
+<div class="ttc" id="aclassParking_html_aa43279dd2a38292d6e601dc2208292be"><div class="ttname"><a href="classParking.html#aa43279dd2a38292d6e601dc2208292be">Parking::set_nb_place_libre</a></div><div class="ttdeci">void set_nb_place_libre(int nb_place)</div><div class="ttdoc">Définit le nombre de places libres dans le parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:110</div></div>
+<div class="ttc" id="aclassParking_html_aa626867517e06ad0a966d96f5177306a"><div class="ttname"><a href="classParking.html#aa626867517e06ad0a966d96f5177306a">Parking::get_id_park</a></div><div class="ttdeci">int get_id_park() const</div><div class="ttdoc">Récupère l'identifiant du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:161</div></div>
+<div class="ttc" id="aclassParking_html_aaa0420c7cbe63a66dcb262b296012f02"><div class="ttname"><a href="classParking.html#aaa0420c7cbe63a66dcb262b296012f02">Parking::get_nb_place_libre</a></div><div class="ttdeci">int get_nb_place_libre() const</div><div class="ttdoc">Récupère le nombre de places libres dans le parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:192</div></div>
+<div class="ttc" id="aclassParking_html_ab551478cb3cf1592e833c021994c4210"><div class="ttname"><a href="classParking.html#ab551478cb3cf1592e833c021994c4210">Parking::get_route_park</a></div><div class="ttdeci">Route get_route_park() const</div><div class="ttdoc">Récupère la route principale du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:195</div></div>
+<div class="ttc" id="aclassParking_html_ab729a5e3c49a9759b33c2ca927c8a50d"><div class="ttname"><a href="classParking.html#ab729a5e3c49a9759b33c2ca927c8a50d">Parking::get_entrance</a></div><div class="ttdeci">Position get_entrance() const</div><div class="ttdoc">Récupère la position de l'entrée du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:204</div></div>
+<div class="ttc" id="aclassParking_html_aba04e48c6e34ae0c1eaee8f3d670e8fb"><div class="ttname"><a href="classParking.html#aba04e48c6e34ae0c1eaee8f3d670e8fb">Parking::~Parking</a></div><div class="ttdeci">~Parking()</div><div class="ttdoc">Destructeur du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:10</div></div>
+<div class="ttc" id="aclassParking_html_abef38bbea884140e8d714e6c44b94067"><div class="ttname"><a href="classParking.html#abef38bbea884140e8d714e6c44b94067">Parking::operator=</a></div><div class="ttdeci">Parking &amp; operator=(const Parking &amp;other)</div><div class="ttdoc">Opérateur d'affectation par copie.</div><div class="ttdef"><b>Definition</b> Parking.cpp:44</div></div>
+<div class="ttc" id="aclassParking_html_ac086edc07a4a5930e29f61f8b97a8875"><div class="ttname"><a href="classParking.html#ac086edc07a4a5930e29f61f8b97a8875">Parking::Parking</a></div><div class="ttdeci">Parking()</div><div class="ttdoc">Constructeur par défaut du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:6</div></div>
+<div class="ttc" id="aclassParking_html_ac578ab22f3f2cc3bed0fdb4d5570923a"><div class="ttname"><a href="classParking.html#ac578ab22f3f2cc3bed0fdb4d5570923a">Parking::affecter_tableau</a></div><div class="ttdeci">void affecter_tableau(int taille)</div><div class="ttdoc">Affecte un tableau de places de parking à la classe.</div><div class="ttdef"><b>Definition</b> Parking.cpp:97</div></div>
+<div class="ttc" id="aclassParking_html_acba51f56df0b87d854d3ae37e641c24d"><div class="ttname"><a href="classParking.html#acba51f56df0b87d854d3ae37e641c24d">Parking::add_internal_road</a></div><div class="ttdeci">void add_internal_road(const Route &amp;road)</div><div class="ttdoc">Ajoute une route interne au parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:122</div></div>
+<div class="ttc" id="aclassParking_html_ad7f7e9fcbcb538065f46c13add6fd287"><div class="ttname"><a href="classParking.html#ad7f7e9fcbcb538065f46c13add6fd287">Parking::set_entrance</a></div><div class="ttdeci">void set_entrance(Position e)</div><div class="ttdoc">Définit la position de l'entrée du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:201</div></div>
+<div class="ttc" id="aclassParking_html_af21e16feaf400b1130d53a023e0bfa3f"><div class="ttname"><a href="classParking.html#af21e16feaf400b1130d53a023e0bfa3f">Parking::set_dimy</a></div><div class="ttdeci">void set_dimy(int y)</div><div class="ttdoc">Définit la dimension en Y (hauteur) du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:146</div></div>
+<div class="ttc" id="aclassParking_html_afb8a780ec78ecf9c77e6593474ad1a5f"><div class="ttname"><a href="classParking.html#afb8a780ec78ecf9c77e6593474ad1a5f">Parking::get_internal_roads</a></div><div class="ttdeci">const std::vector&lt; Route &gt; &amp; get_internal_roads() const</div><div class="ttdoc">Récupère les routes internes du parking.</div><div class="ttdef"><b>Definition</b> Parking.cpp:117</div></div>
+<div class="ttc" id="aclassPosition_html"><div class="ttname"><a href="classPosition.html">Position</a></div><div class="ttdoc">Classe représentant une position dans un espace 2D.</div><div class="ttdef"><b>Definition</b> Position.h:20</div></div>
+<div class="ttc" id="astructPlace_html"><div class="ttname"><a href="structPlace.html">Place</a></div><div class="ttdoc">Structure représentant une place avec ses caractéristiques.</div><div class="ttdef"><b>Definition</b> Place.h:22</div></div>
+<div class="ttc" id="astructRoute_html"><div class="ttname"><a href="structRoute.html">Route</a></div><div class="ttdoc">Structure représentant une route avec ses caractéristiques.</div><div class="ttdef"><b>Definition</b> Route.h:22</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

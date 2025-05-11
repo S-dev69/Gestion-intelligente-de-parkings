@@ -2,36 +2,88 @@
 \hypertarget{classVoiture}{}\label{classVoiture}\index{Voiture@{Voiture}}
 
 
+Classe représentant une voiture dans un système de gestion de parking et de circulation.  
+
+
+
+
 {\ttfamily \#include $<$Voiture.\+h$>$}
 
 \doxysubsubsection*{Fonctions membres publiques}
 \begin{DoxyCompactItemize}
 \item 
-void \mbox{\hyperlink{classVoiture_a0e0e08bef790db91206e23024ae0fe01}{deplacer}} (\mbox{\hyperlink{structRoute}{Route}} \&r, \mbox{\hyperlink{classParking}{Parking}} \&pi, \mbox{\hyperlink{structPlace}{Place}} \&pli)
-\item 
 \mbox{\hyperlink{classVoiture_a5bcf57fecc474ac7dba49ca67529e31b}{Voiture}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em Constructeur par défaut de la classe \doxylink{classVoiture}{Voiture}. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classVoiture_afe85820a993b6908d0fdb524245e5133}{\texorpdfstring{$\sim$}{\string~}\+Voiture}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em Destructeur de la classe \doxylink{classVoiture}{Voiture}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_a744277455b77e8c5b5b1ccfdee960508}{deplacer\+\_\+voiture}} (const \mbox{\hyperlink{structRoute}{Route}} \&route, std\+::vector$<$ \mbox{\hyperlink{classParking}{Parking}} $>$ \&parkings, std\+::vector$<$ \mbox{\hyperlink{structPlace}{Place}} $>$ \&places, std\+::vector$<$ \mbox{\hyperlink{classVoiture}{Voiture}} $>$ \&voitures)
+\begin{DoxyCompactList}\small\item\em Déplace la voiture selon la route, les parkings et les places disponibles. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classVoiture_adc8f3387e0104cec941287d647b6f72f}{negocier\+\_\+avec\+\_\+parking}} (\mbox{\hyperlink{classParking}{Parking}} \texorpdfstring{$\ast$}{*}parking, std\+::vector$<$ \mbox{\hyperlink{classParking}{Parking}} $>$ \&parkings, std\+::vector$<$ \mbox{\hyperlink{structPlace}{Place}} $>$ \&places)
+\begin{DoxyCompactList}\small\item\em Négocie avec le parking pour réserver une place. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classVoiture_a07e6e62cb3477b473a681006c10daa21}{find\+\_\+nearest\+\_\+roady}} (float placey, \mbox{\hyperlink{classParking}{Parking}} \texorpdfstring{$\ast$}{*}parking)
+\begin{DoxyCompactList}\small\item\em Trouve la route la plus proche d\textquotesingle{}une place de parking. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classVoiture_aa62de2a6b622fc7f8531de62719a30e1}{payer}} (\mbox{\hyperlink{classParking}{Parking}} \&p)
-\item 
-string \mbox{\hyperlink{classVoiture_ace07b1014e2fcffd25c8ec397ef707e2}{get\+\_\+marque}} ()
-\item 
-void \mbox{\hyperlink{classVoiture_ab3e41c74c74d400cdb97020a3b808ff8}{set\+\_\+marque}} (string marque)
-\item 
-string \mbox{\hyperlink{classVoiture_a4e36b0780d50d8cbccba59bf92c14db5}{get\+\_\+modele}} ()
-\item 
-void \mbox{\hyperlink{classVoiture_a8445168a06cea739861a1af1de816218}{set\+\_\+modele}} (string modele)
-\item 
-\mbox{\hyperlink{classPosition}{Position}} \mbox{\hyperlink{classVoiture_aebfb526c935f27cf232ce723e86727fb}{get\+\_\+position\+\_\+voiture}} ()
-\item 
-void \mbox{\hyperlink{classVoiture_ab87d4d6380af7fd0fef9a4b0e611d25b}{set\+\_\+position\+\_\+voiture}} (\mbox{\hyperlink{classPosition}{Position}} position\+\_\+voiture)
-\item 
-unsigned int \mbox{\hyperlink{classVoiture_a5f6662dfced0c8c21c29725bdce03587}{get\+\_\+vitesse}} ()
-\item 
-void \mbox{\hyperlink{classVoiture_a5777f888c03ab50f920745a3aec2d6f2}{set\+\_\+vitesse}} (unsigned int vitesse)
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Effectue le paiement pour le stationnement. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_aad36614d3705bd19501cbe0b7b07250e}{quitter\+\_\+parking}} (\mbox{\hyperlink{classParking}{Parking}} \&pi, \mbox{\hyperlink{structPlace}{Place}} \&pli)
+\begin{DoxyCompactList}\small\item\em Quitte le parking et la place associée. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classVoiture_a9676ddafd81828c054688cd56abbcc22}{get\+\_\+marque}} () const
+\begin{DoxyCompactList}\small\item\em Récupère la marque de la voiture. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_a0b670acf3df26a0612e4617bdc3ceeda}{set\+\_\+marque}} (std\+::string m)
+\begin{DoxyCompactList}\small\item\em Modifie la marque de la voiture. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classVoiture_aa2b99e9b6396bb0652d81eaf49de9129}{get\+\_\+modele}} () const
+\begin{DoxyCompactList}\small\item\em Récupère le modèle de la voiture. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_af3da965ea6e836bcb5e991420090bdbd}{set\+\_\+modele}} (std\+::string mdl)
+\begin{DoxyCompactList}\small\item\em Modifie le modèle de la voiture. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classPosition}{Position}} \mbox{\hyperlink{classVoiture_a1072733e76427bd820a492faf4b45e51}{get\+\_\+position\+\_\+voiture}} () const
+\begin{DoxyCompactList}\small\item\em Récupère la position actuelle de la voiture. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_aa0b1f483c070fe3361e1c24d01efb138}{set\+\_\+position\+\_\+voiture}} (\mbox{\hyperlink{classPosition}{Position}} pv)
+\begin{DoxyCompactList}\small\item\em Modifie la position de la voiture. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{classVoiture_a240899333e147049be36e12c8a9437b5}{get\+\_\+vitesse}} () const
+\begin{DoxyCompactList}\small\item\em Récupère la vitesse de la voiture. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_afddafe1b720825cc8416c6f8bedacd02}{set\+\_\+vitesse}} (unsigned int v)
+\begin{DoxyCompactList}\small\item\em Modifie la vitesse de la voiture. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_a06d8bb4601c5eeccfb81a77831d11c01}{set\+\_\+target\+\_\+parking}} (\mbox{\hyperlink{classParking}{Parking}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Définit le parking ciblé par la voiture. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classParking}{Parking}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classVoiture_ae97bd82860932ec54d45ea34973c81a5}{get\+\_\+target\+\_\+parking}} () const
+\begin{DoxyCompactList}\small\item\em Récupère le parking ciblé par la voiture. \end{DoxyCompactList}\item 
+sf\+::\+Color \mbox{\hyperlink{classVoiture_ac40b6b0ef2013e763048ad6e84fb20fb}{get\+\_\+color}} () const
+\begin{DoxyCompactList}\small\item\em Récupère la couleur de la voiture. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331}{Voiture\+State}} \mbox{\hyperlink{classVoiture_a80e30653e17a37046ee0c3241694172e}{get\+\_\+state}} () const
+\begin{DoxyCompactList}\small\item\em Récupère l\textquotesingle{}état actuel de la voiture. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_a6ec899146dcf46339e27c8315e01dc77}{set\+\_\+state}} (\mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331}{Voiture\+State}} s)
+\begin{DoxyCompactList}\small\item\em Modifie l\textquotesingle{}état de la voiture. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_a65ecf8258c80414a608bf377a71886bd}{set\+\_\+target\+\_\+place}} (\mbox{\hyperlink{structPlace}{Place}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Définit la place ciblée par la voiture. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classVoiture_a485576d92c080f34f2e67109ba0453ca}{get\+\_\+parked\+\_\+timer}} () const
+\begin{DoxyCompactList}\small\item\em Récupère le timer de stationnement. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_a13a937bba0c08026ceaaf9f6b474e1f2}{increment\+\_\+parked\+\_\+timer}} ()
+\begin{DoxyCompactList}\small\item\em Incrémente le timer de stationnement. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_ab9d29a7ed507f5873859b1c61596072c}{reset\+\_\+parked\+\_\+timer}} ()
+\begin{DoxyCompactList}\small\item\em Réinitialise le timer de stationnement. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classVoiture_aecb4b80a019e990a4e09c4c3e365569e}{get\+\_\+nom}} () const
+\begin{DoxyCompactList}\small\item\em Récupère le nom du conducteur. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classVoiture_ac2f98b297bc30aede391fd0404d2d7ba}{get\+\_\+prenom}} () const
+\begin{DoxyCompactList}\small\item\em Récupère le prénom du conducteur. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{Voiture_8h_a871118a09520247c78a71ecd7b0abd58}{Orientation}} \mbox{\hyperlink{classVoiture_a0f78c157108f3a14de9e70fdb33ae5dd}{get\+\_\+orientation}} () const
+\begin{DoxyCompactList}\small\item\em Récupère l\textquotesingle{}orientation de la voiture. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_a2f0e9b33826692a5628be0ae4e17f9bd}{set\+\_\+orientation}} (\mbox{\hyperlink{Voiture_8h_a871118a09520247c78a71ecd7b0abd58}{Orientation}} o)
+\begin{DoxyCompactList}\small\item\em Modifie l\textquotesingle{}orientation de la voiture. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_aa3f09dc7acdb82c83df8b3eb5888a2fb}{set\+\_\+initial\+\_\+direction}} (char dir)
+\begin{DoxyCompactList}\small\item\em Définit la direction initiale de la voiture. \end{DoxyCompactList}\item 
+char \mbox{\hyperlink{classVoiture_a83dfce167d616ca4bdbe1bc650f78deb}{get\+\_\+initial\+\_\+direction}} () const
+\begin{DoxyCompactList}\small\item\em Récupère la direction initiale de la voiture. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classVoiture_ae6b06eca82b7bef12fa315abc42359af}{get\+\_\+angle}} () const
+\begin{DoxyCompactList}\small\item\em Récupère l\textquotesingle{}angle actuel de la voiture. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_a1fd7510bccaa393faa53eaab71178030}{set\+\_\+angle}} (float a)
+\begin{DoxyCompactList}\small\item\em Modifie l\textquotesingle{}angle de la voiture. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classVoiture_a6465be01002dbe0723b851a63b2b32b1}{get\+\_\+round\+\_\+about\+\_\+angle}} () const
+\begin{DoxyCompactList}\small\item\em Récupère l\textquotesingle{}angle du rond-\/point pour la voiture. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVoiture_ae3ab60cebdba060e9c63ccf0ed4bb7c5}{test\+\_\+regression}} ()
+\begin{DoxyCompactList}\small\item\em Méthode de test de régression pour la voiture. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Description détaillée}
+Classe représentant une voiture dans un système de gestion de parking et de circulation. 
 
 \doxysubsection{Documentation des constructeurs et destructeur}
 \Hypertarget{classVoiture_a5bcf57fecc474ac7dba49ca67529e31b}\label{classVoiture_a5bcf57fecc474ac7dba49ca67529e31b} 
@@ -39,6 +91,10 @@ void \mbox{\hyperlink{classVoiture_a5777f888c03ab50f920745a3aec2d6f2}{set\+\_\+v
 \index{Voiture@{Voiture}!Voiture@{Voiture}}
 \doxysubsubsection{\texorpdfstring{Voiture()}{Voiture()}}
 {\footnotesize\ttfamily Voiture\+::\+Voiture (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constructeur par défaut de la classe \doxylink{classVoiture}{Voiture}. 
 
 \Hypertarget{classVoiture_afe85820a993b6908d0fdb524245e5133}\label{classVoiture_afe85820a993b6908d0fdb524245e5133} 
 \index{Voiture@{Voiture}!````~Voiture@{\texorpdfstring{$\sim$}{\string~}Voiture}}
@@ -48,66 +104,467 @@ void \mbox{\hyperlink{classVoiture_a5777f888c03ab50f920745a3aec2d6f2}{set\+\_\+v
 
 
 
-\doxysubsection{Documentation des fonctions membres}
-\Hypertarget{classVoiture_a0e0e08bef790db91206e23024ae0fe01}\label{classVoiture_a0e0e08bef790db91206e23024ae0fe01} 
-\index{Voiture@{Voiture}!deplacer@{deplacer}}
-\index{deplacer@{deplacer}!Voiture@{Voiture}}
-\doxysubsubsection{\texorpdfstring{deplacer()}{deplacer()}}
-{\footnotesize\ttfamily void Voiture\+::deplacer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structRoute}{Route}} \&}]{r,  }\item[{\mbox{\hyperlink{classParking}{Parking}} \&}]{pi,  }\item[{\mbox{\hyperlink{structPlace}{Place}} \&}]{pli }\end{DoxyParamCaption})}
+Destructeur de la classe \doxylink{classVoiture}{Voiture}. 
 
-\Hypertarget{classVoiture_ace07b1014e2fcffd25c8ec397ef707e2}\label{classVoiture_ace07b1014e2fcffd25c8ec397ef707e2} 
+
+
+\doxysubsection{Documentation des fonctions membres}
+\Hypertarget{classVoiture_a744277455b77e8c5b5b1ccfdee960508}\label{classVoiture_a744277455b77e8c5b5b1ccfdee960508} 
+\index{Voiture@{Voiture}!deplacer\_voiture@{deplacer\_voiture}}
+\index{deplacer\_voiture@{deplacer\_voiture}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{deplacer\_voiture()}{deplacer\_voiture()}}
+{\footnotesize\ttfamily void Voiture\+::deplacer\+\_\+voiture (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structRoute}{Route}} \&}]{route,  }\item[{std\+::vector$<$ \mbox{\hyperlink{classParking}{Parking}} $>$ \&}]{parkings,  }\item[{std\+::vector$<$ \mbox{\hyperlink{structPlace}{Place}} $>$ \&}]{places,  }\item[{std\+::vector$<$ \mbox{\hyperlink{classVoiture}{Voiture}} $>$ \&}]{voitures }\end{DoxyParamCaption})}
+
+
+
+Déplace la voiture selon la route, les parkings et les places disponibles. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em route} & La route à suivre pour déplacer la voiture. \\
+\hline
+{\em parkings} & Liste des parkings disponibles. \\
+\hline
+{\em places} & Liste des places disponibles dans les parkings. \\
+\hline
+{\em voitures} & Liste des voitures présentes dans le système. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classVoiture_a07e6e62cb3477b473a681006c10daa21}\label{classVoiture_a07e6e62cb3477b473a681006c10daa21} 
+\index{Voiture@{Voiture}!find\_nearest\_roady@{find\_nearest\_roady}}
+\index{find\_nearest\_roady@{find\_nearest\_roady}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{find\_nearest\_roady()}{find\_nearest\_roady()}}
+{\footnotesize\ttfamily float Voiture\+::find\+\_\+nearest\+\_\+roady (\begin{DoxyParamCaption}\item[{float}]{placey,  }\item[{\mbox{\hyperlink{classParking}{Parking}} \texorpdfstring{$\ast$}{*}}]{parking }\end{DoxyParamCaption})}
+
+
+
+Trouve la route la plus proche d\textquotesingle{}une place de parking. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em placey} & Coordonnée Y de la place. \\
+\hline
+{\em parking} & \doxylink{classParking}{Parking} où se trouve la place. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+Distance de la route la plus proche. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_ae6b06eca82b7bef12fa315abc42359af}\label{classVoiture_ae6b06eca82b7bef12fa315abc42359af} 
+\index{Voiture@{Voiture}!get\_angle@{get\_angle}}
+\index{get\_angle@{get\_angle}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{get\_angle()}{get\_angle()}}
+{\footnotesize\ttfamily float Voiture\+::get\+\_\+angle (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère l\textquotesingle{}angle actuel de la voiture. 
+
+\begin{DoxyReturn}{Renvoie}
+L\textquotesingle{}angle actuel de la voiture. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_ac40b6b0ef2013e763048ad6e84fb20fb}\label{classVoiture_ac40b6b0ef2013e763048ad6e84fb20fb} 
+\index{Voiture@{Voiture}!get\_color@{get\_color}}
+\index{get\_color@{get\_color}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{get\_color()}{get\_color()}}
+{\footnotesize\ttfamily sf\+::\+Color Voiture\+::get\+\_\+color (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère la couleur de la voiture. 
+
+\begin{DoxyReturn}{Renvoie}
+La couleur de la voiture. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_a83dfce167d616ca4bdbe1bc650f78deb}\label{classVoiture_a83dfce167d616ca4bdbe1bc650f78deb} 
+\index{Voiture@{Voiture}!get\_initial\_direction@{get\_initial\_direction}}
+\index{get\_initial\_direction@{get\_initial\_direction}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{get\_initial\_direction()}{get\_initial\_direction()}}
+{\footnotesize\ttfamily char Voiture\+::get\+\_\+initial\+\_\+direction (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère la direction initiale de la voiture. 
+
+\begin{DoxyReturn}{Renvoie}
+La direction initiale de la voiture. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_a9676ddafd81828c054688cd56abbcc22}\label{classVoiture_a9676ddafd81828c054688cd56abbcc22} 
 \index{Voiture@{Voiture}!get\_marque@{get\_marque}}
 \index{get\_marque@{get\_marque}!Voiture@{Voiture}}
 \doxysubsubsection{\texorpdfstring{get\_marque()}{get\_marque()}}
-{\footnotesize\ttfamily string Voiture\+::get\+\_\+marque (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily std\+::string Voiture\+::get\+\_\+marque (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
 
-\Hypertarget{classVoiture_a4e36b0780d50d8cbccba59bf92c14db5}\label{classVoiture_a4e36b0780d50d8cbccba59bf92c14db5} 
+
+
+Récupère la marque de la voiture. 
+
+\begin{DoxyReturn}{Renvoie}
+La marque de la voiture. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_aa2b99e9b6396bb0652d81eaf49de9129}\label{classVoiture_aa2b99e9b6396bb0652d81eaf49de9129} 
 \index{Voiture@{Voiture}!get\_modele@{get\_modele}}
 \index{get\_modele@{get\_modele}!Voiture@{Voiture}}
 \doxysubsubsection{\texorpdfstring{get\_modele()}{get\_modele()}}
-{\footnotesize\ttfamily string Voiture\+::get\+\_\+modele (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily std\+::string Voiture\+::get\+\_\+modele (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
 
-\Hypertarget{classVoiture_aebfb526c935f27cf232ce723e86727fb}\label{classVoiture_aebfb526c935f27cf232ce723e86727fb} 
+
+
+Récupère le modèle de la voiture. 
+
+\begin{DoxyReturn}{Renvoie}
+Le modèle de la voiture. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_aecb4b80a019e990a4e09c4c3e365569e}\label{classVoiture_aecb4b80a019e990a4e09c4c3e365569e} 
+\index{Voiture@{Voiture}!get\_nom@{get\_nom}}
+\index{get\_nom@{get\_nom}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{get\_nom()}{get\_nom()}}
+{\footnotesize\ttfamily std\+::string Voiture\+::get\+\_\+nom (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère le nom du conducteur. 
+
+\begin{DoxyReturn}{Renvoie}
+Le nom du conducteur. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_a0f78c157108f3a14de9e70fdb33ae5dd}\label{classVoiture_a0f78c157108f3a14de9e70fdb33ae5dd} 
+\index{Voiture@{Voiture}!get\_orientation@{get\_orientation}}
+\index{get\_orientation@{get\_orientation}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{get\_orientation()}{get\_orientation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{Voiture_8h_a871118a09520247c78a71ecd7b0abd58}{Orientation}} Voiture\+::get\+\_\+orientation (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère l\textquotesingle{}orientation de la voiture. 
+
+\begin{DoxyReturn}{Renvoie}
+L\textquotesingle{}orientation de la voiture. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_a485576d92c080f34f2e67109ba0453ca}\label{classVoiture_a485576d92c080f34f2e67109ba0453ca} 
+\index{Voiture@{Voiture}!get\_parked\_timer@{get\_parked\_timer}}
+\index{get\_parked\_timer@{get\_parked\_timer}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{get\_parked\_timer()}{get\_parked\_timer()}}
+{\footnotesize\ttfamily int Voiture\+::get\+\_\+parked\+\_\+timer (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère le timer de stationnement. 
+
+\begin{DoxyReturn}{Renvoie}
+Le timer de stationnement. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_a1072733e76427bd820a492faf4b45e51}\label{classVoiture_a1072733e76427bd820a492faf4b45e51} 
 \index{Voiture@{Voiture}!get\_position\_voiture@{get\_position\_voiture}}
 \index{get\_position\_voiture@{get\_position\_voiture}!Voiture@{Voiture}}
 \doxysubsubsection{\texorpdfstring{get\_position\_voiture()}{get\_position\_voiture()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{classPosition}{Position}} Voiture\+::get\+\_\+position\+\_\+voiture (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \mbox{\hyperlink{classPosition}{Position}} Voiture\+::get\+\_\+position\+\_\+voiture (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
 
-\Hypertarget{classVoiture_a5f6662dfced0c8c21c29725bdce03587}\label{classVoiture_a5f6662dfced0c8c21c29725bdce03587} 
+
+
+Récupère la position actuelle de la voiture. 
+
+\begin{DoxyReturn}{Renvoie}
+La position de la voiture. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_ac2f98b297bc30aede391fd0404d2d7ba}\label{classVoiture_ac2f98b297bc30aede391fd0404d2d7ba} 
+\index{Voiture@{Voiture}!get\_prenom@{get\_prenom}}
+\index{get\_prenom@{get\_prenom}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{get\_prenom()}{get\_prenom()}}
+{\footnotesize\ttfamily std\+::string Voiture\+::get\+\_\+prenom (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère le prénom du conducteur. 
+
+\begin{DoxyReturn}{Renvoie}
+Le prénom du conducteur. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_a6465be01002dbe0723b851a63b2b32b1}\label{classVoiture_a6465be01002dbe0723b851a63b2b32b1} 
+\index{Voiture@{Voiture}!get\_round\_about\_angle@{get\_round\_about\_angle}}
+\index{get\_round\_about\_angle@{get\_round\_about\_angle}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{get\_round\_about\_angle()}{get\_round\_about\_angle()}}
+{\footnotesize\ttfamily float Voiture\+::get\+\_\+round\+\_\+about\+\_\+angle (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère l\textquotesingle{}angle du rond-\/point pour la voiture. 
+
+\begin{DoxyReturn}{Renvoie}
+L\textquotesingle{}angle du rond-\/point. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_a80e30653e17a37046ee0c3241694172e}\label{classVoiture_a80e30653e17a37046ee0c3241694172e} 
+\index{Voiture@{Voiture}!get\_state@{get\_state}}
+\index{get\_state@{get\_state}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{get\_state()}{get\_state()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331}{Voiture\+State}} Voiture\+::get\+\_\+state (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère l\textquotesingle{}état actuel de la voiture. 
+
+\begin{DoxyReturn}{Renvoie}
+L\textquotesingle{}état de la voiture. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_ae97bd82860932ec54d45ea34973c81a5}\label{classVoiture_ae97bd82860932ec54d45ea34973c81a5} 
+\index{Voiture@{Voiture}!get\_target\_parking@{get\_target\_parking}}
+\index{get\_target\_parking@{get\_target\_parking}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{get\_target\_parking()}{get\_target\_parking()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classParking}{Parking}} \texorpdfstring{$\ast$}{*} Voiture\+::get\+\_\+target\+\_\+parking (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère le parking ciblé par la voiture. 
+
+\begin{DoxyReturn}{Renvoie}
+Le parking cible. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_a240899333e147049be36e12c8a9437b5}\label{classVoiture_a240899333e147049be36e12c8a9437b5} 
 \index{Voiture@{Voiture}!get\_vitesse@{get\_vitesse}}
 \index{get\_vitesse@{get\_vitesse}!Voiture@{Voiture}}
 \doxysubsubsection{\texorpdfstring{get\_vitesse()}{get\_vitesse()}}
-{\footnotesize\ttfamily unsigned int Voiture\+::get\+\_\+vitesse (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily unsigned int Voiture\+::get\+\_\+vitesse (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
 
+
+
+Récupère la vitesse de la voiture. 
+
+\begin{DoxyReturn}{Renvoie}
+La vitesse de la voiture. 
+\end{DoxyReturn}
+\Hypertarget{classVoiture_a13a937bba0c08026ceaaf9f6b474e1f2}\label{classVoiture_a13a937bba0c08026ceaaf9f6b474e1f2} 
+\index{Voiture@{Voiture}!increment\_parked\_timer@{increment\_parked\_timer}}
+\index{increment\_parked\_timer@{increment\_parked\_timer}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{increment\_parked\_timer()}{increment\_parked\_timer()}}
+{\footnotesize\ttfamily void Voiture\+::increment\+\_\+parked\+\_\+timer (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Incrémente le timer de stationnement. 
+
+\Hypertarget{classVoiture_adc8f3387e0104cec941287d647b6f72f}\label{classVoiture_adc8f3387e0104cec941287d647b6f72f} 
+\index{Voiture@{Voiture}!negocier\_avec\_parking@{negocier\_avec\_parking}}
+\index{negocier\_avec\_parking@{negocier\_avec\_parking}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{negocier\_avec\_parking()}{negocier\_avec\_parking()}}
+{\footnotesize\ttfamily bool Voiture\+::negocier\+\_\+avec\+\_\+parking (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classParking}{Parking}} \texorpdfstring{$\ast$}{*}}]{parking,  }\item[{std\+::vector$<$ \mbox{\hyperlink{classParking}{Parking}} $>$ \&}]{parkings,  }\item[{std\+::vector$<$ \mbox{\hyperlink{structPlace}{Place}} $>$ \&}]{places }\end{DoxyParamCaption})}
+
+
+
+Négocie avec le parking pour réserver une place. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em parking} & \doxylink{classParking}{Parking} avec lequel la voiture négocie. \\
+\hline
+{\em parkings} & Liste des parkings disponibles. \\
+\hline
+{\em places} & Liste des places dans les parkings. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+true si la négociation est réussie, false sinon. 
+\end{DoxyReturn}
 \Hypertarget{classVoiture_aa62de2a6b622fc7f8531de62719a30e1}\label{classVoiture_aa62de2a6b622fc7f8531de62719a30e1} 
 \index{Voiture@{Voiture}!payer@{payer}}
 \index{payer@{payer}!Voiture@{Voiture}}
 \doxysubsubsection{\texorpdfstring{payer()}{payer()}}
 {\footnotesize\ttfamily void Voiture\+::payer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classParking}{Parking}} \&}]{p }\end{DoxyParamCaption})}
 
-\Hypertarget{classVoiture_ab3e41c74c74d400cdb97020a3b808ff8}\label{classVoiture_ab3e41c74c74d400cdb97020a3b808ff8} 
+
+
+Effectue le paiement pour le stationnement. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em p} & \doxylink{classParking}{Parking} dans lequel la voiture est stationnée. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classVoiture_aad36614d3705bd19501cbe0b7b07250e}\label{classVoiture_aad36614d3705bd19501cbe0b7b07250e} 
+\index{Voiture@{Voiture}!quitter\_parking@{quitter\_parking}}
+\index{quitter\_parking@{quitter\_parking}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{quitter\_parking()}{quitter\_parking()}}
+{\footnotesize\ttfamily void Voiture\+::quitter\+\_\+parking (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classParking}{Parking}} \&}]{pi,  }\item[{\mbox{\hyperlink{structPlace}{Place}} \&}]{pli }\end{DoxyParamCaption})}
+
+
+
+Quitte le parking et la place associée. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em pi} & \doxylink{classParking}{Parking} à quitter. \\
+\hline
+{\em pli} & \doxylink{structPlace}{Place} à libérer. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classVoiture_ab9d29a7ed507f5873859b1c61596072c}\label{classVoiture_ab9d29a7ed507f5873859b1c61596072c} 
+\index{Voiture@{Voiture}!reset\_parked\_timer@{reset\_parked\_timer}}
+\index{reset\_parked\_timer@{reset\_parked\_timer}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{reset\_parked\_timer()}{reset\_parked\_timer()}}
+{\footnotesize\ttfamily void Voiture\+::reset\+\_\+parked\+\_\+timer (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Réinitialise le timer de stationnement. 
+
+\Hypertarget{classVoiture_a1fd7510bccaa393faa53eaab71178030}\label{classVoiture_a1fd7510bccaa393faa53eaab71178030} 
+\index{Voiture@{Voiture}!set\_angle@{set\_angle}}
+\index{set\_angle@{set\_angle}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{set\_angle()}{set\_angle()}}
+{\footnotesize\ttfamily void Voiture\+::set\+\_\+angle (\begin{DoxyParamCaption}\item[{float}]{a }\end{DoxyParamCaption})}
+
+
+
+Modifie l\textquotesingle{}angle de la voiture. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em a} & Le nouvel angle. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classVoiture_aa3f09dc7acdb82c83df8b3eb5888a2fb}\label{classVoiture_aa3f09dc7acdb82c83df8b3eb5888a2fb} 
+\index{Voiture@{Voiture}!set\_initial\_direction@{set\_initial\_direction}}
+\index{set\_initial\_direction@{set\_initial\_direction}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{set\_initial\_direction()}{set\_initial\_direction()}}
+{\footnotesize\ttfamily void Voiture\+::set\+\_\+initial\+\_\+direction (\begin{DoxyParamCaption}\item[{char}]{dir }\end{DoxyParamCaption})}
+
+
+
+Définit la direction initiale de la voiture. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em dir} & La direction initiale. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classVoiture_a0b670acf3df26a0612e4617bdc3ceeda}\label{classVoiture_a0b670acf3df26a0612e4617bdc3ceeda} 
 \index{Voiture@{Voiture}!set\_marque@{set\_marque}}
 \index{set\_marque@{set\_marque}!Voiture@{Voiture}}
 \doxysubsubsection{\texorpdfstring{set\_marque()}{set\_marque()}}
-{\footnotesize\ttfamily void Voiture\+::set\+\_\+marque (\begin{DoxyParamCaption}\item[{string}]{marque }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily void Voiture\+::set\+\_\+marque (\begin{DoxyParamCaption}\item[{std\+::string}]{m }\end{DoxyParamCaption})}
 
-\Hypertarget{classVoiture_a8445168a06cea739861a1af1de816218}\label{classVoiture_a8445168a06cea739861a1af1de816218} 
+
+
+Modifie la marque de la voiture. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em m} & La nouvelle marque. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classVoiture_af3da965ea6e836bcb5e991420090bdbd}\label{classVoiture_af3da965ea6e836bcb5e991420090bdbd} 
 \index{Voiture@{Voiture}!set\_modele@{set\_modele}}
 \index{set\_modele@{set\_modele}!Voiture@{Voiture}}
 \doxysubsubsection{\texorpdfstring{set\_modele()}{set\_modele()}}
-{\footnotesize\ttfamily void Voiture\+::set\+\_\+modele (\begin{DoxyParamCaption}\item[{string}]{modele }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily void Voiture\+::set\+\_\+modele (\begin{DoxyParamCaption}\item[{std\+::string}]{mdl }\end{DoxyParamCaption})}
 
-\Hypertarget{classVoiture_ab87d4d6380af7fd0fef9a4b0e611d25b}\label{classVoiture_ab87d4d6380af7fd0fef9a4b0e611d25b} 
+
+
+Modifie le modèle de la voiture. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em mdl} & Le nouveau modèle. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classVoiture_a2f0e9b33826692a5628be0ae4e17f9bd}\label{classVoiture_a2f0e9b33826692a5628be0ae4e17f9bd} 
+\index{Voiture@{Voiture}!set\_orientation@{set\_orientation}}
+\index{set\_orientation@{set\_orientation}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{set\_orientation()}{set\_orientation()}}
+{\footnotesize\ttfamily void Voiture\+::set\+\_\+orientation (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{Voiture_8h_a871118a09520247c78a71ecd7b0abd58}{Orientation}}}]{o }\end{DoxyParamCaption})}
+
+
+
+Modifie l\textquotesingle{}orientation de la voiture. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em o} & La nouvelle orientation. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classVoiture_aa0b1f483c070fe3361e1c24d01efb138}\label{classVoiture_aa0b1f483c070fe3361e1c24d01efb138} 
 \index{Voiture@{Voiture}!set\_position\_voiture@{set\_position\_voiture}}
 \index{set\_position\_voiture@{set\_position\_voiture}!Voiture@{Voiture}}
 \doxysubsubsection{\texorpdfstring{set\_position\_voiture()}{set\_position\_voiture()}}
-{\footnotesize\ttfamily void Voiture\+::set\+\_\+position\+\_\+voiture (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPosition}{Position}}}]{position\+\_\+voiture }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily void Voiture\+::set\+\_\+position\+\_\+voiture (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPosition}{Position}}}]{pv }\end{DoxyParamCaption})}
 
-\Hypertarget{classVoiture_a5777f888c03ab50f920745a3aec2d6f2}\label{classVoiture_a5777f888c03ab50f920745a3aec2d6f2} 
+
+
+Modifie la position de la voiture. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em pv} & La nouvelle position de la voiture. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classVoiture_a6ec899146dcf46339e27c8315e01dc77}\label{classVoiture_a6ec899146dcf46339e27c8315e01dc77} 
+\index{Voiture@{Voiture}!set\_state@{set\_state}}
+\index{set\_state@{set\_state}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{set\_state()}{set\_state()}}
+{\footnotesize\ttfamily void Voiture\+::set\+\_\+state (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{Voiture_8h_a044c7fa954a08e03ac63f789df693331}{Voiture\+State}}}]{s }\end{DoxyParamCaption})}
+
+
+
+Modifie l\textquotesingle{}état de la voiture. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em s} & Le nouvel état. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classVoiture_a06d8bb4601c5eeccfb81a77831d11c01}\label{classVoiture_a06d8bb4601c5eeccfb81a77831d11c01} 
+\index{Voiture@{Voiture}!set\_target\_parking@{set\_target\_parking}}
+\index{set\_target\_parking@{set\_target\_parking}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{set\_target\_parking()}{set\_target\_parking()}}
+{\footnotesize\ttfamily void Voiture\+::set\+\_\+target\+\_\+parking (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classParking}{Parking}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})}
+
+
+
+Définit le parking ciblé par la voiture. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em p} & Le parking cible. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classVoiture_a65ecf8258c80414a608bf377a71886bd}\label{classVoiture_a65ecf8258c80414a608bf377a71886bd} 
+\index{Voiture@{Voiture}!set\_target\_place@{set\_target\_place}}
+\index{set\_target\_place@{set\_target\_place}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{set\_target\_place()}{set\_target\_place()}}
+{\footnotesize\ttfamily void Voiture\+::set\+\_\+target\+\_\+place (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPlace}{Place}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})}
+
+
+
+Définit la place ciblée par la voiture. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em p} & La place cible. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classVoiture_afddafe1b720825cc8416c6f8bedacd02}\label{classVoiture_afddafe1b720825cc8416c6f8bedacd02} 
 \index{Voiture@{Voiture}!set\_vitesse@{set\_vitesse}}
 \index{set\_vitesse@{set\_vitesse}!Voiture@{Voiture}}
 \doxysubsubsection{\texorpdfstring{set\_vitesse()}{set\_vitesse()}}
-{\footnotesize\ttfamily void Voiture\+::set\+\_\+vitesse (\begin{DoxyParamCaption}\item[{unsigned int}]{vitesse }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily void Voiture\+::set\+\_\+vitesse (\begin{DoxyParamCaption}\item[{unsigned int}]{v }\end{DoxyParamCaption})}
+
+
+
+Modifie la vitesse de la voiture. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em v} & La nouvelle vitesse. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classVoiture_ae3ab60cebdba060e9c63ccf0ed4bb7c5}\label{classVoiture_ae3ab60cebdba060e9c63ccf0ed4bb7c5} 
+\index{Voiture@{Voiture}!test\_regression@{test\_regression}}
+\index{test\_regression@{test\_regression}!Voiture@{Voiture}}
+\doxysubsubsection{\texorpdfstring{test\_regression()}{test\_regression()}}
+{\footnotesize\ttfamily void Voiture\+::test\+\_\+regression (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Méthode de test de régression pour la voiture. 
 
 
 

@@ -2,50 +2,94 @@
 \hypertarget{Parking_8h_source}{}\label{Parking_8h_source}\index{src/Parking.h@{src/Parking.h}}
 \mbox{\hyperlink{Parking_8h}{Aller à la documentation de ce fichier.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ \_PARKING}}
-\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ \_PARKING}}
-\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Position_8h}{Position.h}}"{}}}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ PARKING\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ PARKING\_H}}
+\DoxyCodeLine{00003\ }
 \DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Place_8h}{Place.h}}"{}}}
-\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Route_8h}{Route.h}}"{}}}
-\DoxyCodeLine{00006\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classParking}{Parking}}\{}
-\DoxyCodeLine{00007\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Position_8h}{Position.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Route_8h}{Route.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <vector>}}
 \DoxyCodeLine{00008\ }
-\DoxyCodeLine{00009\ \ \ \ \ \textcolor{keywordtype}{int}\ dimX,\ dimY;}
-\DoxyCodeLine{00010\ \ \ \ \ \mbox{\hyperlink{classPosition}{Position}}\ Position\_Originale;}
-\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keywordtype}{float}\ PrixPark;}
-\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keywordtype}{int}\ idPark;}
-\DoxyCodeLine{00013\ \ \ \ \ \mbox{\hyperlink{structPlace}{Place}}\ *\ tab;}
-\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{bool}\ Est\_Plein;\ }
-\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{int}\ NbPlaceLibre;}
-\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{structRoute}{Route}}\ route\_park\ ;}
-\DoxyCodeLine{00017\ }
-\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00019\ }
-\DoxyCodeLine{00020\ \ \ \ \ \mbox{\hyperlink{classParking_ac086edc07a4a5930e29f61f8b97a8875}{Parking}}();}
-\DoxyCodeLine{00021\ \ \ \ \ \mbox{\hyperlink{classParking_aba04e48c6e34ae0c1eaee8f3d670e8fb}{\string~Parking}}();}
-\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classParking_aa0ce852eecb069ef2c48d46ed304cb7b}{get\_dimX}}();}
-\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a9b096421a6ca735c587e34fc24f503fb}{set\_dimX}}(\textcolor{keywordtype}{int}\ x);}
-\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classParking_a9d0a8ffc8bf827c536990c416fe24206}{get\_dimY}}();}
-\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a913aa7a4ffd47c74d18e645385e50463}{set\_dimY}}(\textcolor{keywordtype}{int}\ y);}
-\DoxyCodeLine{00026\ \ \ \ \ \mbox{\hyperlink{classPosition}{Position}}\ \mbox{\hyperlink{classParking_a87c737f2ecb537ad447387e77e274a3e}{get\_Position}}()\ ;}
-\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_afec58fb86b55a35053a3617846120ca5}{set\_Position}}(\mbox{\hyperlink{classPosition}{Position}}\ p)\ ;}
-\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classParking_aff645214b67233001c3e7d75af3debb4}{get\_Prix}}();}
-\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a3bbabd590adf88aaf66b327e91833668}{set\_Prix}}(\textcolor{keywordtype}{float}\ PrixProposer);}
-\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a3ecc769a72145f8a45e4f020aa5b9e3d}{set\_idPark}}(\textcolor{keywordtype}{int}\ identif);}
-\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classParking_ab92faf389b3ec78e1dc1d05fe1397be0}{get\_idPark}}();}
-\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classParking_a2b38e9d0eddb5561f2c4a4d411faa856}{get\_EstPlein}}();}
-\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_aa38a668421ef9070725824ab5af02e67}{set\_EstPlein}}(\textcolor{keywordtype}{bool}\ libre);}
-\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classParking_af1375e62520372967cce2db18a1ac7f2}{get\_NbPlaceLibre}}();}
-\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a0b01d9662288a86ceca45e169fd530f1}{set\_NbPlaceLibre}}(\ \textcolor{keywordtype}{int}\ nbPlace);}
-\DoxyCodeLine{00036\ \ \ \ \ \mbox{\hyperlink{structRoute}{Route}}\ \mbox{\hyperlink{classParking_a9b26e78e49765b2fd622d840ac9e9035}{get\_route\_park}}()\ ;}
-\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a3bc430b558c29f47d47689aa5f37f11e}{set\_route\_park}}(\mbox{\hyperlink{structRoute}{Route}}\ r)\ ;}
-\DoxyCodeLine{00038\ \};}
-\DoxyCodeLine{00039\ }
-\DoxyCodeLine{00040\ }
-\DoxyCodeLine{00041\ }
-\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classParking}{Parking}}\ \{}
+\DoxyCodeLine{00014\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{int}\ dimx,\ dimy;\ }
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{float}\ prix\_park;\ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{int}\ id\_park;\ }
+\DoxyCodeLine{00018\ \ \ \ \ \mbox{\hyperlink{structPlace}{Place}}*\ tab;\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{bool}\ est\_plein;\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{int}\ nb\_place\_libre;\ }
+\DoxyCodeLine{00021\ \ \ \ \ \mbox{\hyperlink{structRoute}{Route}}\ route\_park;\ }
+\DoxyCodeLine{00022\ \ \ \ \ \mbox{\hyperlink{classPosition}{Position}}\ position\_originale;\ }
+\DoxyCodeLine{00023\ \ \ \ \ std::vector<Route>\ internal\_roads;\ }
+\DoxyCodeLine{00024\ \ \ \ \ \mbox{\hyperlink{classPosition}{Position}}\ entrance;\ }
+\DoxyCodeLine{00025\ \ \ \ \ \mbox{\hyperlink{classPosition}{Position}}\ exit;\ }
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00031\ \ \ \ \ \mbox{\hyperlink{classParking_ac086edc07a4a5930e29f61f8b97a8875}{Parking}}();}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00036\ \ \ \ \ \mbox{\hyperlink{classParking_aba04e48c6e34ae0c1eaee8f3d670e8fb}{\string~Parking}}();}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00042\ \ \ \ \ \mbox{\hyperlink{classParking_ac086edc07a4a5930e29f61f8b97a8875}{Parking}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classParking}{Parking}}\&\ other);}
 \DoxyCodeLine{00043\ }
-\DoxyCodeLine{00044\ }
-\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00049\ \ \ \ \ \mbox{\hyperlink{classParking_ac086edc07a4a5930e29f61f8b97a8875}{Parking}}(\mbox{\hyperlink{classParking}{Parking}}\&\&\ other)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00056\ \ \ \ \ \mbox{\hyperlink{classParking}{Parking}}\&\ \mbox{\hyperlink{classParking_abef38bbea884140e8d714e6c44b94067}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classParking}{Parking}}\&\ other);}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00064\ \ \ \ \ \mbox{\hyperlink{classParking}{Parking}}\&\ \mbox{\hyperlink{classParking_abef38bbea884140e8d714e6c44b94067}{operator=}}(\mbox{\hyperlink{classParking}{Parking}}\&\&\ other)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_ac578ab22f3f2cc3bed0fdb4d5570923a}{affecter\_tableau}}(\textcolor{keywordtype}{int}\ taille);}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keyword}{const}\ std::vector<Route>\&\ \mbox{\hyperlink{classParking_afb8a780ec78ecf9c77e6593474ad1a5f}{get\_internal\_roads}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_acba51f56df0b87d854d3ae37e641c24d}{add\_internal\_road}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structRoute}{Route}}\&\ road);}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00088\ \ \ \ \ \mbox{\hyperlink{classPosition}{Position}}\ \mbox{\hyperlink{classParking_a4c29ecb5c7f9a0ff3da583ae614d14d5}{get\_exit}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a66bdd7c4633fd712b4dde48c1f6c9b6d}{set\_exit}}(\mbox{\hyperlink{classPosition}{Position}}\ e);}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classParking_a4ad2a92817b47041e84b2e9e32e0d8c1}{get\_dimx}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a1979c7422e6f666c208e8a73acd5b884}{set\_dimx}}(\textcolor{keywordtype}{int}\ x);}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classParking_a819c4c90931516ba848ad0d13631aff1}{get\_dimy}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_af21e16feaf400b1130d53a023e0bfa3f}{set\_dimy}}(\textcolor{keywordtype}{int}\ y);}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00124\ \ \ \ \ \mbox{\hyperlink{classPosition}{Position}}\ \mbox{\hyperlink{classParking_a8e282e5cce9ba556edf2973d1b8a6350}{get\_position}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a12727277a348efedf9ff8330929fff0b}{set\_position}}(\mbox{\hyperlink{classPosition}{Position}}\ p);}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classParking_a0b358df31b9dd1a98fdbfb3a876e348a}{get\_prix}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a60b6942914746fcb5e846f7b64ce03d2}{set\_prix}}(\textcolor{keywordtype}{float}\ prix\_propose);}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classParking_aa626867517e06ad0a966d96f5177306a}{get\_id\_park}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a3696a819bcdd824b1f4d357d6e3674f7}{set\_id\_park}}(\textcolor{keywordtype}{int}\ identif);}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00161\ \ \ \ \ \mbox{\hyperlink{structPlace}{Place}}\ \mbox{\hyperlink{classParking_a67da3ac0726285c9c2583ccaccad9701}{get\_Place}}(\textcolor{keywordtype}{int}\ x)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a41e0eaf9dc3237e1c5af9cb2ff729a51}{set\_Place}}(\textcolor{keywordtype}{int}\ x,\ \mbox{\hyperlink{structPlace}{Place}}\ p);}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00174\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classParking_a09e93df34bc01ca1099234e22c1af355}{get\_est\_plein}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a0f00a28a9b2a4ee06abcbfe92ca43926}{set\_est\_plein}}(\textcolor{keywordtype}{bool}\ libre);}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classParking_aaa0420c7cbe63a66dcb262b296012f02}{get\_nb\_place\_libre}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00192\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_aa43279dd2a38292d6e601dc2208292be}{set\_nb\_place\_libre}}(\textcolor{keywordtype}{int}\ nb\_place);}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00198\ \ \ \ \ \mbox{\hyperlink{structRoute}{Route}}\ \mbox{\hyperlink{classParking_ab551478cb3cf1592e833c021994c4210}{get\_route\_park}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00199\ }
+\DoxyCodeLine{00204\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a3bc430b558c29f47d47689aa5f37f11e}{set\_route\_park}}(\mbox{\hyperlink{structRoute}{Route}}\ r);}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_ad7f7e9fcbcb538065f46c13add6fd287}{set\_entrance}}(\mbox{\hyperlink{classPosition}{Position}}\ e);}
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00216\ \ \ \ \ \mbox{\hyperlink{classPosition}{Position}}\ \mbox{\hyperlink{classParking_ab729a5e3c49a9759b33c2ca927c8a50d}{get\_entrance}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00221\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classParking_a99b2f596a4f1e4b5b89c0a7fc6654942}{test\_regression}}();}
+\DoxyCodeLine{00222\ \};}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00224\ \textcolor{preprocessor}{\#endif}}
 
 \end{DoxyCode}

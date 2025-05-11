@@ -1,55 +1,31 @@
-/**
-@file Place.cpp
-@brief Implémentation des méthodes de la structure Place.
-Ce fichier implémente les constructeurs et le destructeur de la structure Place.
-*/
-
 #include "Place.h"
 #include "Position.h"
 
-/**
-@brief Constructeur par défaut de la classe Place.
-Initialise une place avec :
-Une position à l'origine (0,0)
-Une longueur de 1
-Une largeur de 1
-Une disponibilité à true (disponible)
-*/
 Place::Place() {
-	pos_place.set_px(0);
-	pos_place.set_py(0);
-	longueur = 1;
-	largeur = 1;
-	dispo = true;
+    // Constructeur par défaut : initialise la place avec des coordonnées (0, 0),
+    // une longueur et une largeur de 1, et indique que la place est disponible.
+    pos_place.set_px(0);
+    pos_place.set_py(0);
+    longueur = 1;
+    largeur = 1;
+    dispo = true;
 }
 
-/**
-@brief Constructeur paramétré de la classe Place.
-Permet d'initialiser une place avec les valeurs spécifiées.
-@param p Position de la place.
-@param lo Longueur de la place.
-@param la Largeur de la place.
-@param da Disponibilité de la place (true pour disponible, false pour occupée).
-*/
 Place::Place(Position p, int lo, int la, bool da) {
-	pos_place.set_px(p.get_px());
-	pos_place.set_py(p.get_py());
-	longueur = lo;
-	largeur = la;
-	dispo = da;
+    // Constructeur avec paramètres : initialise la place avec une position donnée (p),
+    // une longueur (lo), une largeur (la) et un état de disponibilité (da).
+    pos_place.set_px(p.get_px());
+    pos_place.set_py(p.get_py());
+    longueur = lo;
+    largeur = la;
+    dispo = da;
 }
 
-/**
-@brief Destructeur de la classe Place.
-Réinitialise les attributs de la place à des valeurs neutres :
-Position remise à l'origine (0,0)
-Longueur et largeur à 0
-Disponibilité à false (indisponible)
-*/
 Place::~Place() {
-	pos_place.set_px(0);
-	pos_place.set_py(0);
-	longueur = 0;
-	largeur = 0;
-	dispo = false;
+    // Destructeur : réinitialise les valeurs de la place (coordonnées, dimensions, et disponibilité).
+    pos_place.set_px(0);
+    pos_place.set_py(0);
+    longueur = 0;
+    largeur = 0;
+    dispo = false;
 }

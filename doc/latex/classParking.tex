@@ -2,55 +2,95 @@
 \hypertarget{classParking}{}\label{classParking}\index{Parking@{Parking}}
 
 
+Représente un parking, avec ses places, ses routes internes, ses entrées et sorties.  
+
+
+
+
 {\ttfamily \#include $<$Parking.\+h$>$}
 
 \doxysubsubsection*{Fonctions membres publiques}
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{classParking_ac086edc07a4a5930e29f61f8b97a8875}{Parking}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em Constructeur par défaut du parking. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classParking_aba04e48c6e34ae0c1eaee8f3d670e8fb}{\texorpdfstring{$\sim$}{\string~}\+Parking}} ()
-\item 
-int \mbox{\hyperlink{classParking_aa0ce852eecb069ef2c48d46ed304cb7b}{get\+\_\+dimX}} ()
-\item 
-void \mbox{\hyperlink{classParking_a9b096421a6ca735c587e34fc24f503fb}{set\+\_\+dimX}} (int x)
-\item 
-int \mbox{\hyperlink{classParking_a9d0a8ffc8bf827c536990c416fe24206}{get\+\_\+dimY}} ()
-\item 
-void \mbox{\hyperlink{classParking_a913aa7a4ffd47c74d18e645385e50463}{set\+\_\+dimY}} (int y)
-\item 
-\mbox{\hyperlink{classPosition}{Position}} \mbox{\hyperlink{classParking_a87c737f2ecb537ad447387e77e274a3e}{get\+\_\+\+Position}} ()
-\item 
-void \mbox{\hyperlink{classParking_afec58fb86b55a35053a3617846120ca5}{set\+\_\+\+Position}} (\mbox{\hyperlink{classPosition}{Position}} p)
-\item 
-float \mbox{\hyperlink{classParking_aff645214b67233001c3e7d75af3debb4}{get\+\_\+\+Prix}} ()
-\item 
-void \mbox{\hyperlink{classParking_a3bbabd590adf88aaf66b327e91833668}{set\+\_\+\+Prix}} (float Prix\+Proposer)
-\item 
-void \mbox{\hyperlink{classParking_a3ecc769a72145f8a45e4f020aa5b9e3d}{set\+\_\+id\+Park}} (int identif)
-\item 
-int \mbox{\hyperlink{classParking_ab92faf389b3ec78e1dc1d05fe1397be0}{get\+\_\+id\+Park}} ()
-\item 
-bool \mbox{\hyperlink{classParking_a2b38e9d0eddb5561f2c4a4d411faa856}{get\+\_\+\+Est\+Plein}} ()
-\item 
-void \mbox{\hyperlink{classParking_aa38a668421ef9070725824ab5af02e67}{set\+\_\+\+Est\+Plein}} (bool libre)
-\item 
-int \mbox{\hyperlink{classParking_af1375e62520372967cce2db18a1ac7f2}{get\+\_\+\+Nb\+Place\+Libre}} ()
-\item 
-void \mbox{\hyperlink{classParking_a0b01d9662288a86ceca45e169fd530f1}{set\+\_\+\+Nb\+Place\+Libre}} (int nb\+Place)
-\item 
-\mbox{\hyperlink{structRoute}{Route}} \mbox{\hyperlink{classParking_a9b26e78e49765b2fd622d840ac9e9035}{get\+\_\+route\+\_\+park}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em Destructeur du parking. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classParking_a04a9b30d2976d0f369cb0cec8a42ce3c}{Parking}} (const \mbox{\hyperlink{classParking}{Parking}} \&other)
+\begin{DoxyCompactList}\small\item\em Constructeur de copie. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classParking_a799f34b1300ec96c446bc53c71d35ccc}{Parking}} (\mbox{\hyperlink{classParking}{Parking}} \&\&other) noexcept
+\begin{DoxyCompactList}\small\item\em Constructeur de déplacement. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classParking}{Parking}} \& \mbox{\hyperlink{classParking_abef38bbea884140e8d714e6c44b94067}{operator=}} (const \mbox{\hyperlink{classParking}{Parking}} \&other)
+\begin{DoxyCompactList}\small\item\em Opérateur d\textquotesingle{}affectation par copie. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classParking}{Parking}} \& \mbox{\hyperlink{classParking_ac3e83048af4139ff9df49bbfdb9275bf}{operator=}} (\mbox{\hyperlink{classParking}{Parking}} \&\&other) noexcept
+\begin{DoxyCompactList}\small\item\em Opérateur d\textquotesingle{}affectation par déplacement. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classParking_ac578ab22f3f2cc3bed0fdb4d5570923a}{affecter\+\_\+tableau}} (int taille)
+\begin{DoxyCompactList}\small\item\em Affecte un tableau de places de parking à la classe. \end{DoxyCompactList}\item 
+const std\+::vector$<$ \mbox{\hyperlink{structRoute}{Route}} $>$ \& \mbox{\hyperlink{classParking_afb8a780ec78ecf9c77e6593474ad1a5f}{get\+\_\+internal\+\_\+roads}} () const
+\begin{DoxyCompactList}\small\item\em Récupère les routes internes du parking. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classParking_acba51f56df0b87d854d3ae37e641c24d}{add\+\_\+internal\+\_\+road}} (const \mbox{\hyperlink{structRoute}{Route}} \&road)
+\begin{DoxyCompactList}\small\item\em Ajoute une route interne au parking. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classPosition}{Position}} \mbox{\hyperlink{classParking_a4c29ecb5c7f9a0ff3da583ae614d14d5}{get\+\_\+exit}} () const
+\begin{DoxyCompactList}\small\item\em Récupère la position de la sortie du parking. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classParking_a66bdd7c4633fd712b4dde48c1f6c9b6d}{set\+\_\+exit}} (\mbox{\hyperlink{classPosition}{Position}} e)
+\begin{DoxyCompactList}\small\item\em Définit la position de la sortie du parking. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classParking_a4ad2a92817b47041e84b2e9e32e0d8c1}{get\+\_\+dimx}} () const
+\begin{DoxyCompactList}\small\item\em Récupère la dimension en X (largeur) du parking. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classParking_a1979c7422e6f666c208e8a73acd5b884}{set\+\_\+dimx}} (int x)
+\begin{DoxyCompactList}\small\item\em Définit la dimension en X (largeur) du parking. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classParking_a819c4c90931516ba848ad0d13631aff1}{get\+\_\+dimy}} () const
+\begin{DoxyCompactList}\small\item\em Récupère la dimension en Y (hauteur) du parking. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classParking_af21e16feaf400b1130d53a023e0bfa3f}{set\+\_\+dimy}} (int y)
+\begin{DoxyCompactList}\small\item\em Définit la dimension en Y (hauteur) du parking. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classPosition}{Position}} \mbox{\hyperlink{classParking_a8e282e5cce9ba556edf2973d1b8a6350}{get\+\_\+position}} () const
+\begin{DoxyCompactList}\small\item\em Récupère la position du parking. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classParking_a12727277a348efedf9ff8330929fff0b}{set\+\_\+position}} (\mbox{\hyperlink{classPosition}{Position}} p)
+\begin{DoxyCompactList}\small\item\em Définit la position du parking. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classParking_a0b358df31b9dd1a98fdbfb3a876e348a}{get\+\_\+prix}} () const
+\begin{DoxyCompactList}\small\item\em Récupère le prix du parking. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classParking_a60b6942914746fcb5e846f7b64ce03d2}{set\+\_\+prix}} (float prix\+\_\+propose)
+\begin{DoxyCompactList}\small\item\em Définit le prix du parking. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classParking_aa626867517e06ad0a966d96f5177306a}{get\+\_\+id\+\_\+park}} () const
+\begin{DoxyCompactList}\small\item\em Récupère l\textquotesingle{}identifiant du parking. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classParking_a3696a819bcdd824b1f4d357d6e3674f7}{set\+\_\+id\+\_\+park}} (int identif)
+\begin{DoxyCompactList}\small\item\em Définit l\textquotesingle{}identifiant du parking. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPlace}{Place}} \mbox{\hyperlink{classParking_a67da3ac0726285c9c2583ccaccad9701}{get\+\_\+\+Place}} (int x) const
+\begin{DoxyCompactList}\small\item\em Récupère la place de parking à un indice donné. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classParking_a41e0eaf9dc3237e1c5af9cb2ff729a51}{set\+\_\+\+Place}} (int x, \mbox{\hyperlink{structPlace}{Place}} p)
+\begin{DoxyCompactList}\small\item\em Définit la place de parking à un indice donné. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classParking_a09e93df34bc01ca1099234e22c1af355}{get\+\_\+est\+\_\+plein}} () const
+\begin{DoxyCompactList}\small\item\em Vérifie si le parking est plein. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classParking_a0f00a28a9b2a4ee06abcbfe92ca43926}{set\+\_\+est\+\_\+plein}} (bool libre)
+\begin{DoxyCompactList}\small\item\em Définit si le parking est plein ou non. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classParking_aaa0420c7cbe63a66dcb262b296012f02}{get\+\_\+nb\+\_\+place\+\_\+libre}} () const
+\begin{DoxyCompactList}\small\item\em Récupère le nombre de places libres dans le parking. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classParking_aa43279dd2a38292d6e601dc2208292be}{set\+\_\+nb\+\_\+place\+\_\+libre}} (int nb\+\_\+place)
+\begin{DoxyCompactList}\small\item\em Définit le nombre de places libres dans le parking. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structRoute}{Route}} \mbox{\hyperlink{classParking_ab551478cb3cf1592e833c021994c4210}{get\+\_\+route\+\_\+park}} () const
+\begin{DoxyCompactList}\small\item\em Récupère la route principale du parking. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classParking_a3bc430b558c29f47d47689aa5f37f11e}{set\+\_\+route\+\_\+park}} (\mbox{\hyperlink{structRoute}{Route}} r)
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Définit la route principale du parking. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classParking_ad7f7e9fcbcb538065f46c13add6fd287}{set\+\_\+entrance}} (\mbox{\hyperlink{classPosition}{Position}} e)
+\begin{DoxyCompactList}\small\item\em Définit la position de l\textquotesingle{}entrée du parking. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classPosition}{Position}} \mbox{\hyperlink{classParking_ab729a5e3c49a9759b33c2ca927c8a50d}{get\+\_\+entrance}} () const
+\begin{DoxyCompactList}\small\item\em Récupère la position de l\textquotesingle{}entrée du parking. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classParking_a99b2f596a4f1e4b5b89c0a7fc6654942}{test\+\_\+regression}} ()
+\begin{DoxyCompactList}\small\item\em Méthode de test pour vérifier le bon fonctionnement du parking. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Description détaillée}
+Représente un parking, avec ses places, ses routes internes, ses entrées et sorties. 
 
 \doxysubsection{Documentation des constructeurs et destructeur}
 \Hypertarget{classParking_ac086edc07a4a5930e29f61f8b97a8875}\label{classParking_ac086edc07a4a5930e29f61f8b97a8875} 
 \index{Parking@{Parking}!Parking@{Parking}}
 \index{Parking@{Parking}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{Parking()}{Parking()}}
+\doxysubsubsection{\texorpdfstring{Parking()}{Parking()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
 {\footnotesize\ttfamily Parking\+::\+Parking (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constructeur par défaut du parking. 
 
 \Hypertarget{classParking_aba04e48c6e34ae0c1eaee8f3d670e8fb}\label{classParking_aba04e48c6e34ae0c1eaee8f3d670e8fb} 
 \index{Parking@{Parking}!````~Parking@{\texorpdfstring{$\sim$}{\string~}Parking}}
@@ -60,102 +100,450 @@ void \mbox{\hyperlink{classParking_a3bc430b558c29f47d47689aa5f37f11e}{set\+\_\+r
 
 
 
+Destructeur du parking. 
+
+\Hypertarget{classParking_a04a9b30d2976d0f369cb0cec8a42ce3c}\label{classParking_a04a9b30d2976d0f369cb0cec8a42ce3c} 
+\index{Parking@{Parking}!Parking@{Parking}}
+\index{Parking@{Parking}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{Parking()}{Parking()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily Parking\+::\+Parking (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classParking}{Parking}} \&}]{other }\end{DoxyParamCaption})}
+
+
+
+Constructeur de copie. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em other} & Le parking à copier. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classParking_a799f34b1300ec96c446bc53c71d35ccc}\label{classParking_a799f34b1300ec96c446bc53c71d35ccc} 
+\index{Parking@{Parking}!Parking@{Parking}}
+\index{Parking@{Parking}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{Parking()}{Parking()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily Parking\+::\+Parking (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classParking}{Parking}} \&\&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Constructeur de déplacement. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em other} & Le parking à déplacer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Utilisé pour optimiser les performances lors du déplacement d\textquotesingle{}objets. 
+\end{DoxyNote}
+
+
 \doxysubsection{Documentation des fonctions membres}
-\Hypertarget{classParking_aa0ce852eecb069ef2c48d46ed304cb7b}\label{classParking_aa0ce852eecb069ef2c48d46ed304cb7b} 
-\index{Parking@{Parking}!get\_dimX@{get\_dimX}}
-\index{get\_dimX@{get\_dimX}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{get\_dimX()}{get\_dimX()}}
-{\footnotesize\ttfamily int Parking\+::get\+\_\+dimX (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+\Hypertarget{classParking_acba51f56df0b87d854d3ae37e641c24d}\label{classParking_acba51f56df0b87d854d3ae37e641c24d} 
+\index{Parking@{Parking}!add\_internal\_road@{add\_internal\_road}}
+\index{add\_internal\_road@{add\_internal\_road}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{add\_internal\_road()}{add\_internal\_road()}}
+{\footnotesize\ttfamily void Parking\+::add\+\_\+internal\+\_\+road (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structRoute}{Route}} \&}]{road }\end{DoxyParamCaption})}
 
-\Hypertarget{classParking_a9d0a8ffc8bf827c536990c416fe24206}\label{classParking_a9d0a8ffc8bf827c536990c416fe24206} 
-\index{Parking@{Parking}!get\_dimY@{get\_dimY}}
-\index{get\_dimY@{get\_dimY}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{get\_dimY()}{get\_dimY()}}
-{\footnotesize\ttfamily int Parking\+::get\+\_\+dimY (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
 
-\Hypertarget{classParking_a2b38e9d0eddb5561f2c4a4d411faa856}\label{classParking_a2b38e9d0eddb5561f2c4a4d411faa856} 
-\index{Parking@{Parking}!get\_EstPlein@{get\_EstPlein}}
-\index{get\_EstPlein@{get\_EstPlein}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{get\_EstPlein()}{get\_EstPlein()}}
-{\footnotesize\ttfamily bool Parking\+::get\+\_\+\+Est\+Plein (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
 
-\Hypertarget{classParking_ab92faf389b3ec78e1dc1d05fe1397be0}\label{classParking_ab92faf389b3ec78e1dc1d05fe1397be0} 
-\index{Parking@{Parking}!get\_idPark@{get\_idPark}}
-\index{get\_idPark@{get\_idPark}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{get\_idPark()}{get\_idPark()}}
-{\footnotesize\ttfamily int Parking\+::get\+\_\+id\+Park (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+Ajoute une route interne au parking. 
 
-\Hypertarget{classParking_af1375e62520372967cce2db18a1ac7f2}\label{classParking_af1375e62520372967cce2db18a1ac7f2} 
-\index{Parking@{Parking}!get\_NbPlaceLibre@{get\_NbPlaceLibre}}
-\index{get\_NbPlaceLibre@{get\_NbPlaceLibre}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{get\_NbPlaceLibre()}{get\_NbPlaceLibre()}}
-{\footnotesize\ttfamily int Parking\+::get\+\_\+\+Nb\+Place\+Libre (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
 
-\Hypertarget{classParking_a87c737f2ecb537ad447387e77e274a3e}\label{classParking_a87c737f2ecb537ad447387e77e274a3e} 
-\index{Parking@{Parking}!get\_Position@{get\_Position}}
-\index{get\_Position@{get\_Position}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{get\_Position()}{get\_Position()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{classPosition}{Position}} Parking\+::get\+\_\+\+Position (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+\begin{DoxyParams}{Paramètres}
+{\em road} & La route à ajouter. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classParking_ac578ab22f3f2cc3bed0fdb4d5570923a}\label{classParking_ac578ab22f3f2cc3bed0fdb4d5570923a} 
+\index{Parking@{Parking}!affecter\_tableau@{affecter\_tableau}}
+\index{affecter\_tableau@{affecter\_tableau}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{affecter\_tableau()}{affecter\_tableau()}}
+{\footnotesize\ttfamily void Parking\+::affecter\+\_\+tableau (\begin{DoxyParamCaption}\item[{int}]{taille }\end{DoxyParamCaption})}
 
-\Hypertarget{classParking_aff645214b67233001c3e7d75af3debb4}\label{classParking_aff645214b67233001c3e7d75af3debb4} 
-\index{Parking@{Parking}!get\_Prix@{get\_Prix}}
-\index{get\_Prix@{get\_Prix}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{get\_Prix()}{get\_Prix()}}
-{\footnotesize\ttfamily float Parking\+::get\+\_\+\+Prix (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
 
-\Hypertarget{classParking_a9b26e78e49765b2fd622d840ac9e9035}\label{classParking_a9b26e78e49765b2fd622d840ac9e9035} 
+
+Affecte un tableau de places de parking à la classe. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em taille} & La taille du tableau de places. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classParking_a4ad2a92817b47041e84b2e9e32e0d8c1}\label{classParking_a4ad2a92817b47041e84b2e9e32e0d8c1} 
+\index{Parking@{Parking}!get\_dimx@{get\_dimx}}
+\index{get\_dimx@{get\_dimx}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{get\_dimx()}{get\_dimx()}}
+{\footnotesize\ttfamily int Parking\+::get\+\_\+dimx (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère la dimension en X (largeur) du parking. 
+
+\begin{DoxyReturn}{Renvoie}
+La dimension en X du parking. 
+\end{DoxyReturn}
+\Hypertarget{classParking_a819c4c90931516ba848ad0d13631aff1}\label{classParking_a819c4c90931516ba848ad0d13631aff1} 
+\index{Parking@{Parking}!get\_dimy@{get\_dimy}}
+\index{get\_dimy@{get\_dimy}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{get\_dimy()}{get\_dimy()}}
+{\footnotesize\ttfamily int Parking\+::get\+\_\+dimy (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère la dimension en Y (hauteur) du parking. 
+
+\begin{DoxyReturn}{Renvoie}
+La dimension en Y du parking. 
+\end{DoxyReturn}
+\Hypertarget{classParking_ab729a5e3c49a9759b33c2ca927c8a50d}\label{classParking_ab729a5e3c49a9759b33c2ca927c8a50d} 
+\index{Parking@{Parking}!get\_entrance@{get\_entrance}}
+\index{get\_entrance@{get\_entrance}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{get\_entrance()}{get\_entrance()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classPosition}{Position}} Parking\+::get\+\_\+entrance (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère la position de l\textquotesingle{}entrée du parking. 
+
+\begin{DoxyReturn}{Renvoie}
+La position de l\textquotesingle{}entrée du parking. 
+\end{DoxyReturn}
+\Hypertarget{classParking_a09e93df34bc01ca1099234e22c1af355}\label{classParking_a09e93df34bc01ca1099234e22c1af355} 
+\index{Parking@{Parking}!get\_est\_plein@{get\_est\_plein}}
+\index{get\_est\_plein@{get\_est\_plein}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{get\_est\_plein()}{get\_est\_plein()}}
+{\footnotesize\ttfamily bool Parking\+::get\+\_\+est\+\_\+plein (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Vérifie si le parking est plein. 
+
+\begin{DoxyReturn}{Renvoie}
+Vrai si le parking est plein, sinon faux. 
+\end{DoxyReturn}
+\Hypertarget{classParking_a4c29ecb5c7f9a0ff3da583ae614d14d5}\label{classParking_a4c29ecb5c7f9a0ff3da583ae614d14d5} 
+\index{Parking@{Parking}!get\_exit@{get\_exit}}
+\index{get\_exit@{get\_exit}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{get\_exit()}{get\_exit()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classPosition}{Position}} Parking\+::get\+\_\+exit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère la position de la sortie du parking. 
+
+\begin{DoxyReturn}{Renvoie}
+La position de la sortie. 
+\end{DoxyReturn}
+\Hypertarget{classParking_aa626867517e06ad0a966d96f5177306a}\label{classParking_aa626867517e06ad0a966d96f5177306a} 
+\index{Parking@{Parking}!get\_id\_park@{get\_id\_park}}
+\index{get\_id\_park@{get\_id\_park}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{get\_id\_park()}{get\_id\_park()}}
+{\footnotesize\ttfamily int Parking\+::get\+\_\+id\+\_\+park (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère l\textquotesingle{}identifiant du parking. 
+
+\begin{DoxyReturn}{Renvoie}
+L\textquotesingle{}identifiant du parking. 
+\end{DoxyReturn}
+\Hypertarget{classParking_afb8a780ec78ecf9c77e6593474ad1a5f}\label{classParking_afb8a780ec78ecf9c77e6593474ad1a5f} 
+\index{Parking@{Parking}!get\_internal\_roads@{get\_internal\_roads}}
+\index{get\_internal\_roads@{get\_internal\_roads}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{get\_internal\_roads()}{get\_internal\_roads()}}
+{\footnotesize\ttfamily const std\+::vector$<$ \mbox{\hyperlink{structRoute}{Route}} $>$ \& Parking\+::get\+\_\+internal\+\_\+roads (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère les routes internes du parking. 
+
+\begin{DoxyReturn}{Renvoie}
+Une référence constante vers le vecteur des routes internes. 
+\end{DoxyReturn}
+\Hypertarget{classParking_aaa0420c7cbe63a66dcb262b296012f02}\label{classParking_aaa0420c7cbe63a66dcb262b296012f02} 
+\index{Parking@{Parking}!get\_nb\_place\_libre@{get\_nb\_place\_libre}}
+\index{get\_nb\_place\_libre@{get\_nb\_place\_libre}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{get\_nb\_place\_libre()}{get\_nb\_place\_libre()}}
+{\footnotesize\ttfamily int Parking\+::get\+\_\+nb\+\_\+place\+\_\+libre (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère le nombre de places libres dans le parking. 
+
+\begin{DoxyReturn}{Renvoie}
+Le nombre de places libres. 
+\end{DoxyReturn}
+\Hypertarget{classParking_a67da3ac0726285c9c2583ccaccad9701}\label{classParking_a67da3ac0726285c9c2583ccaccad9701} 
+\index{Parking@{Parking}!get\_Place@{get\_Place}}
+\index{get\_Place@{get\_Place}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{get\_Place()}{get\_Place()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPlace}{Place}} Parking\+::get\+\_\+\+Place (\begin{DoxyParamCaption}\item[{int}]{x }\end{DoxyParamCaption}) const}
+
+
+
+Récupère la place de parking à un indice donné. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em x} & L\textquotesingle{}indice de la place dans le tableau. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+La place de parking à cet indice. 
+\end{DoxyReturn}
+\Hypertarget{classParking_a8e282e5cce9ba556edf2973d1b8a6350}\label{classParking_a8e282e5cce9ba556edf2973d1b8a6350} 
+\index{Parking@{Parking}!get\_position@{get\_position}}
+\index{get\_position@{get\_position}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{get\_position()}{get\_position()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classPosition}{Position}} Parking\+::get\+\_\+position (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère la position du parking. 
+
+\begin{DoxyReturn}{Renvoie}
+La position du parking. 
+\end{DoxyReturn}
+\Hypertarget{classParking_a0b358df31b9dd1a98fdbfb3a876e348a}\label{classParking_a0b358df31b9dd1a98fdbfb3a876e348a} 
+\index{Parking@{Parking}!get\_prix@{get\_prix}}
+\index{get\_prix@{get\_prix}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{get\_prix()}{get\_prix()}}
+{\footnotesize\ttfamily float Parking\+::get\+\_\+prix (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Récupère le prix du parking. 
+
+\begin{DoxyReturn}{Renvoie}
+Le prix du parking. 
+\end{DoxyReturn}
+\Hypertarget{classParking_ab551478cb3cf1592e833c021994c4210}\label{classParking_ab551478cb3cf1592e833c021994c4210} 
 \index{Parking@{Parking}!get\_route\_park@{get\_route\_park}}
 \index{get\_route\_park@{get\_route\_park}!Parking@{Parking}}
 \doxysubsubsection{\texorpdfstring{get\_route\_park()}{get\_route\_park()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{structRoute}{Route}} Parking\+::get\+\_\+route\+\_\+park (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \mbox{\hyperlink{structRoute}{Route}} Parking\+::get\+\_\+route\+\_\+park (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
 
-\Hypertarget{classParking_a9b096421a6ca735c587e34fc24f503fb}\label{classParking_a9b096421a6ca735c587e34fc24f503fb} 
-\index{Parking@{Parking}!set\_dimX@{set\_dimX}}
-\index{set\_dimX@{set\_dimX}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{set\_dimX()}{set\_dimX()}}
-{\footnotesize\ttfamily void Parking\+::set\+\_\+dimX (\begin{DoxyParamCaption}\item[{int}]{x }\end{DoxyParamCaption})}
 
-\Hypertarget{classParking_a913aa7a4ffd47c74d18e645385e50463}\label{classParking_a913aa7a4ffd47c74d18e645385e50463} 
-\index{Parking@{Parking}!set\_dimY@{set\_dimY}}
-\index{set\_dimY@{set\_dimY}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{set\_dimY()}{set\_dimY()}}
-{\footnotesize\ttfamily void Parking\+::set\+\_\+dimY (\begin{DoxyParamCaption}\item[{int}]{y }\end{DoxyParamCaption})}
 
-\Hypertarget{classParking_aa38a668421ef9070725824ab5af02e67}\label{classParking_aa38a668421ef9070725824ab5af02e67} 
-\index{Parking@{Parking}!set\_EstPlein@{set\_EstPlein}}
-\index{set\_EstPlein@{set\_EstPlein}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{set\_EstPlein()}{set\_EstPlein()}}
-{\footnotesize\ttfamily void Parking\+::set\+\_\+\+Est\+Plein (\begin{DoxyParamCaption}\item[{bool}]{libre }\end{DoxyParamCaption})}
+Récupère la route principale du parking. 
 
-\Hypertarget{classParking_a3ecc769a72145f8a45e4f020aa5b9e3d}\label{classParking_a3ecc769a72145f8a45e4f020aa5b9e3d} 
-\index{Parking@{Parking}!set\_idPark@{set\_idPark}}
-\index{set\_idPark@{set\_idPark}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{set\_idPark()}{set\_idPark()}}
-{\footnotesize\ttfamily void Parking\+::set\+\_\+id\+Park (\begin{DoxyParamCaption}\item[{int}]{identif }\end{DoxyParamCaption})}
+\begin{DoxyReturn}{Renvoie}
+La route principale du parking. 
+\end{DoxyReturn}
+\Hypertarget{classParking_abef38bbea884140e8d714e6c44b94067}\label{classParking_abef38bbea884140e8d714e6c44b94067} 
+\index{Parking@{Parking}!operator=@{operator=}}
+\index{operator=@{operator=}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classParking}{Parking}} \& Parking\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classParking}{Parking}} \&}]{other }\end{DoxyParamCaption})}
 
-\Hypertarget{classParking_a0b01d9662288a86ceca45e169fd530f1}\label{classParking_a0b01d9662288a86ceca45e169fd530f1} 
-\index{Parking@{Parking}!set\_NbPlaceLibre@{set\_NbPlaceLibre}}
-\index{set\_NbPlaceLibre@{set\_NbPlaceLibre}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{set\_NbPlaceLibre()}{set\_NbPlaceLibre()}}
-{\footnotesize\ttfamily void Parking\+::set\+\_\+\+Nb\+Place\+Libre (\begin{DoxyParamCaption}\item[{int}]{nb\+Place }\end{DoxyParamCaption})}
 
-\Hypertarget{classParking_afec58fb86b55a35053a3617846120ca5}\label{classParking_afec58fb86b55a35053a3617846120ca5} 
-\index{Parking@{Parking}!set\_Position@{set\_Position}}
-\index{set\_Position@{set\_Position}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{set\_Position()}{set\_Position()}}
-{\footnotesize\ttfamily void Parking\+::set\+\_\+\+Position (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPosition}{Position}}}]{p }\end{DoxyParamCaption})}
 
-\Hypertarget{classParking_a3bbabd590adf88aaf66b327e91833668}\label{classParking_a3bbabd590adf88aaf66b327e91833668} 
-\index{Parking@{Parking}!set\_Prix@{set\_Prix}}
-\index{set\_Prix@{set\_Prix}!Parking@{Parking}}
-\doxysubsubsection{\texorpdfstring{set\_Prix()}{set\_Prix()}}
-{\footnotesize\ttfamily void Parking\+::set\+\_\+\+Prix (\begin{DoxyParamCaption}\item[{float}]{Prix\+Proposer }\end{DoxyParamCaption})}
+Opérateur d\textquotesingle{}affectation par copie. 
 
+
+\begin{DoxyParams}{Paramètres}
+{\em other} & Le parking à copier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+Référence vers l\textquotesingle{}objet actuel. 
+\end{DoxyReturn}
+\Hypertarget{classParking_ac3e83048af4139ff9df49bbfdb9275bf}\label{classParking_ac3e83048af4139ff9df49bbfdb9275bf} 
+\index{Parking@{Parking}!operator=@{operator=}}
+\index{operator=@{operator=}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classParking}{Parking}} \& Parking\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classParking}{Parking}} \&\&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Opérateur d\textquotesingle{}affectation par déplacement. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em other} & Le parking à déplacer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Renvoie}
+Référence vers l\textquotesingle{}objet actuel. 
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Utilisé pour optimiser les performances lors du déplacement d\textquotesingle{}objets. 
+\end{DoxyNote}
+\Hypertarget{classParking_a1979c7422e6f666c208e8a73acd5b884}\label{classParking_a1979c7422e6f666c208e8a73acd5b884} 
+\index{Parking@{Parking}!set\_dimx@{set\_dimx}}
+\index{set\_dimx@{set\_dimx}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{set\_dimx()}{set\_dimx()}}
+{\footnotesize\ttfamily void Parking\+::set\+\_\+dimx (\begin{DoxyParamCaption}\item[{int}]{x }\end{DoxyParamCaption})}
+
+
+
+Définit la dimension en X (largeur) du parking. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em x} & La nouvelle dimension en X du parking. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classParking_af21e16feaf400b1130d53a023e0bfa3f}\label{classParking_af21e16feaf400b1130d53a023e0bfa3f} 
+\index{Parking@{Parking}!set\_dimy@{set\_dimy}}
+\index{set\_dimy@{set\_dimy}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{set\_dimy()}{set\_dimy()}}
+{\footnotesize\ttfamily void Parking\+::set\+\_\+dimy (\begin{DoxyParamCaption}\item[{int}]{y }\end{DoxyParamCaption})}
+
+
+
+Définit la dimension en Y (hauteur) du parking. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em y} & La nouvelle dimension en Y du parking. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classParking_ad7f7e9fcbcb538065f46c13add6fd287}\label{classParking_ad7f7e9fcbcb538065f46c13add6fd287} 
+\index{Parking@{Parking}!set\_entrance@{set\_entrance}}
+\index{set\_entrance@{set\_entrance}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{set\_entrance()}{set\_entrance()}}
+{\footnotesize\ttfamily void Parking\+::set\+\_\+entrance (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPosition}{Position}}}]{e }\end{DoxyParamCaption})}
+
+
+
+Définit la position de l\textquotesingle{}entrée du parking. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em e} & La nouvelle position de l\textquotesingle{}entrée. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classParking_a0f00a28a9b2a4ee06abcbfe92ca43926}\label{classParking_a0f00a28a9b2a4ee06abcbfe92ca43926} 
+\index{Parking@{Parking}!set\_est\_plein@{set\_est\_plein}}
+\index{set\_est\_plein@{set\_est\_plein}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{set\_est\_plein()}{set\_est\_plein()}}
+{\footnotesize\ttfamily void Parking\+::set\+\_\+est\+\_\+plein (\begin{DoxyParamCaption}\item[{bool}]{libre }\end{DoxyParamCaption})}
+
+
+
+Définit si le parking est plein ou non. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em libre} & Vrai si le parking est plein, sinon faux. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classParking_a66bdd7c4633fd712b4dde48c1f6c9b6d}\label{classParking_a66bdd7c4633fd712b4dde48c1f6c9b6d} 
+\index{Parking@{Parking}!set\_exit@{set\_exit}}
+\index{set\_exit@{set\_exit}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{set\_exit()}{set\_exit()}}
+{\footnotesize\ttfamily void Parking\+::set\+\_\+exit (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPosition}{Position}}}]{e }\end{DoxyParamCaption})}
+
+
+
+Définit la position de la sortie du parking. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em e} & La nouvelle position de la sortie. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classParking_a3696a819bcdd824b1f4d357d6e3674f7}\label{classParking_a3696a819bcdd824b1f4d357d6e3674f7} 
+\index{Parking@{Parking}!set\_id\_park@{set\_id\_park}}
+\index{set\_id\_park@{set\_id\_park}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{set\_id\_park()}{set\_id\_park()}}
+{\footnotesize\ttfamily void Parking\+::set\+\_\+id\+\_\+park (\begin{DoxyParamCaption}\item[{int}]{identif }\end{DoxyParamCaption})}
+
+
+
+Définit l\textquotesingle{}identifiant du parking. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em identif} & L\textquotesingle{}identifiant à affecter au parking. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classParking_aa43279dd2a38292d6e601dc2208292be}\label{classParking_aa43279dd2a38292d6e601dc2208292be} 
+\index{Parking@{Parking}!set\_nb\_place\_libre@{set\_nb\_place\_libre}}
+\index{set\_nb\_place\_libre@{set\_nb\_place\_libre}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{set\_nb\_place\_libre()}{set\_nb\_place\_libre()}}
+{\footnotesize\ttfamily void Parking\+::set\+\_\+nb\+\_\+place\+\_\+libre (\begin{DoxyParamCaption}\item[{int}]{nb\+\_\+place }\end{DoxyParamCaption})}
+
+
+
+Définit le nombre de places libres dans le parking. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em nb\+\_\+place} & Le nombre de places libres. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classParking_a41e0eaf9dc3237e1c5af9cb2ff729a51}\label{classParking_a41e0eaf9dc3237e1c5af9cb2ff729a51} 
+\index{Parking@{Parking}!set\_Place@{set\_Place}}
+\index{set\_Place@{set\_Place}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{set\_Place()}{set\_Place()}}
+{\footnotesize\ttfamily void Parking\+::set\+\_\+\+Place (\begin{DoxyParamCaption}\item[{int}]{x,  }\item[{\mbox{\hyperlink{structPlace}{Place}}}]{p }\end{DoxyParamCaption})}
+
+
+
+Définit la place de parking à un indice donné. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em x} & L\textquotesingle{}indice de la place. \\
+\hline
+{\em p} & La nouvelle place à affecter. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classParking_a12727277a348efedf9ff8330929fff0b}\label{classParking_a12727277a348efedf9ff8330929fff0b} 
+\index{Parking@{Parking}!set\_position@{set\_position}}
+\index{set\_position@{set\_position}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{set\_position()}{set\_position()}}
+{\footnotesize\ttfamily void Parking\+::set\+\_\+position (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPosition}{Position}}}]{p }\end{DoxyParamCaption})}
+
+
+
+Définit la position du parking. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em p} & La nouvelle position du parking. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classParking_a60b6942914746fcb5e846f7b64ce03d2}\label{classParking_a60b6942914746fcb5e846f7b64ce03d2} 
+\index{Parking@{Parking}!set\_prix@{set\_prix}}
+\index{set\_prix@{set\_prix}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{set\_prix()}{set\_prix()}}
+{\footnotesize\ttfamily void Parking\+::set\+\_\+prix (\begin{DoxyParamCaption}\item[{float}]{prix\+\_\+propose }\end{DoxyParamCaption})}
+
+
+
+Définit le prix du parking. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em prix\+\_\+propose} & Le prix proposé pour le parking. \\
+\hline
+\end{DoxyParams}
 \Hypertarget{classParking_a3bc430b558c29f47d47689aa5f37f11e}\label{classParking_a3bc430b558c29f47d47689aa5f37f11e} 
 \index{Parking@{Parking}!set\_route\_park@{set\_route\_park}}
 \index{set\_route\_park@{set\_route\_park}!Parking@{Parking}}
 \doxysubsubsection{\texorpdfstring{set\_route\_park()}{set\_route\_park()}}
 {\footnotesize\ttfamily void Parking\+::set\+\_\+route\+\_\+park (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structRoute}{Route}}}]{r }\end{DoxyParamCaption})}
+
+
+
+Définit la route principale du parking. 
+
+
+\begin{DoxyParams}{Paramètres}
+{\em r} & La nouvelle route principale. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classParking_a99b2f596a4f1e4b5b89c0a7fc6654942}\label{classParking_a99b2f596a4f1e4b5b89c0a7fc6654942} 
+\index{Parking@{Parking}!test\_regression@{test\_regression}}
+\index{test\_regression@{test\_regression}!Parking@{Parking}}
+\doxysubsubsection{\texorpdfstring{test\_regression()}{test\_regression()}}
+{\footnotesize\ttfamily void Parking\+::test\+\_\+regression (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Méthode de test pour vérifier le bon fonctionnement du parking. 
 
 
 

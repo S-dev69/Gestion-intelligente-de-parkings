@@ -5,10 +5,31 @@
 {\ttfamily \#include $<$stdlib.\+h$>$}\newline
 {\ttfamily \#include $<$string.\+h$>$}\newline
 {\ttfamily \#include $<$unistd.\+h$>$}\newline
-{\ttfamily \#include "{}Date.\+h"{}}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$cassert$>$}\newline
+{\ttfamily \#include $<$cmath$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$chrono$>$}\newline
+{\ttfamily \#include $<$iomanip$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
 {\ttfamily \#include "{}Voiture.\+h"{}}\newline
 {\ttfamily \#include "{}Parking.\+h"{}}\newline
 {\ttfamily \#include "{}Position.\+h"{}}\newline
 {\ttfamily \#include "{}Route.\+h"{}}\newline
+{\ttfamily \#include "{}Place.\+h"{}}\newline
 Graphe des dépendances par inclusion de Voiture.\+cpp\+:
 % FIG 0
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{Voiture_8cpp_a0932ae9af90acc115f1cec9ba71bdb1a}{log\+\_\+negociation}} (const \mbox{\hyperlink{classVoiture}{Voiture}} \&voiture, const \mbox{\hyperlink{classParking}{Parking}} \texorpdfstring{$\ast$}{*}parking, float prix\+\_\+initial, float prix\+\_\+final, bool succes, const std\+::string \&entry\+\_\+time="{}"{})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{Voiture_8cpp_a0932ae9af90acc115f1cec9ba71bdb1a}\label{Voiture_8cpp_a0932ae9af90acc115f1cec9ba71bdb1a} 
+\index{Voiture.cpp@{Voiture.cpp}!log\_negociation@{log\_negociation}}
+\index{log\_negociation@{log\_negociation}!Voiture.cpp@{Voiture.cpp}}
+\doxysubsubsection{\texorpdfstring{log\_negociation()}{log\_negociation()}}
+{\footnotesize\ttfamily void log\+\_\+negociation (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classVoiture}{Voiture}} \&}]{voiture,  }\item[{const \mbox{\hyperlink{classParking}{Parking}} \texorpdfstring{$\ast$}{*}}]{parking,  }\item[{float}]{prix\+\_\+initial,  }\item[{float}]{prix\+\_\+final,  }\item[{bool}]{succes,  }\item[{const std\+::string \&}]{entry\+\_\+time = {\ttfamily "{}"{}} }\end{DoxyParamCaption})}
+

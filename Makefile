@@ -3,16 +3,16 @@ all: bin/Main bin/MainTest bin/MainResultats  # Ajout de MainResultats comme cib
 		cp -r data bin/
 
 # Lien de l'exécutable final avec SFML
-bin/Main: obj/Main.o obj/Affichage.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o
-		g++ -g obj/Main.o obj/Affichage.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o -o bin/Main -lsfml-graphics -lsfml-window -lsfml-system
+bin/Main: obj/Main.o obj/Affichage.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o
+		g++ -g obj/Main.o obj/Affichage.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o -o bin/Main -lsfml-graphics -lsfml-window -lsfml-system
 
 # Lien de l'exécutable des tests régressions
-bin/MainTest: obj/MainTest.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o
-		g++ -g obj/MainTest.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o -o bin/MainTest -lsfml-graphics -lsfml-window -lsfml-system
+bin/MainTest: obj/MainTest.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o
+		g++ -g obj/MainTest.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o -o bin/MainTest -lsfml-graphics -lsfml-window -lsfml-system
 
 # Nouvelle cible pour MainResultats (Ajout)
-bin/MainResultats: obj/MainResultats.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o
-		g++ -g obj/MainResultats.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o obj/Date.o -o bin/MainResultats -lsfml-graphics -lsfml-window -lsfml-system
+bin/MainResultats: obj/MainResultats.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o
+		g++ -g obj/MainResultats.o obj/Voiture.o obj/Parking.o obj/Route.o obj/Place.o obj/Position.o -o bin/MainResultats -lsfml-graphics -lsfml-window -lsfml-system
 
 # Compilation de Main.o
 obj/Main.o: src/Main.cpp src/Affichage.h
@@ -31,7 +31,7 @@ obj/Affichage.o: src/Affichage.h src/Affichage.cpp src/Voiture.h src/Parking.h s
 		g++ -g -Wall -c src/Affichage.cpp -o obj/Affichage.o
 
 # Compilation de Voiture.o
-obj/Voiture.o: src/Voiture.h src/Voiture.cpp src/Parking.h src/Route.h src/Place.h src/Position.h src/Date.h
+obj/Voiture.o: src/Voiture.h src/Voiture.cpp src/Parking.h src/Route.h src/Place.h src/Position.h
 		g++ -g -Wall -c src/Voiture.cpp -o obj/Voiture.o
 
 # Compilation de Parking.o
@@ -49,13 +49,6 @@ obj/Place.o: src/Place.h src/Place.cpp src/Position.h
 # Compilation de Position.o
 obj/Position.o: src/Position.h src/Position.cpp
 		g++ -g -Wall -c src/Position.cpp -o obj/Position.o
-
-# Compilation de Date.o
-obj/Date.o: src/Date.h src/Date.cpp
-		g++ -g -Wall -c src/Date.cpp -o obj/Date.o
-
-doc: doc/doxyfile
-		cd doc ; doxygen doxyfile
 
 # Nettoyage des fichiers objets (.o)
 clean:

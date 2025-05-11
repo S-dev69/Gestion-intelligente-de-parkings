@@ -2,20 +2,34 @@
 \hypertarget{Position_8h_source}{}\label{Position_8h_source}\index{src/Position.h@{src/Position.h}}
 \mbox{\hyperlink{Position_8h}{Aller à la documentation de ce fichier.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ \_Position}}
-\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ \_Position}}
-\DoxyCodeLine{00003\ }
-\DoxyCodeLine{00004\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPosition}{Position}}\{}
-\DoxyCodeLine{00005\ \ \ \ \ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00006\ \ \ \ \ \textcolor{keywordtype}{int}\ pX,pY;\ \textcolor{comment}{//Position\ x\ et\ y\ }}
-\DoxyCodeLine{00007\ \ \ \ \ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00008\ \ \ \ \ \mbox{\hyperlink{classPosition_a369a577425f8ba02e8750d04b6a088db}{Position}}();}
-\DoxyCodeLine{00009\ \ \ \ \ \mbox{\hyperlink{classPosition_abe83df4cab7af756636b4e39e4378f4a}{\string~Position}}();}
-\DoxyCodeLine{00010\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classPosition_a90c81a171aa176178757e458159c1cd3}{get\_pX}}();}
-\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPosition_a0d2ff4b6e539a6f367b68eebd048a675}{set\_pX}}(\textcolor{keywordtype}{int}\ x);}
-\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classPosition_a5dc4420457249eb6eccf5e04aef6b566}{get\_pY}}();}
-\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPosition_a6f1fd7f688ac8df2a8c868862131ecf1}{set\_pY}}(\textcolor{keywordtype}{int}\ y);}
-\DoxyCodeLine{00014\ \};}
-\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#ifndef\ \_POSITION}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ \_POSITION}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPosition}{Position}}\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classPosition_a369a577425f8ba02e8750d04b6a088db}{Position}}();}
+\DoxyCodeLine{00028\ \ \ \ \ }
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classPosition_a369a577425f8ba02e8750d04b6a088db}{Position}}(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y);}
+\DoxyCodeLine{00038\ \ \ \ \ }
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classPosition_abe83df4cab7af756636b4e39e4378f4a}{\string~Position}}();}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classPosition_ae4d491be71bc11896f864835187e860d}{operator!=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classPosition}{Position}}\&\ other)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classPosition_a0ac05b2dedca8949594eaf2494fe2c3b}{get\_px}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPosition_a922277c3e9af17dc2ebb10f938c6964e}{set\_px}}(\textcolor{keywordtype}{int}\ x);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classPosition_a001b597bb08a599d009096de87069e38}{get\_py}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPosition_a05b67a34c1d3b3ddad153eb579ccc49d}{set\_py}}(\textcolor{keywordtype}{int}\ y);}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPosition_ae7f5d0f29e6f9d2bd22d4538f374d5f6}{test\_regression}}();}
+\DoxyCodeLine{00100\ \ \ \ \ }
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ px,\ py;\ }
+\DoxyCodeLine{00103\ \};}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_POSITION}}
 
 \end{DoxyCode}

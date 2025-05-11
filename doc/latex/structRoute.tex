@@ -2,6 +2,11 @@
 \hypertarget{structRoute}{}\label{structRoute}\index{Route@{Route}}
 
 
+Structure représentant une route avec ses caractéristiques.  
+
+
+
+
 {\ttfamily \#include $<$Route.\+h$>$}
 
 
@@ -12,23 +17,28 @@ Graphe de collaboration de Route\+:
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{structRoute_a2b1c971aaf032109cee8081c97e9b9e9}{Route}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em Constructeur par défaut de la structure \doxylink{structRoute}{Route}. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{structRoute_a3cf92638958ade3206680eb32f76b30f}{Route}} (\mbox{\hyperlink{classPosition}{Position}} r, int lo, int la, char s)
-\item 
+\begin{DoxyCompactList}\small\item\em Constructeur paramétré de la structure \doxylink{structRoute}{Route}. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{structRoute_a41212532f2bce3298d8f9468f82c62ab}{\texorpdfstring{$\sim$}{\string~}\+Route}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Destructeur de la structure \doxylink{structRoute}{Route}. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Attributs publics}
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{classPosition}{Position}} \mbox{\hyperlink{structRoute_aefc3996fe5c96ef8b81f8322ba1aa117}{route}}
-\item 
+\begin{DoxyCompactList}\small\item\em \doxylink{classPosition}{Position} de la route (origine de la route). \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{structRoute_a671f87b0ecf473edb9befbd0b45d1e13}{longueur}}
-\item 
+\begin{DoxyCompactList}\small\item\em Longueur de la route (abscisse). \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{structRoute_a9a9f03e0ab40a63714dd63ec3e9a9cd8}{largeur}}
-\item 
+\begin{DoxyCompactList}\small\item\em Largeur de la route (ordonnée). \end{DoxyCompactList}\item 
 char \mbox{\hyperlink{structRoute_acf08b83929045706dc06cc3f63c2dfac}{sens}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Sens de la route \+: \textquotesingle{}o\textquotesingle{} (gauche), \textquotesingle{}e\textquotesingle{} (droite), \textquotesingle{}n\textquotesingle{} (haut), \textquotesingle{}s\textquotesingle{} (bas). \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Description détaillée}
+Structure représentant une route avec ses caractéristiques. 
+
+La structure \doxylink{structRoute}{Route} permet de stocker les informations relatives à une route, y compris sa position, ses dimensions et son orientation. Elle inclut un constructeur permettant d\textquotesingle{}initialiser ces valeurs et un destructeur pour nettoyer les ressources si nécessaire. 
 
 \doxysubsection{Documentation des constructeurs et destructeur}
 \Hypertarget{structRoute_a2b1c971aaf032109cee8081c97e9b9e9}\label{structRoute_a2b1c971aaf032109cee8081c97e9b9e9} 
@@ -37,12 +47,38 @@ char \mbox{\hyperlink{structRoute_acf08b83929045706dc06cc3f63c2dfac}{sens}}
 \doxysubsubsection{\texorpdfstring{Route()}{Route()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
 {\footnotesize\ttfamily Route\+::\+Route (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
 
-\Hypertarget{structRoute_a3cf92638958ade3206680eb32f76b30f}\label{structRoute_a3cf92638958ade3206680eb32f76b30f} 
+
+
+Constructeur par défaut de la structure \doxylink{structRoute}{Route}. 
+
+Ce constructeur initialise une route avec des valeurs par défaut \+:
+\begin{DoxyItemize}
+\item \doxylink{classPosition}{Position} initialisée à l\textquotesingle{}origine (selon la structure \doxylink{classPosition}{Position})
+\item Longueur et largeur à 0
+\item Sens par défaut à \textquotesingle{}e\textquotesingle{} (droite) 
+\end{DoxyItemize}\Hypertarget{structRoute_a3cf92638958ade3206680eb32f76b30f}\label{structRoute_a3cf92638958ade3206680eb32f76b30f} 
 \index{Route@{Route}!Route@{Route}}
 \index{Route@{Route}!Route@{Route}}
 \doxysubsubsection{\texorpdfstring{Route()}{Route()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
 {\footnotesize\ttfamily Route\+::\+Route (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPosition}{Position}}}]{r,  }\item[{int}]{lo,  }\item[{int}]{la,  }\item[{char}]{s }\end{DoxyParamCaption})}
 
+
+
+Constructeur paramétré de la structure \doxylink{structRoute}{Route}. 
+
+Ce constructeur permet de créer une route en spécifiant sa position, ses dimensions et son orientation.
+
+
+\begin{DoxyParams}{Paramètres}
+{\em r} & \doxylink{classPosition}{Position} de la route, représentant la position de départ. \\
+\hline
+{\em lo} & Longueur de la route, définie selon l\textquotesingle{}axe des abscisses. \\
+\hline
+{\em la} & Largeur de la route, définie selon l\textquotesingle{}axe des ordonnées. \\
+\hline
+{\em s} & Sens de la route, spécifié par un caractère \+: \textquotesingle{}o\textquotesingle{} = gauche, \textquotesingle{}e\textquotesingle{} = droite, \textquotesingle{}n\textquotesingle{} = haut, \textquotesingle{}s\textquotesingle{} = bas. \\
+\hline
+\end{DoxyParams}
 \Hypertarget{structRoute_a41212532f2bce3298d8f9468f82c62ab}\label{structRoute_a41212532f2bce3298d8f9468f82c62ab} 
 \index{Route@{Route}!````~Route@{\texorpdfstring{$\sim$}{\string~}Route}}
 \index{````~Route@{\texorpdfstring{$\sim$}{\string~}Route}!Route@{Route}}
@@ -51,6 +87,10 @@ char \mbox{\hyperlink{structRoute_acf08b83929045706dc06cc3f63c2dfac}{sens}}
 
 
 
+Destructeur de la structure \doxylink{structRoute}{Route}. 
+
+Ce destructeur est utilisé pour détruire une instance de \doxylink{structRoute}{Route} et libérer les ressources associées si nécessaire. 
+
 \doxysubsection{Documentation des données membres}
 \Hypertarget{structRoute_a9a9f03e0ab40a63714dd63ec3e9a9cd8}\label{structRoute_a9a9f03e0ab40a63714dd63ec3e9a9cd8} 
 \index{Route@{Route}!largeur@{largeur}}
@@ -58,11 +98,19 @@ char \mbox{\hyperlink{structRoute_acf08b83929045706dc06cc3f63c2dfac}{sens}}
 \doxysubsubsection{\texorpdfstring{largeur}{largeur}}
 {\footnotesize\ttfamily int Route\+::largeur}
 
+
+
+Largeur de la route (ordonnée). 
+
 \Hypertarget{structRoute_a671f87b0ecf473edb9befbd0b45d1e13}\label{structRoute_a671f87b0ecf473edb9befbd0b45d1e13} 
 \index{Route@{Route}!longueur@{longueur}}
 \index{longueur@{longueur}!Route@{Route}}
 \doxysubsubsection{\texorpdfstring{longueur}{longueur}}
 {\footnotesize\ttfamily int Route\+::longueur}
+
+
+
+Longueur de la route (abscisse). 
 
 \Hypertarget{structRoute_aefc3996fe5c96ef8b81f8322ba1aa117}\label{structRoute_aefc3996fe5c96ef8b81f8322ba1aa117} 
 \index{Route@{Route}!route@{route}}
@@ -70,11 +118,19 @@ char \mbox{\hyperlink{structRoute_acf08b83929045706dc06cc3f63c2dfac}{sens}}
 \doxysubsubsection{\texorpdfstring{route}{route}}
 {\footnotesize\ttfamily \mbox{\hyperlink{classPosition}{Position}} Route\+::route}
 
+
+
+\doxylink{classPosition}{Position} de la route (origine de la route). 
+
 \Hypertarget{structRoute_acf08b83929045706dc06cc3f63c2dfac}\label{structRoute_acf08b83929045706dc06cc3f63c2dfac} 
 \index{Route@{Route}!sens@{sens}}
 \index{sens@{sens}!Route@{Route}}
 \doxysubsubsection{\texorpdfstring{sens}{sens}}
 {\footnotesize\ttfamily char Route\+::sens}
+
+
+
+Sens de la route \+: \textquotesingle{}o\textquotesingle{} (gauche), \textquotesingle{}e\textquotesingle{} (droite), \textquotesingle{}n\textquotesingle{} (haut), \textquotesingle{}s\textquotesingle{} (bas). 
 
 
 
