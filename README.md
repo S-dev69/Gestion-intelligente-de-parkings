@@ -15,7 +15,7 @@ Ce projet a été réalisé dans le cadre de l'UE POTE 4.
 Le projet "Gestion Intelligente de Parkings" a pour but de modéliser l'interaction entre les voitures automatiques et les choses qui les entourent, et particulièrement les parkings. 
 
 Ce projet propose donc une méthode distribuée pour l'affectation des places de stationnement à des véhicules intelligents.
-Le système permett une interaction efficace entre les véhicules et les parkings permettant de négocier dynamiquement les tarifs de stationnement en fonction de divers paramètres tels que la durée du stationnement, le profil de l’usager ou encore, le taux d’occupation du parking.
+Le système permet une interaction efficace entre les véhicules et les parkings permettant de négocier dynamiquement les tarifs de stationnement en fonction de divers paramètres tels que la durée du stationnement, le profil de l’usager ou encore, le taux d’occupation du parking.
 
 ## Organisation du Dossier
 - **dossier src** : Contient tous les fichiers `.h` et `.cpp` nécessaires aux différentes classes et structure créées :
