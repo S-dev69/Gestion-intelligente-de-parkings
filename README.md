@@ -1,4 +1,4 @@
-# PROJET POTE
+# PROJET POTE 4
 
 ## Nom du Projet
 Gestion Intelligente de Parkings
@@ -58,7 +58,7 @@ sudo apt-get install libsfml-dev
 
 ### Sur Windows
 1. Installez WSL en suivant les instructions ici : [https://learn.microsoft.com/en-us/windows/wsl/install](https://learn.microsoft.com/en-us/windows/wsl/install)
-2. Installez la librairie SDL : 
+2. Installez la librairie SFML : 
 ```sh
 sudo apt-get install libsfml-dev
 ```
